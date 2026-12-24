@@ -130,6 +130,16 @@ final class OpenApi
         $this->add('get', '/api/v1/me/staff-reviews', 'listOwnStaffReviews', 'Eigene freigegebene Gespräche lesen', $tag, ['own.read'], 'OwnReviewList');
         $this->add('get', '/api/v1/me/export', 'exportOwnData', 'Eigene Daten herunterladen', $tag, ['own.read'], 'OwnExport');
         $this->add('post', '/api/v1/me/step-up', 'confirmSecondFactor', 'Mit dem zweiten Faktor bestätigen', $tag, ['own.read'], null, 'StepUpInput', 204);
+        $answer = ['type' => 'string', 'maxLength' => 20000, 'description' => 'Antwort des Geräts als JSON (WebAuthn)', 'example' => '{}'];
+        $this->schemas['PasskeyOptions'] = ['type' => 'object', 'description' => 'Aufgabe für das Gerät (WebAuthn), einmal und 5 Minuten gültig', 'additionalProperties' => true];
+        $this->schemas['PasskeyAnswer'] = $this->object(['passkey' => $answer], ['passkey']);
+        $this->schemas['PasskeyInput'] = $this->object(['passkey' => $answer, 'label' => ['type' => 'string', 'maxLength' => 40, 'example' => 'Laptop Büro']], ['passkey', 'label']);
+        $this->schemas['Passkey'] = $this->object(['id' => self::uuid(), 'label' => ['type' => 'string'], 'synced' => ['type' => 'boolean', 'description' => 'auf mehreren Geräten verfügbar?'], 'created_on' => ['type' => 'string', 'format' => 'date'], 'last_used_on' => ['type' => ['string', 'null'], 'format' => 'date']], ['id', 'label', 'synced', 'created_on'], 'Eigener Passkey');
+        $this->add('post', '/api/v1/me/step-up/passkey/options', 'createStepUpPasskeyOptions', 'Aufgabe für die Bestätigung mit Passkey', $tag, ['own.read'], 'PasskeyOptions');
+        $this->add('post', '/api/v1/me/step-up/passkey', 'confirmPasskey', 'Mit Passkey bestätigen', $tag, ['own.read'], null, 'PasskeyAnswer', 204);
+        $this->add('post', '/api/v1/me/passkeys/options', 'createPasskeyOptions', 'Aufgabe zum Einrichten eines Passkeys', $tag, ['own.write'], 'PasskeyOptions');
+        $this->add('post', '/api/v1/me/passkeys', 'createPasskey', 'Passkey einrichten', $tag, ['own.write'], 'Passkey', 'PasskeyInput', 201);
+        $this->add('delete', '/api/v1/me/passkeys/{id}', 'deletePasskey', 'Passkey entfernen', $tag, ['own.write'], null, status: 204);
     }
 
     private function actions(): void

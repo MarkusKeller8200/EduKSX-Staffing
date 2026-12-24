@@ -28,7 +28,7 @@ Wahrscheinlichkeit und Schwere sind ein Vorschlag und von der Schule zu bestäti
 | Risiko | Wahrscheinlichkeit | Schwere | Massnahmen | Status |
 |---|---|---|---|---|
 | Eine andere Schule sieht Gespräche oder Dossier | tief | hoch | Schule am Eintrag, Tests in `DossierPrivacyTest` | Im Test |
-| Zugriff mit gestohlenem Konto | mittel | hoch | zweiter Faktor, Sperre nach Fehlversuchen, Protokoll; Passkeys fehlen | In Arbeit (#6) |
+| Zugriff mit gestohlenem Konto | mittel | hoch | zweiter Faktor, Sperre nach Fehlversuchen, Protokoll, Passkeys, Hinweis bei Änderungen am Konto; Passkey-Pflicht fehlt | In Arbeit (#6) |
 | Unbefugte Einsicht durch Berechtigte | mittel | hoch | Protokoll jeder Einsicht; die Schule muss es kontrollieren | Offen |
 | Abfluss über Exporte oder Protokolle | tief | mittel | Export ohne Geburtsdaten und Bemerkungen, Werte in Fehlermeldungen maskiert | Im Test |
 | Verlust oder Verfälschung | mittel | mittel | Änderungsverlauf, Konflikterkennung; Wiederherstellung noch nicht getestet | Offen |

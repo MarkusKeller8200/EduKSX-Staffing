@@ -38,18 +38,18 @@ die Behebung der Befunde aus P2. Die Prüfung las den Code, sie stellte die Fäl
 | 6 | P1 | vor dem Echtbetrieb | Texte des Dossiers in Fehlerprotokollen der Datenbank | `mask_bindings_in_exception_messages` in `config/database.php` | Im Test |
 | 7 | P1 | vor dem Echtbetrieb | Personen und gesperrte Konten werden nie gelöscht | `staffing:loeschfristen` | Im Test |
 | 8 | P1 | vor dem Echtbetrieb | Zurückgehaltene Zeilen im Papierkorb fallen nicht auf | frühere Freigaben gehen mit, Ausgabe und Protokoll nennen «Zurückgestellt» | Im Test |
-| 9 | P1 | vor dem Echtbetrieb | Auskunft unvollständig | frühere Freigaben, Mutationen, Stellvertretungen, Schulen und Papierkorb ergänzt; Änderungsverlauf fehlt | In Arbeit |
+| 9 | P1 | vor dem Echtbetrieb | Auskunft unvollständig | frühere Freigaben, Mutationen, Stellvertretungen, Schulen, Papierkorb und Änderungsverlauf in `OwnData`; Verlauf nennt Zeitpunkt, Felder und ob es die Person selbst war | Im Test |
 | 10 | P1 | vor dem Echtbetrieb | Begründung einer Mutation kann Gesundheitsangaben enthalten | als personenbezogen klassiert, Hinweis am Feld | Im Test |
 | 11 | P1 | vor dem Echtbetrieb | Datenschutzunterlagen nicht für dieses Modul ausgefüllt | `docs/DATENSCHUTZ*.md`, `docs/NACHWEIS-ISMS.md`; Angaben der Schule fehlen | In Arbeit |
-| 12 | P1 | Hinweis | Administration kann Konto und zweiten Faktor einer Schulleitung übernehmen; protokolliert, ohne Meldung | – | Offen |
+| 12 | P1 | Hinweis | Administration kann Konto und zweiten Faktor einer Schulleitung übernehmen; protokolliert, ohne Meldung | `AccountNotices`: Hinweis auf der Übersicht und unter «Konto», 30 Tage, nicht wegklickbar; Änderung der E-Mail wird neu protokolliert | Im Test |
 | 13 | P1 | Hinweis | Eingereichte Umfragen lassen sich löschen | gesperrt; Ändern bleibt mit Verlauf (ST-H4). Mit einer gelöschten Person geht die Umfrage nach der Frist des Papierkorbs mit | Im Test |
 | 14 | P1 | Hinweis | Gespräch einer anderen Person am Eintrag möglich | geprüft in `RecordWriter` | Im Test |
 | 15 | P1 | Hinweis | Datenschutzseite nennt Geburtsjahr statt Geburtsdatum | berichtigt | Im Test |
 | 16 | P1 | Hinweis | Schlüssel und Datenbanken könnten ins Image gelangen | `.dockerignore` | Im Test |
-| 17 | P1 | Hinweis | Der Löschlauf hinterlässt keinen Nachweis je gelöschter Zeile | – | Offen |
+| 17 | P1 | Hinweis | Der Löschlauf hinterlässt keinen Nachweis je gelöschter Zeile | `PruneExpired::purge`: je Zeile ein Eintrag «gelöscht» im Änderungsverlauf mit Tabelle und Kennung, ohne Inhalt | Im Test |
 | 18 | P2 | vor dem Echtbetrieb | Über die API liess sich die Person eines Planungseintrags austauschen, deren Umfrage und Ausfälle gingen an die neue | `user_id` nach dem Anlegen fest | Im Test |
 | 19 | P2 | vor dem Echtbetrieb | Löschlauf entfernte frühere Freigaben von Personen, die er danach behielt | beides in derselben Transaktion | Im Test |
 | 20 | P2 | vor dem Echtbetrieb | Schulverwaltung konnte Dossiereinträge an eine andere Schule verschieben | `school_id` fest, beim Anlegen nur Schulen, an denen die Person geplant ist | Im Test |
-| 21 | P2 | Hinweis | Löschlauf löst Verweise auf gelöschte Gespräche ohne Eintrag im Änderungsverlauf | – | Offen |
+| 21 | P2 | Hinweis | Löschlauf löst Verweise auf gelöschte Gespräche ohne Eintrag im Änderungsverlauf | gelöster Verweis steht als Änderung am Eintrag im Verlauf | Im Test |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

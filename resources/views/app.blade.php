@@ -12,6 +12,10 @@
         <meta name="staffing-version" content="{{ $version['version'] }}" data-stage="{{ $version['stage'] }}" data-build="{{ $version['build'] ?? '' }}">
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
+        {{-- Abkürzungen aus EduKSX-Glossary (config/staffing.php); nie auf den Seiten der Anmeldung --}}
+        @if (config('staffing.glossary.enabled') && ! request()->is('anmelden', 'anmelden/*'))
+            <script src="{{ config('staffing.glossary.src') }}" integrity="{{ config('staffing.glossary.integrity') }}" crossorigin="anonymous" referrerpolicy="no-referrer" async data-scope="[data-glossary]" data-names="true" data-first-only="true"></script>
+        @endif
         <x-inertia::head>
             <title>{{ config('app.name') }}</title>
         </x-inertia::head>

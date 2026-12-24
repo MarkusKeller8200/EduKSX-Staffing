@@ -13,10 +13,12 @@ type Props = {
         | 'dossier_years',
         number
     >;
+    /** Abkürzungen aus EduKSX-Glossary eingebunden? */
+    glossary: boolean;
 };
 
 /** Datenschutzerklärung der Instanz (W6). Ändert mit jeder Funktion, die Personendaten anders bearbeitet. */
-export default function Privacy({ imprint, retention }: Props) {
+export default function Privacy({ imprint, retention, glossary }: Props) {
     return (
         <InfoLayout
             title="Datenschutz"
@@ -52,6 +54,12 @@ export default function Privacy({ imprint, retention }: Props) {
                         Planung: Funktion, Geburtsdatum für die
                         Altersentlastung, vereinbartes Pensum, zugeteilte
                         Lektionen und Aufgaben, Berufsauftrag.
+                    </li>
+                    <li>
+                        Passkeys, wenn Sie welche einrichten: Bezeichnung,
+                        öffentlicher Schlüssel, Tag der Einrichtung und der
+                        letzten Verwendung. Fingerabdruck, Gesicht und PIN
+                        bleiben auf Ihrem Gerät.
                     </li>
                     <li>Pensenumfrage: Ihre Wünsche und Bemerkungen.</li>
                     <li>
@@ -119,8 +127,10 @@ export default function Privacy({ imprint, retention }: Props) {
             <InfoSection id="geraet" title="Was liegt auf meinem Gerät?">
                 <p>
                     Ein Cookie für die Anmeldung und Ihre Einstellungen zur
-                    Darstellung. EduKSX-Staffing lädt nichts von fremden Servern
-                    und misst keine Besuche.
+                    Darstellung. EduKSX-Staffing misst keine Besuche.{' '}
+                    {glossary
+                        ? 'Damit es Abkürzungen erklären kann, lädt der Browser das Verzeichnis der Begriffe vom EduKSX-Glossary. Dieses sieht dabei Ihre IP-Adresse und die Adresse des Programms, aber nie, was Sie lesen oder schreiben.'
+                        : 'Es lädt nichts von fremden Servern.'}
                 </p>
             </InfoSection>
             <InfoSection id="rechte" title="Ihre Rechte">

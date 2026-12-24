@@ -64,7 +64,9 @@ Rechte stehen in [ROLLEN-RECHTE.md](ROLLEN-RECHTE.md) und werden bei jedem Aufru
 | Gespräche und Dossier | nur die Schulleitung der Schule des Eintrags; niemand führt das eigene Dossier | Im Test |
 | Heikle Schritte | erneute Bestätigung (Konten, Impressum) | Im Test |
 | Einsicht in Gespräche und Dossier, Exporte | im Sicherheitsprotokoll | Im Test |
-| Passkeys, OIDC der Schule, zwei Notfallkonten (G-05) | – | Offen |
+| Passkeys | freiwillig, zusätzlich zur Authenticator-App; gespeichert werden Bezeichnung, öffentlicher Schlüssel, Tag der Einrichtung und der letzten Verwendung | Im Test |
+| Passkey-Pflicht, OIDC der Schule, zwei Notfallkonten (G-05) | – | Offen |
+| Abkürzungen aus EduKSX-Glossary | Der Browser lädt Script und Verzeichnis; das Glossary sieht IP-Adresse und Herkunft, keine Inhalte. In Produktion ab Werk aus | **ZU PRÜFEN** |
 
 ## 4. Drittanbieter und KI-Dienste
 

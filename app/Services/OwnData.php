@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Api\Definitions;
+use App\Data\StaffingTables;
 use App\Enums\ReleaseStatus;
 use App\Models\Absence;
 use App\Models\DossierEntry;
@@ -14,7 +15,11 @@ use App\Models\StaffMember;
 use App\Models\StaffReview;
 use App\Models\User;
 use App\Models\WorkloadSurvey;
+use Carbon\CarbonImmutable;
+use EduKSX\Core\Auth\Passkeys;
+use EduKSX\Core\Data\DataChanges;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 
 /** Was eine Person über sich selbst sieht (STF-NF-01): eigene Umfrage, freigegebenes Pensum und freigegebene Gespräche. */
 final class OwnData
@@ -70,6 +75,46 @@ final class OwnData
     }
 
     /**
+     * Änderungsverlauf zu den eigenen Daten (Auflage 9): wann, was und ob es die Person selbst war. Wer sonst gehandelt
+     * hat, steht nicht da; darüber gibt die Schule Auskunft. Zu nicht Freigegebenem nennt der Export nur Anzahlen.
+     *
+     * @param  array<array-key, mixed>  $memberIds
+     * @return list<array{occurred_at: string, subject: string, action: string, fields: list<string>, by_self: bool}>
+     */
+    private static function changes(User $user, array $memberIds): array
+    {
+        $subjects = [
+            'users' => [$user->id],
+            'school_assignments' => SchoolAssignment::query()->where('user_id', $user->id)->pluck('id')->all(),
+            'staff_members' => $memberIds,
+            'workload_surveys' => self::surveys($user)->pluck('id')->all(),
+            'releases' => Release::query()->whereIn('staff_member_id', $memberIds)->pluck('id')->all(),
+            'mid_year_changes' => MidYearChange::withTrashed()->whereIn('staff_member_id', $memberIds)->pluck('id')->all(),
+            'absences' => Absence::withTrashed()->whereIn('staff_member_id', $memberIds)->pluck('id')->all(),
+            'staff_reviews' => StaffReview::query()->where('user_id', $user->id)->where('is_shared', true)->pluck('id')->all(),
+            'dossier_entries' => DossierEntry::query()->where('user_id', $user->id)->where('is_shared', true)->pluck('id')->all(),
+        ];
+        $catalogue = StaffingTables::all();
+        $rows = [];
+        foreach ($subjects as $table => $ids) {
+            foreach (array_chunk(array_values($ids), 500) as $chunk) {
+                foreach (DB::table(DataChanges::table())->where('subject_type', $table)->whereIn('subject_id', $chunk)->get(['occurred_at', 'action', 'changes', 'actor_id']) as $change) {
+                    $rows[] = [
+                        'occurred_at' => CarbonImmutable::parse($change->occurred_at, 'UTC')->format('Y-m-d\TH:i:s\Z'),
+                        'subject' => $catalogue[$table]['table'][0],
+                        'action' => (string) $change->action,
+                        'fields' => array_map(fn (string $column): string => $catalogue[$table]['columns'][$column][1] ?? $column, array_map(strval(...), array_keys((array) json_decode((string) $change->changes, true)))),
+                        'by_self' => $change->actor_id === $user->id,
+                    ];
+                }
+            }
+        }
+        usort($rows, fn (array $a, array $b): int => $b['occurred_at'] <=> $a['occurred_at']);
+
+        return $rows;
+    }
+
+    /**
      * Auskunft nach IDG § 20 für das eigene Konto. Nicht freigegebene Gespräche und Einträge nennt sie nur als Anzahl;
      * über deren Herausgabe entscheidet die Schule.
      *
@@ -97,6 +142,9 @@ final class OwnData
             'substitutions' => array_values(Absence::withTrashed()->with('reports')->whereIn('substitute_id', $ids)->get()->map(fn (Absence $absence): array => array_diff_key(Definitions::get('absences')->present($absence), ['staff_member_id' => 0, 'reason' => 0]))->all()),
             'staff_reviews' => self::reviews($user),
             'dossier_entries' => self::dossier($user),
+            'passkeys' => Passkeys::forOwner($user->id),
+            'account_changes_by_others' => AccountNotices::recent($user),
+            'changes' => self::changes($user, $ids),
             'not_shared' => [
                 'staff_reviews' => StaffReview::withTrashed()->where('user_id', $user->id)->where(fn ($query) => $query->where('is_shared', false)->orWhereNotNull('deleted_at'))->count(),
                 'dossier_entries' => DossierEntry::withTrashed()->where('user_id', $user->id)->where(fn ($query) => $query->where('is_shared', false)->orWhereNotNull('deleted_at'))->count(),

@@ -28,10 +28,16 @@ export default function InfoLayout({
     const { auth } = usePage<SharedProps>().props;
     const [view, setView] = useViewWidth();
     const [align] = useViewAlign();
+    // Abkürzungen erklärt das EduKSX-Glossary (config/staffing.php)
+    const explained = (
+        <div data-glossary className="contents">
+            {children}
+        </div>
+    );
     if (auth) {
         return (
             <AppLayout title={title} lead={lead}>
-                {children}
+                {explained}
             </AppLayout>
         );
     }
@@ -63,7 +69,7 @@ export default function InfoLayout({
                     </h1>
                     <p className="text-muted-foreground">{lead}</p>
                 </header>
-                {children}
+                {explained}
             </main>
             <StaffingFooter view={view} align={viewAlignClass(align)} />
         </div>

@@ -1,5 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import { Alert, buttonClasses } from '@eduksx/ui';
+import AccountNotices from '@/components/account-notices';
+import type { AccountNotice } from '@/components/account-notices';
 import CheckList from '@/components/check-list';
 import { Figures, Panel, Section } from '@/components/kit';
 import AppLayout from '@/layouts/app-layout';
@@ -8,6 +10,7 @@ import type { PageProps } from '@/types/shared';
 import type { Check, Snapshot, Staffing } from '@/types/planning';
 
 type Props = {
+    notices: AccountNotice[];
     own: {
         survey_status: string | null;
         workloads: {
@@ -37,7 +40,7 @@ type Props = {
 };
 
 /** Erster Blick: was offen ist und was als Nächstes ansteht. */
-export default function Overview({ own, summary }: Props) {
+export default function Overview({ notices, own, summary }: Props) {
     const { auth, planning } = usePage<PageProps>().props;
     const isSurveyOpen =
         own.survey_status === 'invited' || own.survey_status === 'in_progress';
@@ -52,6 +55,7 @@ export default function Overview({ own, summary }: Props) {
                     : undefined
             }
         >
+            <AccountNotices notices={notices} />
             {isSurveyOpen ? (
                 <Alert
                     title="Ihre Pensenumfrage ist offen"

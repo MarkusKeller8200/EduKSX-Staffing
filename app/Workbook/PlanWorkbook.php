@@ -47,6 +47,8 @@ final class PlanWorkbook
             $w['name'], $w['short_name'], $types[$w['staff_member_id']]->staff_type->label(), $types[$w['staff_member_id']]->employment_type->label(), $w['lessons'], $w['teaching_hours'], $w['class_teacher_hours'], $w['additional_hours'], $w['workload_percent'], $w['other_percent'], $w['total_percent'], $w['agreed']['percent'] ?? null,
         ), $view->workloads()));
 
+        $workbook->sheet('Präsenzliste', ['Name', 'Kürzel', 'Art', 'Unterschrift'], array_map(fn (array $w): array => self::row($w['name'], $w['short_name'], $types[$w['staff_member_id']]->staff_type->label(), null), $view->workloads()));
+
         $rows = [];
         $areas = JobDuty::query()->where('staffing_plan_id', $view->plan->id)->get()->keyBy('id');
         foreach ($data->duties as $duty) {

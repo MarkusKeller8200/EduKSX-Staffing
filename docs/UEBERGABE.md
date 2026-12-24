@@ -13,6 +13,9 @@ danach wird er geschlossen.
 
 - `main` enthält das ganze Modul (#11).
 - Blueprint 0.17.0-beta.1 ist angewendet, samt Labels und Meilensteinen (Admin-Issue #17).
+- Aus dem Konzept ergänzt (24.12.2026): Passkeys (#6), Auflagen 9, 12, 17, 21 (#5), Listen und Glossar (#10). Im Test.
+- Wartet auf andere: Row-Level-Security (#8) auf Prototyp und Entscheid DB-E5 in EduKSX-Architektur, Passkey-Pflicht auf
+  EduKSX-Core, OIDC auf die App-Registrierung im Mandanten der Schule.
 - Alle Einstellungen des Blueprints sind gesetzt, auch jene von Hand (24.12.2026): Themen, Schutz von `main` und
   Versions-Tags, Umgebungen, Merge-Regeln und Sicherheitsmeldungen. Die Variablen `APP_URL` und `DEPLOY_*` sind noch leer.
 - Entscheid 2026-12-24 (Kachel): öffentliche Projektseite (GitHub Pages, Ordner `site/`) ist eingeschaltet.
@@ -21,8 +24,8 @@ danach wird er geschlossen.
 
 **Offene Issues und ihr Status**
 
-Siehe [PROJEKTSTAND.md](PROJEKTSTAND.md) › «Offen bzw. geplant». #3, #5 bis #10 und #19 stehen auf `triage` (**nicht umgesetzt**, erst nach
-Freigabe).
+Siehe [PROJEKTSTAND.md](PROJEKTSTAND.md) › «Offen bzw. geplant». #3, #5 bis #10 und #19 stehen auf `triage` (erst nach
+Freigabe; #5, #6 und #10 sind teilweise umgesetzt).
 
 **Abgelegte Dateien aus Chats:** keine
 

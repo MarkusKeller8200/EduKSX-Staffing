@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Pages;
 
+use App\Enums\StaffType;
 use App\Http\PlanContext;
 use App\Http\Present;
 use App\Models\Deadline;
 use App\Models\StaffMember;
 use App\Models\WorkloadSurvey;
 use App\Planning\Calculator;
+use App\Services\AccountNotices;
 use App\Services\OwnData;
 use App\Services\PlanView;
 use App\Services\VzeTool;
@@ -26,6 +28,7 @@ class PlanningPages extends PageController
 
         return Inertia::render('uebersicht', [
             ...($context->can('planning.read_school') || $context->can('care.read_school') ? $context->props() : []),
+            'notices' => AccountNotices::recent($this->me()),
             'own' => ['survey_status' => $survey?->status->value, 'workloads' => OwnData::workloads($this->me())],
             'summary' => $view !== null ? $this->summary($view) : null,
         ]);
@@ -117,6 +120,26 @@ class PlanningPages extends PageController
             'releases' => $this->view($context)->releases(),
             'events' => Present::planningEvents($this->view($context)->plan->id, self::people($this->view($context))),
         ]);
+    }
+
+    /** Pensenübersicht und Präsenzliste zum Drucken (ST-G2), nur mit den Angaben, die auf dem Papier stehen. */
+    public function lists(): Response
+    {
+        return $this->planPage('planung/listen', [], function (PlanContext $context): array {
+            $view = $this->view($context);
+            $releases = $view->releases();
+            $types = StaffMember::query()->where('staffing_plan_id', $view->plan->id)->pluck('staff_type', 'id');
+            $people = array_map(fn (array $workload): array => [
+                'id' => $workload['staff_member_id'],
+                'staff_type' => $types[$workload['staff_member_id']]->value,
+                'agreed_percent' => $workload['agreed']['percent'] ?? null,
+                'status' => $releases[$workload['staff_member_id']]['status'] ?? null,
+                ...array_intersect_key($workload, array_flip(['name', 'short_name', 'lessons', 'workload_percent', 'other_percent', 'total_percent'])),
+            ], $view->workloads());
+            usort($people, fn (array $a, array $b): int => strcoll($a['name'], $b['name']));
+
+            return ['people' => $people, 'staffTypes' => StaffType::options()];
+        });
     }
 
     /** @return array<string, string> staff_members.id → Name */

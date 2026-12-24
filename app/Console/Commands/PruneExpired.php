@@ -20,6 +20,8 @@ use App\Models\StaffMember;
 use App\Models\StaffReview;
 use App\Models\User;
 use App\Models\WorkloadSurvey;
+use EduKSX\Core\Auth\Passkeys;
+use EduKSX\Core\Data\DataChanges;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -72,14 +74,14 @@ class PruneExpired extends Command
         $plans = StaffingPlan::query()->whereIn('school_year_id', $this->yearsBefore('survey_years'))->select('id');
         $query = WorkloadSurvey::query()->whereIn('staff_member_id', StaffMember::withTrashed()->whereIn('staffing_plan_id', $plans)->select('id'));
 
-        return $isRun ? $query->delete() : $query->count();
+        return $isRun ? $this->purge($query) : $query->count();
     }
 
     private function absences(bool $isRun): int
     {
         $query = Absence::withTrashed()->where('valid_until', '<', $this->before((int) config('staffing.retention.absence_years')));
 
-        return $isRun ? $query->forceDelete() : $query->count();
+        return $isRun ? $this->purge($query) : $query->count();
     }
 
     /**
@@ -92,7 +94,7 @@ class PruneExpired extends Command
         foreach (DossierCategory::query()->get() as $category) {
             $query = DossierEntry::withTrashed()->where('dossier_category_id', $category->id);
             $category->retention_years !== null ? $query->where('entry_on', '<', $this->before($category->retention_years)) : $this->afterLeaving($query, 'entry_on');
-            $count += $isRun ? $query->forceDelete() : $query->count();
+            $count += $isRun ? $this->purge($query) : $query->count();
         }
 
         return $count;
@@ -104,9 +106,10 @@ class PruneExpired extends Command
         if (! $isRun) {
             return $query->count();
         }
-        DossierEntry::withTrashed()->whereIn('staff_review_id', (clone $query)->select('id'))->update(['staff_review_id' => null]);
+        // je Zeile, damit der gelöste Verweis im Änderungsverlauf steht (Auflage 21)
+        DossierEntry::withTrashed()->whereIn('staff_review_id', (clone $query)->select('id'))->get()->each(fn (DossierEntry $entry) => $entry->update(['staff_review_id' => null]));
 
-        return $query->forceDelete();
+        return $this->purge($query);
     }
 
     /**
@@ -130,20 +133,18 @@ class PruneExpired extends Command
         if ($isRun) {
             foreach ($plans as $plan) {
                 $members = StaffMember::withTrashed()->where('staffing_plan_id', $plan->id)->select('id');
-                Absence::withTrashed()->where(fn ($query) => $query->whereIn('staff_member_id', $members)->orWhereIn('substitute_id', $members))->forceDelete();
-                Release::query()->whereIn('staff_member_id', $members)->delete();
-                MidYearChange::withTrashed()->where('staffing_plan_id', $plan->id)->forceDelete();
-                Assignment::withTrashed()->where('staffing_plan_id', $plan->id)->forceDelete();
-                JobDuty::withTrashed()->where('staffing_plan_id', $plan->id)->forceDelete();
-                SchoolClass::withTrashed()->where('staffing_plan_id', $plan->id)->forceDelete();
-                PlanResource::query()->where('staffing_plan_id', $plan->id)->delete();
-                CareOffering::query()->where('staffing_plan_id', $plan->id)->delete();
+                $this->purge(WorkloadSurvey::query()->whereIn('staff_member_id', $members));
+                $this->purge(Absence::withTrashed()->where(fn ($query) => $query->whereIn('staff_member_id', $members)->orWhereIn('substitute_id', $members)));
+                $this->purge(Release::query()->whereIn('staff_member_id', $members));
+                foreach ([MidYearChange::withTrashed(), Assignment::withTrashed(), JobDuty::withTrashed(), SchoolClass::withTrashed(), PlanResource::query(), CareOffering::query()] as $query) {
+                    $this->purge($query->where('staffing_plan_id', $plan->id));
+                }
                 $plan->coordinations()->delete();
-                StaffMember::withTrashed()->where('staffing_plan_id', $plan->id)->forceDelete();
+                $this->purge(StaffMember::withTrashed()->where('staffing_plan_id', $plan->id));
                 DB::table('planning_events')->where('staffing_plan_id', $plan->id)->delete();
                 $plan->delete();
             }
-            Deadline::query()->whereIn('school_year_id', $this->yearsBefore('plan_years'))->delete();
+            $this->purge(Deadline::query()->whereIn('school_year_id', $this->yearsBefore('plan_years')));
         }
 
         return $plans->count();
@@ -189,7 +190,10 @@ class PruneExpired extends Command
             DB::transaction(function () use ($row): void {
                 if ($row instanceof StaffMember) {
                     // Gelöscht wird nur ohne gültige Freigabe (RecordWriter::refuseInUse); frühere hielten sie sonst zurück
-                    Release::query()->where('staff_member_id', $row->id)->delete();
+                    $this->purge(Release::query()->where('staff_member_id', $row->id));
+                }
+                if ($row instanceof User) {
+                    Passkeys::forgetAccount($row->id);
                 }
                 $row->forceDelete();
             });
@@ -200,6 +204,26 @@ class PruneExpired extends Command
 
             return 0;
         }
+    }
+
+    /**
+     * Endgültig löschen, mit einem Nachweis je Zeile im Änderungsverlauf (Auflage 17): Tabelle, Kennung und Zeitpunkt,
+     * keine Inhalte. Unterlisten löscht die Datenbank mit der Zeile.
+     *
+     * @param  Builder<covariant Model>  $query
+     */
+    private function purge(Builder $query): int
+    {
+        $table = $query->getModel()->getTable();
+        $rows = $query->toBase()->get(['id', 'organization_id']);
+        foreach ($rows->chunk(500) as $chunk) {
+            DB::table($table)->whereIn('id', $chunk->pluck('id'))->delete();
+            foreach ($chunk as $row) {
+                DataChanges::write($table, (string) $row->id, 'deleted', [], (string) $row->organization_id);
+            }
+        }
+
+        return $rows->count();
     }
 
     /** @return list<string> Schuljahre, deren Ende vor der Frist liegt */

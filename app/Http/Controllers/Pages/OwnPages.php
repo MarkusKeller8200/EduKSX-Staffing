@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Pages;
 
 use App\Api\Definitions;
 use App\Http\Present;
+use App\Services\AccountNotices;
 use App\Services\OwnData;
 use App\Services\Surveys;
+use EduKSX\Core\Auth\Passkeys;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -31,6 +33,14 @@ class OwnPages extends PageController
 
     public function account(): Response
     {
-        return Inertia::render('konto', ['account' => Present::user($this->me()), 'needsTwoFactor' => $this->me()->needsTwoFactor()]);
+        $user = $this->me();
+
+        return Inertia::render('konto', [
+            'account' => Present::user($user),
+            'needsTwoFactor' => $user->needsTwoFactor(),
+            // erst mit zweitem Faktor, siehe Api\PasskeyController
+            'passkeys' => $user->hasTwoFactor() ? Passkeys::forOwner($user->id) : null,
+            'notices' => AccountNotices::recent($user),
+        ]);
     }
 }

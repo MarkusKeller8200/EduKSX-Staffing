@@ -98,14 +98,14 @@ Zentrale Formel (ST-Z1): VZE Berufsauftrag = Schülerzahl × Sozialindex × Korr
 | ID | Anforderung | Priorität | Status |
 | --- | --- | --- | --- |
 | STF-NF-01 | Rollen Schulleitung, Schulverwaltung, Leitung Tagesstrukturen, Mitarbeitende (eigene Umfrage, eigenes Pensum), Administration; Rechte als Matrix (Abschnitt 6). | MUSS | Im Test |
-| STF-NF-02 | Anmeldung nach KONZEPT-ANMELDUNG: Passkey für Erwachsene, vor dem Echtbetrieb OIDC mit dem Mandanten der Schule. | MUSS | In Arbeit (Passwort und zweiter Faktor; Passkey und OIDC fehlen) |
+| STF-NF-02 | Anmeldung nach KONZEPT-ANMELDUNG: Passkey für Erwachsene, vor dem Echtbetrieb OIDC mit dem Mandanten der Schule. | MUSS | In Arbeit (Passwort mit zweitem Faktor und Passkey im Test; Passkey-Pflicht kommt mit EduKSX-Core, OIDC fehlt) |
 | STF-NF-03 | Änderungsprotokoll auf Feldebene; Einsichtsprotokoll für Personaldossier und Gespräche. | MUSS | Im Test |
 | STF-NF-04 | Gleichzeitiges Arbeiten mit Konflikterkennung (ETag/If-Match, `version`). | MUSS | Im Test |
 | STF-NF-05 | Berechnungen (VZE, Pensum, Saldo) serverseitig und deterministisch; gleiche Eingaben → gleiche Ergebnisse wie im Prototyp (Referenztests). | MUSS | Im Test |
 | STF-NF-06 | Antwortzeit Übersichten < 1 s bei 100 Personen / 30 Klassen; Berechnung Stellenplan < 300 ms. | SOLL | Im Test (105 Personen, 30 Klassen: Seiten 0.1 bis 0.5 s, Stellenplan 0.15 s) |
 | STF-NF-07 | Barrierefreiheit WCAG 2.1 AA; CI MarKusSXCH; hell/dunkel. | MUSS | Im Test |
-| STF-NF-08 | Datenhaltung in der Schweiz; Mandantentrennung technisch durchgesetzt (Row-Level-Security). | MUSS | In Arbeit (Row-Level-Security fehlt) |
-| STF-NF-09 | Begriffe über EduKSX-Glossary (feste Version mit Prüfsumme). | SOLL | Offen |
+| STF-NF-08 | Datenhaltung in der Schweiz; Mandantentrennung technisch durchgesetzt (Row-Level-Security). | MUSS | In Arbeit (Trennung in der Anwendung mit Test über zwei Schulgemeinden; Row-Level-Security **ZU PRÜFEN**: Prototyp und Entscheid DB-E5 in EduKSX-Architektur stehen aus) |
+| STF-NF-09 | Begriffe über EduKSX-Glossary (feste Version mit Prüfsumme). | SOLL | Im Test (in Produktion aus bis zur Datenschutzprüfung) |
 
 ## 6. Umsetzung
 
@@ -207,14 +207,14 @@ Gemeinsame Prüfpunkte aller Module:
 | G-03 | Datenhaltung und Sicherungen in der Schweiz; Auftragsbearbeitungsvertrag mit dem Betreiber. | Datenschutz | Offen |
 | G-04 | Aufbewahrungs- und Löschfristen je Tabelle festgelegt (Archivgesetz, Personalrecht), Löschung bzw. Anonymisierung automatisiert. | Datenschutz | In Arbeit |
 | G-05 | Anmeldung nach KONZEPT-ANMELDUNG umgesetzt: Passkey für Erwachsene (AN13), vor dem Echtbetrieb OIDC mit dem Mandanten der Schule (AN12), Ident als weiterer Anbieter; zwei Notfallkonten. | Sicherheit | In Arbeit |
-| G-06 | Mandantentrennung technisch durchgesetzt (Row-Level-Security o. ä.) und mit Tests über zwei Mandanten belegt. | Sicherheit | Offen |
+| G-06 | Mandantentrennung technisch durchgesetzt (Row-Level-Security o. ä.) und mit Tests über zwei Mandanten belegt. | Sicherheit | In Arbeit (Test über zwei Mandanten da, Row-Level-Security siehe STF-NF-08) |
 | G-07 | Rechte-Matrix umgesetzt und je Rolle automatisiert getestet (positiv und negativ). | Sicherheit | Im Test |
 | G-08 | Änderungsprotokoll (wer, wann, alt/neu) für alle fachlichen Tabellen; Protokolle manipulationssicher und mit Frist. | Sicherheit | Im Test |
 | G-09 | Sicherheitsprüfung (OWASP ASVS Stufe 2, Penetrationstest) ohne offene hohe Befunde; CodeQL und Abhängigkeitsprüfung grün. | Sicherheit | Offen |
 | G-10 | OpenAPI-Beschreibung vollständig, Konformitätstests gegen die laufende API grün (Fehlerformat, ETag/If-Match, Seiten). | Schnittstellen | Im Test |
 | G-11 | Ereignisse an andere Module beschrieben, mit Wiederholung bei Ausfall und Idempotenz. | Schnittstellen | In Arbeit |
 | G-12 | Barrierefreiheit WCAG 2.1 AA geprüft (Tastatur, Screenreader, Kontrast, Status nicht nur über Farbe). | Bedienung | In Arbeit (axe ohne Befund, Screenreader offen) |
-| G-13 | Auftritt nach CI MarKusSXCH; keine Fremd-/Herstellernamen; Begriffe über EduKSX-Glossary. | Bedienung | Offen |
+| G-13 | Auftritt nach CI MarKusSXCH; keine Fremd-/Herstellernamen; Begriffe über EduKSX-Glossary. | Bedienung | Im Test |
 | G-14 | Sicherung und Wiederherstellung getestet; RTO/RPO dokumentiert und eingehalten. | Betrieb | Offen |
 | G-15 | Überwachung (Verfügbarkeit, Fehler, Laufzeiten) ohne Personendaten in Protokollen; Betriebshandbuch vorhanden. | Betrieb | Offen |
 | G-16 | Datenübernahme aus Prototyp bzw. Altsystem getestet; Testdaten des Prototyps nicht in der Produktion. | Betrieb | Offen |

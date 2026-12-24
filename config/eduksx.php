@@ -87,6 +87,8 @@ return [
         'login_path' => '/anmelden',
         'password_blocklist' => env('EDUKSX_PASSWORD_BLOCKLIST'),
         'step_up_minutes' => 10,
+        // rp_id leer = Host von APP_URL. Ändert er sich, gelten eingerichtete Passkeys nicht mehr
+        'passkeys' => ['rp_id' => env('EDUKSX_PASSKEYS_RP_ID'), 'rp_name' => 'EduKSX-Staffing', 'origins' => []],
     ],
 
     'rate_limit' => ['api' => (int) env('EDUKSX_RATE_LIMIT_API', 120)],

@@ -297,10 +297,11 @@ Farbcodes oder Symbolleisten.
 | ST-Z26 | weitere Blätter des VZE-Tools, Import daraus; Klassen von Kindergarten und Primarstufe im VZE-Tool | Offen |
 | ST-E6 | Mehrferien als Ressource | Offen |
 | ST-F7, ST-G3 | Ablauf in EduKSX-Flow, Soll für EduKSX-Time | Offen |
-| ST-G2 | Pensenübersicht als PDF, Präsenzlisten; Excel mit sechs Blättern ist da | Offen |
+| ST-G2 | Pensenübersicht und Präsenzliste unter `/planung/listen` (Druck oder PDF) und im Excel | Im Test |
 | ST-H5, ST-H6 | eigene Fragen je Schule, Sperrzeiten an den Stundenplan | Offen |
 | ST-I4, ST-J4 | Formulare und Unterschrift über EduKSX-Sign | Offen |
 | ST-J6, ST-J7 | Vorschläge für Stellvertretungen, Meldung über EduKSX-Connectors | Offen |
 | ST-K6 | Berechnung mit Betreuungsleitungen abstimmen | Offen |
-| ST-L3, ST-L7, ST-L8 | Passkey und OIDC, Hosting, Sicherung mit RTO und RPO | Offen |
-| ST-L10 | Abkürzungen über EduKSX-Glossary | Offen |
+| ST-L3 | Passkey ist da; Anmeldung über den Mandanten der Schule (OIDC) fehlt | In Arbeit |
+| ST-L7, ST-L8 | Hosting, Sicherung mit RTO und RPO | Offen |
+| ST-L10 | Abkürzungen über EduKSX-Glossary, in Produktion bis zur Datenschutzprüfung aus | Im Test |

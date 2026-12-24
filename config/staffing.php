@@ -26,6 +26,23 @@ return [
         'outbox_days' => 30,
     ],
 
+    /*
+    | Abkürzungen aus EduKSX-Glossary (ST-L10, STF-NF-09): feste Version mit Prüfsumme (SRI). Das Script sucht nur im
+    | Browser und nur in Erklärungen (data-glossary), nie in Tabellen und Eingaben; es sendet keine Inhalte und setzt keine
+    | Cookies. Das Glossary sieht dabei die IP-Adresse und die Adresse der Instanz ohne Pfad. In Produktion darum erst
+    | nach der Datenschutzprüfung einschalten. Neue Version: Version und Prüfsumme aus <origin>/embed/manifest.json.
+    */
+    'glossary' => (function (): array {
+        $allowed = ['https://glossary.eduksx.ch', 'https://glossary-dev.markussx.ch'];
+        $origin = in_array(env('GLOSSARY_EMBED_ORIGIN'), $allowed, true) ? (string) env('GLOSSARY_EMBED_ORIGIN') : $allowed[0];
+
+        return [
+            'enabled' => (bool) env('GLOSSARY_EMBED_ENABLED', ! in_array(env('APP_ENV'), ['production', 'prod'], true)),
+            'src' => $origin.'/embed/v1.2.0/glossary.js',
+            'integrity' => 'sha384-+BFraXYpissGXjzERt00dEHzNCvbIooq/fAAEK7I9ayr1AAlz/VlDM2qRN3XG+lJ',
+        ];
+    })(),
+
     'footer' => [
         'repository' => 'https://github.com/MarkusKeller8200/EduKSX-Staffing',
         'issues' => env('STAFFING_ISSUES_URL', 'https://github.com/MarkusKeller8200/EduKSX-Staffing/issues'),

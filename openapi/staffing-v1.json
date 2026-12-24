@@ -627,6 +627,394 @@
                 ]
             }
         },
+        "/api/v1/me/step-up/passkey/options": {
+            "post": {
+                "operationId": "createStepUpPasskeyOptions",
+                "summary": "Aufgabe für die Bestätigung mit Passkey",
+                "description": "Aufgabe für die Bestätigung mit Passkey.",
+                "tags": [
+                    "Eigene Daten"
+                ],
+                "x-eduksx-ability": "own.read",
+                "responses": {
+                    "200": {
+                        "description": "Erfolg",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PasskeyOptions"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Nicht angemeldet",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Kein Recht oder Anfrage nicht aus der Anwendung",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Passt nicht zum Stand der Daten",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Zu viele Anfragen",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/me/step-up/passkey": {
+            "post": {
+                "operationId": "confirmPasskey",
+                "summary": "Mit Passkey bestätigen",
+                "description": "Mit Passkey bestätigen.",
+                "tags": [
+                    "Eigene Daten"
+                ],
+                "x-eduksx-ability": "own.read",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeyAnswer"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Erfolg ohne Inhalt"
+                    },
+                    "401": {
+                        "description": "Nicht angemeldet",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Kein Recht oder Anfrage nicht aus der Anwendung",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Passt nicht zum Stand der Daten",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Angaben unvollständig oder falsch",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Zu viele Anfragen",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/me/passkeys/options": {
+            "post": {
+                "operationId": "createPasskeyOptions",
+                "summary": "Aufgabe zum Einrichten eines Passkeys",
+                "description": "Aufgabe zum Einrichten eines Passkeys.",
+                "tags": [
+                    "Eigene Daten"
+                ],
+                "x-eduksx-ability": "own.write",
+                "responses": {
+                    "200": {
+                        "description": "Erfolg",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PasskeyOptions"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Nicht angemeldet",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Kein Recht oder Anfrage nicht aus der Anwendung",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Passt nicht zum Stand der Daten",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Zu viele Anfragen",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/me/passkeys": {
+            "post": {
+                "operationId": "createPasskey",
+                "summary": "Passkey einrichten",
+                "description": "Passkey einrichten.",
+                "tags": [
+                    "Eigene Daten"
+                ],
+                "x-eduksx-ability": "own.write",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeyInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Erfolg",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Passkey"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Nicht angemeldet",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Kein Recht oder Anfrage nicht aus der Anwendung",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Passt nicht zum Stand der Daten",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Angaben unvollständig oder falsch",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Zu viele Anfragen",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/me/passkeys/{id}": {
+            "delete": {
+                "operationId": "deletePasskey",
+                "summary": "Passkey entfernen",
+                "description": "Passkey entfernen.",
+                "tags": [
+                    "Eigene Daten"
+                ],
+                "x-eduksx-ability": "own.write",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "0198f2a4-7c1e-7b3a-9d52-3f6a1b2c4d5e"
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Erfolg ohne Inhalt"
+                    },
+                    "401": {
+                        "description": "Nicht angemeldet",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Kein Recht oder Anfrage nicht aus der Anwendung",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Nicht gefunden oder nicht sichtbar",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Passt nicht zum Stand der Daten",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Zu viele Anfragen",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ]
+            }
+        },
         "/api/v1/org/staffing-plans/{id}/calculation": {
             "get": {
                 "operationId": "getPlanCalculation",
@@ -18074,6 +18462,80 @@
                     "next_cursor",
                     "has_more"
                 ]
+            },
+            "Passkey": {
+                "type": "object",
+                "description": "Eigener Passkey",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Kennung"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "synced": {
+                        "type": "boolean",
+                        "description": "auf mehreren Geräten verfügbar?"
+                    },
+                    "created_on": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "last_used_on": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date"
+                    }
+                },
+                "required": [
+                    "id",
+                    "label",
+                    "synced",
+                    "created_on"
+                ]
+            },
+            "PasskeyAnswer": {
+                "type": "object",
+                "properties": {
+                    "passkey": {
+                        "type": "string",
+                        "maxLength": 20000,
+                        "description": "Antwort des Geräts als JSON (WebAuthn)",
+                        "example": "{}"
+                    }
+                },
+                "required": [
+                    "passkey"
+                ]
+            },
+            "PasskeyInput": {
+                "type": "object",
+                "properties": {
+                    "passkey": {
+                        "type": "string",
+                        "maxLength": 20000,
+                        "description": "Antwort des Geräts als JSON (WebAuthn)",
+                        "example": "{}"
+                    },
+                    "label": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "example": "Laptop Büro"
+                    }
+                },
+                "required": [
+                    "passkey",
+                    "label"
+                ]
+            },
+            "PasskeyOptions": {
+                "type": "object",
+                "description": "Aufgabe für das Gerät (WebAuthn), einmal und 5 Minuten gültig",
+                "additionalProperties": true
             },
             "PeopleSelection": {
                 "type": "object",

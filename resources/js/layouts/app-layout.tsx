@@ -201,7 +201,10 @@ export default function AppLayout({
                                     ) : null}
                                 </div>
                                 {lead ? (
-                                    <p className="max-w-prose text-muted-foreground">
+                                    <p
+                                        data-glossary
+                                        className="max-w-prose text-muted-foreground"
+                                    >
                                         {lead}
                                     </p>
                                 ) : null}
