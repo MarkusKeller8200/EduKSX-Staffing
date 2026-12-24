@@ -16,6 +16,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - Abläufe: Jahresablauf, Pensenumfrage, Stellvertretungen mit Rapport, Mutationen und Tagesstrukturen.
 - Gespräche und Personaldossier je Schule, mit Protokoll jeder Einsicht.
 - VZE-Tool des Volksschulamts im Browser befüllen, nur in den Eingabezellen. Export der Planung als Excel.
+- Anmelden und Bestätigen mit Passkey, zusätzlich zur Authenticator-App.
+- Pensenübersicht und Präsenzliste zum Drucken, als PDF und im Excel.
+- Abkürzungen in Erklärungen, Hilfe und Gesetzen aus EduKSX-Glossary, in Produktion ab Werk aus.
 - Mehrere Schulen und Schuljahre, Übernahme ins Folgejahr, Papierkorb.
 - Schnittstelle `/api/v1` mit OpenAPI 3.1, Darstellung unter `/api/docs` und Postman-Sammlung.
 - Hilfe mit Bildern, durchsuchbare Gesetze (LPG, LPVO, VVO), Datenschutz, Einsatz von KI, Impressum, Versionen und Sitemap.
@@ -24,5 +27,6 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Datenschutz
 
+- Hinweis an die Person, wenn jemand anderes ihr Konto ändert. Auskunft mit Änderungsverlauf, Löschlauf mit Nachweis je Zeile.
 - Täglicher Löschlauf nach Frist, Export der eigenen Daten, Ausfallgrund nur als Kategorie. Die Befunde der Prüfung vom 24.12.2026
   stehen im [Register der Auflagen](docs/DATENSCHUTZ-AUFLAGEN.md).

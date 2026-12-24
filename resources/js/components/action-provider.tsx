@@ -3,6 +3,7 @@ import { Alert, Button, Dialog, Field, Input, useToast } from '@eduksx/ui';
 import { createContext, use, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { api } from '@/lib/api';
+import { messageOf, readPasskey, supportsPasskeys } from '@/lib/passkey';
 import type { ApiResult } from '@/lib/api';
 
 type Method = 'POST' | 'PUT' | 'PATCH' | 'DELETE';
@@ -24,8 +25,21 @@ export function ActionProvider({ children }: { children: ReactNode }) {
     const [code, setCode] = useState('');
     const [error, setError] = useState('');
     const [isBusy, setIsBusy] = useState(false);
+    // Aufgabe für den Passkey; bleibt leer, wenn keiner eingerichtet ist
+    const [challenge, setChallenge] =
+        useState<PublicKeyCredentialRequestOptionsJSON | null>(null);
     const answer = useRef<((confirmed: boolean) => void) | null>(null);
 
+    const prepare = async (): Promise<void> => {
+        setChallenge(null);
+        if (supportsPasskeys()) {
+            const options = await api<PublicKeyCredentialRequestOptionsJSON>(
+                'POST',
+                'me/step-up/passkey/options',
+            );
+            setChallenge(options.data);
+        }
+    };
     const settle = (confirmed: boolean): void => {
         setIsOpen(false);
         answer.current?.(confirmed);
@@ -41,6 +55,7 @@ export function ActionProvider({ children }: { children: ReactNode }) {
         setCode('');
         setError('');
         setIsOpen(true);
+        void prepare();
         const isConfirmed = await new Promise<boolean>((resolve) => {
             answer.current = resolve;
         });
@@ -61,6 +76,30 @@ export function ActionProvider({ children }: { children: ReactNode }) {
         }
     };
 
+    const confirmPasskey = async (
+        options: PublicKeyCredentialRequestOptionsJSON,
+    ): Promise<void> => {
+        setError('');
+        setIsBusy(true);
+        try {
+            const passkey = await readPasskey(options);
+            const result =
+                passkey === null
+                    ? null
+                    : await api('POST', 'me/step-up/passkey', { passkey });
+            if (result?.ok) {
+                settle(true);
+            } else {
+                setError(result?.errors.passkey ?? result?.detail ?? '');
+                // jede Aufgabe gilt nur einmal
+                await prepare();
+            }
+        } catch (cause) {
+            setError(messageOf(cause));
+        }
+        setIsBusy(false);
+    };
+
     return (
         <SendContext value={send}>
             {children}
@@ -68,7 +107,7 @@ export function ActionProvider({ children }: { children: ReactNode }) {
                 open={isOpen}
                 onOpenChange={(open) => (open ? undefined : settle(false))}
                 title="Bitte kurz bestätigen"
-                description="Diese Änderung betrifft Konten. Geben Sie den aktuellen Code Ihrer Authenticator-App ein."
+                description="Diese Änderung betrifft ein Konto. Geben Sie den aktuellen Code Ihrer Authenticator-App ein."
                 size="sm"
             >
                 <form
@@ -86,6 +125,15 @@ export function ActionProvider({ children }: { children: ReactNode }) {
                     <Button type="submit" loading={isBusy}>
                         Bestätigen
                     </Button>
+                    {challenge ? (
+                        <Button
+                            variant="outline"
+                            disabled={isBusy}
+                            onClick={() => void confirmPasskey(challenge)}
+                        >
+                            Mit Passkey bestätigen
+                        </Button>
+                    ) : null}
                 </form>
             </Dialog>
         </SendContext>

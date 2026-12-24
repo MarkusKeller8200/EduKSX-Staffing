@@ -59,6 +59,8 @@ docker compose exec app php artisan staffing:admin-anlegen
 Der letzte Befehl gibt einen Link aus, unter dem die Administration ihr Passwort setzt. Weitere Konten entstehen in der
 Anwendung unter «Konten». `docker/.env` und `docker/secrets/` sind von Git und vom Image ausgeschlossen.
 
+Passkeys gelten für den Host von `APP_URL`. Ändert er sich, richten alle ihre Passkeys neu ein; Passwort und Code gelten weiter.
+
 **Aktualisieren:** neuen Stand holen, sichern, `docker compose up -d --build`. Die Migrationen laufen beim Start.
 
 ### Sicherung

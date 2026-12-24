@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Data\StaffingTables;
 use App\Enums\Role;
 use App\Models\Absence;
 use App\Models\DossierCategory;
@@ -128,6 +129,12 @@ final class ProcessTest extends StaffingTestCase
         $export = $this->getJson('/api/v1/me/export')->assertOk();
         $export->assertJsonPath('not_shared.planning_remarks', 1)->assertJsonPath('not_shared.dossier_entries', 2);
         $this->assertStringNotContainsString('wieder 1A übernehmen', $export->getContent());
+        // Verlauf nur mit den Feldern, ohne Namen und ohne nicht freigegebene Gespräche und Einträge (Auflage 9)
+        $changes = collect($export->json('changes'));
+        $this->assertContains('Freigabe', $changes->pluck('subject'));
+        $this->assertSame(['occurred_at', 'subject', 'action', 'fields', 'by_self'], array_keys($changes->first()));
+        $this->assertCount(StaffReview::query()->where('user_id', $lea->id)->where('is_shared', true)->count(), $changes->where('subject', StaffingTables::all()['staff_reviews']['table'][0])->where('action', 'created'));
+        $this->assertStringNotContainsString('Petra Leitwerk', (string) json_encode($changes, JSON_UNESCAPED_UNICODE));
         // ohne Freigabe kein Entwurf
         $this->signIn($this->named('Jonas Beispiel'))->getJson('/api/v1/me/workloads')->assertOk()->assertJsonPath('data.0.snapshot', null);
     }
@@ -137,12 +144,17 @@ final class ProcessTest extends StaffingTestCase
         $this->artisan('staffing:loeschfristen --ausfuehren')->assertSuccessful();
         $this->assertSame(5, DossierEntry::query()->count());
         // nach Ablauf aller Fristen bleibt von der Planung nichts übrig, auch nicht im Papierkorb
+        [$reviews, $members] = [StaffReview::withTrashed()->pluck('id'), DB::table('staff_members')->count()];
         $this->travelTo(now()->setDate(2045, 1, 20));
         $this->artisan('staffing:loeschfristen --ausfuehren')->assertSuccessful();
         foreach (['staffing_plans', 'staff_members', 'classes', 'assignments', 'assignment_allocations', 'job_duties', 'releases', 'workload_surveys', 'absences', 'mid_year_changes', 'staff_reviews', 'dossier_entries', 'care_offerings', 'planning_events'] as $table) {
             $this->assertDatabaseCount($table, 0);
         }
         $this->assertGreaterThan(0, DB::table('subjects')->count());
+        // Nachweis je gelöschter Zeile, ohne Inhalte (Auflage 17)
+        $proofs = DB::table('data_changes')->where('action', 'deleted')->whereNull('changes')->get();
+        $this->assertEqualsCanonicalizing($reviews->all(), $proofs->where('subject_type', 'staff_reviews')->pluck('subject_id')->all());
+        $this->assertCount($members, $proofs->where('subject_type', 'staff_members'));
     }
 
     public function test_tagesstrukturen(): void

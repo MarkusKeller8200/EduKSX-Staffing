@@ -17,6 +17,7 @@ function Shot({ name, alt }: { name: string; alt: string }) {
 const TOPICS = [
     ['umfrage', 'Pensenumfrage ausfüllen'],
     ['pensum', 'Mein Pensum'],
+    ['passkey', 'Mit Passkey anmelden'],
     ['planen', 'Schuljahr planen'],
     ['freigeben', 'Pensen freigeben'],
     ['vze', 'VZE-Tool'],
@@ -73,6 +74,27 @@ export default function Help() {
                     Sie noch nichts.
                 </p>
             </InfoSection>
+            <InfoSection id="passkey" title="Mit Passkey anmelden">
+                <ol>
+                    <li>
+                        Öffnen Sie <a href="/konto">Konto</a> und richten Sie
+                        zuerst den zweiten Faktor ein.
+                    </li>
+                    <li>
+                        Geben Sie bei «Passkeys» dem Gerät einen Namen und
+                        tippen Sie auf «Passkey einrichten».
+                    </li>
+                    <li>
+                        Danach genügt beim Anmelden «Mit Passkey anmelden», mit
+                        Fingerabdruck, Gesicht oder PIN.
+                    </li>
+                </ol>
+                <p>
+                    Richten Sie Passkeys nur auf dem eigenen Gerät ein. Geht es
+                    verloren, entfernen Sie den Passkey unter «Konto» und melden
+                    sich mit Passwort und Code an.
+                </p>
+            </InfoSection>
             <InfoSection id="planen" title="Schuljahr planen">
                 <ol>
                     <li>Wählen Sie oben die Schule und das Schuljahr.</li>
@@ -91,6 +113,11 @@ export default function Help() {
                             Unterricht und Einsätze
                         </a>
                         : Teilen Sie Lektionen und Aufgaben Personen zu.
+                    </li>
+                    <li>
+                        <a href="/planung/listen">Listen zum Drucken</a>:
+                        Pensenübersicht und Präsenzliste, auf Papier oder als
+                        PDF.
                     </li>
                     <li>
                         <a href="/planung/personen">Personen und Pensen</a>:

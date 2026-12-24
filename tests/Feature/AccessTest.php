@@ -33,6 +33,7 @@ final class AccessTest extends StaffingTestCase
         '/planung/berufsauftrag' => self::PLANNING,
         '/planung/ressourcen' => self::PLANNING,
         '/planung/freigaben' => self::PLANNING,
+        '/planung/listen' => self::PLANNING,
         '/planung/vze-tool' => self::PLANNING,
         '/planung/export' => self::PLANNING,
         '/ablaeufe/jahresablauf' => self::PLANNING,

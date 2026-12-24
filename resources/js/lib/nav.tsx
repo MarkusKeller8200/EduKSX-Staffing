@@ -13,6 +13,7 @@ import {
     Layers,
     ListChecks,
     MessagesSquare,
+    Printer,
     Repeat,
     School,
     Settings,
@@ -110,6 +111,13 @@ export function navGroups(can: Can): NavGroup[] {
                         'Freigaben',
                         '/planung/freigaben',
                         <BadgeCheck />,
+                    ),
+                plan &&
+                    link(
+                        'listen',
+                        'Listen zum Drucken',
+                        '/planung/listen',
+                        <Printer />,
                     ),
                 plan &&
                     link(

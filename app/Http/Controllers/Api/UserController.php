@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Auth\SecondFactor;
 use App\Auth\SetupLink;
 use App\Enums\Role;
 use App\Http\Controllers\Controller;
@@ -50,10 +51,14 @@ class UserController extends Controller
             throw new ProblemException(409, 'own_account', 'Die eigene Rolle lässt sich nicht ändern.');
         }
         $roleChanged = $data['role'] !== $user->role->value;
+        $emailChanged = $data['email'] !== $user->email;
         DB::transaction(function () use ($user, $data): void {
             $user->update(array_diff_key($data, ['school_ids' => 0]));
             $this->assignSchools($user, $data['school_ids']);
         });
+        if ($emailChanged) {
+            $this->log('account.email_changed', $user);
+        }
         if ($roleChanged) {
             $this->endSessions($user);
             $this->log('account.role_changed', $user, ['role' => $data['role']]);
@@ -98,16 +103,11 @@ class UserController extends Controller
         if ($user->id === $this->me()->id || $user->role === Role::Admin) {
             throw new ProblemException(409, 'server_only', 'Für dieses Konto geht das nur auf dem Server: php artisan staffing:zweiten-faktor-zuruecksetzen');
         }
-        self::clearTwoFactor($user);
+        SecondFactor::reset($user);
         $this->endSessions($user);
         $this->log('mfa.reset', $user);
 
         return $this->json(Present::user($user), 200, $user);
-    }
-
-    public static function clearTwoFactor(User $user): void
-    {
-        $user->update(['two_factor_secret' => null, 'two_factor_confirmed_at' => null, 'two_factor_recovery_codes' => null, 'two_factor_last_step' => null]);
     }
 
     private function account(Request $request, string $id): User

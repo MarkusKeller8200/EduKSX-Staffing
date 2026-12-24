@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasskeyLoginController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\Pages\AdminPages;
@@ -19,6 +20,10 @@ Route::middleware('guest')->group(function (): void {
     Route::post('/anmelden', [LoginController::class, 'store'])->middleware('throttle:login')->name('login.store');
     Route::get('/anmelden/code', [TwoFactorController::class, 'challenge'])->name('login.code');
     Route::post('/anmelden/code', [TwoFactorController::class, 'verify'])->middleware('throttle:login')->name('login.verify');
+    Route::controller(PasskeyLoginController::class)->middleware('throttle:login')->group(function (): void {
+        Route::post('/anmelden/passkey/optionen', 'options')->block()->name('login.passkey.options');
+        Route::post('/anmelden/passkey', 'store')->block()->name('login.passkey');
+    });
     Route::get('/anmelden/passwort/{user}', [PasswordController::class, 'show'])->whereUuid('user')->name('password.setup');
     Route::post('/anmelden/passwort/{user}', [PasswordController::class, 'store'])->whereUuid('user')->middleware('throttle:login')->name('password.store');
 });
@@ -49,6 +54,7 @@ Route::middleware('auth')->group(function (): void {
             Route::get('/personen/{id}', 'member')->whereUuid('id')->name('planning.member');
             Route::get('/berufsauftrag', 'duties')->name('planning.duties');
             Route::get('/ressourcen', 'resources')->name('planning.resources');
+            Route::get('/listen', 'lists')->name('planning.lists');
             Route::get('/freigaben', 'releases')->name('planning.releases');
         });
         Route::get('/export', ExportController::class)->name('planning.export');

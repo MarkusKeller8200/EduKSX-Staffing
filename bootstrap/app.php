@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\CanAny;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\ReloadForLogin;
 use App\Http\Middleware\RequireAppRequest;
 use App\Http\Middleware\SetOrganization;
 use App\Http\Pages\ErrorPage;
@@ -34,6 +35,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             SessionTimeout::class,
             SetOrganization::class,
+            ReloadForLogin::class,
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
         ]);

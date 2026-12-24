@@ -2,6 +2,7 @@
 
 use App\Api\Definitions;
 use App\Http\Controllers\Api\MeController;
+use App\Http\Controllers\Api\PasskeyController;
 use App\Http\Controllers\Api\PlanController;
 use App\Http\Controllers\Api\ResourceController;
 use App\Http\Controllers\Api\SettingsController;
@@ -23,6 +24,15 @@ Route::middleware(['auth', 'throttle:api'])->group(function (): void {
             Route::post('workload-survey/submission', 'submitSurvey');
         });
         Route::post('step-up', 'stepUp');
+    });
+    Route::prefix('me')->controller(PasskeyController::class)->group(function (): void {
+        Route::post('step-up/passkey/options', 'stepUpOptions')->block();
+        Route::post('step-up/passkey', 'stepUp')->block();
+        Route::middleware(['can:own.write', 'eduksx.step-up'])->group(function (): void {
+            Route::post('passkeys/options', 'options')->block();
+            Route::post('passkeys', 'store')->block();
+            Route::delete('passkeys/{id}', 'destroy');
+        });
     });
 
     Route::prefix('org')->group(function (): void {

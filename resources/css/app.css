@@ -9,3 +9,12 @@
 
 @source '../views';
 @source '../../node_modules/@eduksx/ui/dist';
+
+/* Auf Papier nur der Inhalt: ohne Menü und Fusszeile */
+@media print {
+    body aside,
+    body footer,
+    [data-print='hide'] {
+        display: none !important;
+    }
+}

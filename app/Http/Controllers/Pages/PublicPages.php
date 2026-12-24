@@ -32,6 +32,7 @@ class PublicPages extends Controller
         return Inertia::render('info/datenschutz', [
             'imprint' => InstanceSettings::imprint(),
             'retention' => array_map(intval(...), (array) config('staffing.retention')),
+            'glossary' => (bool) config('staffing.glossary.enabled'),
         ]);
     }
 

@@ -1,6 +1,7 @@
 import { useForm } from '@inertiajs/react';
 import { Button, Field, Input } from '@eduksx/ui';
 import type { FormEvent } from 'react';
+import { PasskeyLogin } from '@/components/passkeys';
 import AuthLayout from '@/layouts/auth-layout';
 
 /** Anmeldung mit lokalem Konto; Leitung und Verwaltung bestätigen danach mit einem Code (KONZEPT-ANMELDUNG §3). */
@@ -37,6 +38,7 @@ export default function Login() {
                     Anmelden
                 </Button>
             </form>
+            <PasskeyLogin />
             <p className="text-sm text-muted-foreground">
                 Kein Konto oder Passwort vergessen? Die Administration Ihrer
                 Schule schickt Ihnen einen Link zum Setzen des Passworts.

@@ -31,7 +31,7 @@ Kantons Zürich, für die Anmeldung die Informationssicherheit nach IDG (beides 
 | Wünsche zum Pensum erheben | Wünsche, Sperrzeiten, freie Tage | `workload_surveys` | eigene Person, Schulleitung | 2 Jahre nach Ende des Schuljahrs | Im Test |
 | Ausfälle vertreten und melden | Zeitraum, Kategorie des Grunds (besonders schützenswert) | `absences`, `absence_reports` | Schulleitung, Schulverwaltung | 5 Jahre nach dem Ende | Im Test |
 | Personalführung | Gespräche, Beurteilungen, Dossiereinträge (besonders schützenswert) | `staff_reviews`, `dossier_categories`, `dossier_templates`, `dossier_entries` | Schulleitung der Schule; Schulverwaltung nur Anstellung und Freigegebenes | je Kategorie, sonst 10 Jahre nach der letzten Planung | Im Test |
-| Anmelden und Rechte | Name, E-Mail, Rolle, zweiter Faktor (verschlüsselt) | `users`, `school_assignments` | Administration | 90 Tage nach der Sperre, sobald Planung und Dossier gelöscht sind | Im Test |
+| Anmelden und Rechte | Name, E-Mail, Rolle, zweiter Faktor (verschlüsselt), Passkeys (öffentlicher Schlüssel, Bezeichnung) | `users`, `school_assignments`, `auth_passkeys` | Administration | 90 Tage nach der Sperre, sobald Planung und Dossier gelöscht sind | Im Test |
 | Ereignisse melden | nur Kennungen | `outbox_events` | künftig EduKSX-Connect | 30 Tage | Im Test |
 
 ## 3. Bekanntgaben und Unterauftragnehmer
@@ -39,9 +39,10 @@ Kantons Zürich, für die Anmeldung die Informationssicherheit nach IDG (beides 
 | Empfänger | Zweck | Daten | Grundlage | Status |
 |---|---|---|---|---|
 | Volksschulamt | VZE-Tool, durch die Schule selbst eingereicht | Klassen, Stellen, Namen der Klassenlehrpersonen soweit das Tool sie verlangt | LPVO (ZU PRÜFEN) | Im Test |
+| EduKSX-Glossary, nur wenn eingeschaltet | Abkürzungen erklären | IP-Adresse und Herkunft, keine Inhalte | ZU PRÜFEN | Offen |
 | Betreiber des Servers | Betrieb, Sicherung | alle, verschlüsselt übertragen | Vertrag | Offen |
 
-Weitere Empfänger gibt es nicht. Die Anwendung lädt nichts von fremden Servern.
+Weitere Empfänger gibt es nicht.
 
 ## 4. Massnahmen
 

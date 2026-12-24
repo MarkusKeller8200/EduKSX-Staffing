@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Http\Controllers\Api\UserController;
+use App\Auth\SecondFactor;
 use App\Models\User;
 use EduKSX\Core\Auth\LocalLogin;
 use EduKSX\Core\Data\Actor;
@@ -27,7 +27,7 @@ class ResetTwoFactor extends Command
         if (! $this->option('force') && ! $this->components->confirm('Identität geprüft und zweiten Faktor wirklich zurücksetzen?')) {
             return self::FAILURE;
         }
-        UserController::clearTwoFactor($user);
+        SecondFactor::reset($user);
         DB::table((string) config('session.table', 'sessions'))->where('user_id', $user->id)->delete();
         LocalLogin::log('mfa.reset', $user->organization_id, Actor::console(), ['user_id' => $user->id]);
         $this->components->info('Zurückgesetzt. Die Person richtet ihn bei der nächsten Anmeldung neu ein.');

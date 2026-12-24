@@ -4,6 +4,7 @@ namespace App\Auth;
 
 use App\Models\User;
 use EduKSX\Core\Auth\LocalLogin;
+use EduKSX\Core\Auth\Passkeys;
 use EduKSX\Core\Auth\RecoveryCodes;
 use EduKSX\Core\Auth\StepUp;
 use EduKSX\Core\Auth\Totp;
@@ -53,20 +54,39 @@ final class SecondFactor
     /** Anmeldung abschliessen: neue Sitzungs-ID, Bestätigung merken, Protokoll. */
     public static function signIn(Request $request, User $user, bool $confirmed): void
     {
-        $request->session()->forget(self::PENDING);
-        Auth::guard('web')->login($user);
-        $request->session()->regenerate();
+        self::startSession($request, $user);
         if ($confirmed) {
             self::confirm($request, $user);
         }
-        $user->forceFill(['last_login_on' => now()->format('Y-m-d')])->saveQuietly();
         LocalLogin::log('login.succeeded', $user->organization_id, new Actor('user', $user->id));
     }
 
-    public static function confirm(Request $request, User $user): void
+    /** Ein geprüfter Passkey zählt als beide Faktoren; den Eintrag im Protokoll schreibt eduksx/core. */
+    public static function signInWithPasskey(Request $request, User $user): void
+    {
+        self::startSession($request, $user);
+        self::confirm($request, $user, isPasskey: true);
+    }
+
+    private static function startSession(Request $request, User $user): void
+    {
+        $request->session()->forget(self::PENDING);
+        Auth::guard('web')->login($user);
+        $request->session()->regenerate();
+        $user->forceFill(['last_login_on' => now()->format('Y-m-d')])->saveQuietly();
+    }
+
+    public static function confirm(Request $request, User $user, bool $isPasskey = false): void
     {
         $request->session()->put(self::CONFIRMED, now()->getTimestamp());
-        StepUp::confirmed($request, false, $user->id);
+        StepUp::confirmed($request, $isPasskey, $user->id);
+    }
+
+    /** Zurücksetzen durch die Administration, z. B. nach Geräteverlust: Auch die Passkeys gelten nicht mehr. */
+    public static function reset(User $user): void
+    {
+        Passkeys::forgetAccount($user->id);
+        $user->update(['two_factor_secret' => null, 'two_factor_confirmed_at' => null, 'two_factor_recovery_codes' => null, 'two_factor_last_step' => null]);
     }
 
     /** Neuer, noch unbestätigter Schlüssel. */

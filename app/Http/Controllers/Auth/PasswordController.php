@@ -6,6 +6,7 @@ use App\Auth\SetupLink;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use EduKSX\Core\Auth\LocalLogin;
+use EduKSX\Core\Auth\Passkeys;
 use EduKSX\Core\Auth\PasswordRules;
 use EduKSX\Core\Data\Actor;
 use Illuminate\Http\RedirectResponse;
@@ -31,6 +32,12 @@ class PasswordController extends Controller
         $account = SetupLink::account($request, $user);
         $this->change($account, $request->validate(['password' => ['required', 'string', 'confirmed', PasswordRules::rule($account->needsTwoFactor())]])['password']);
 
+        // Der Link ist auch der Weg zurück nach einem fremden Zugriff: Fremde Passkeys dürfen ihn nicht überleben
+        $removed = Passkeys::forgetAccount($account->id);
+        if ($removed > 0) {
+            LocalLogin::log('passkey.removed', $account->organization_id, new Actor('user', $account->id), ['count' => $removed, 'step' => 'password_link']);
+        }
+
         return redirect()->route('login')->with('status', 'Passwort gesetzt. Bitte melden Sie sich an.');
     }
 
@@ -46,7 +53,7 @@ class PasswordController extends Controller
         }
         $this->change($user, $data['password'], $request->session()->getId());
 
-        return back()->with('status', 'Passwort geändert. Andere Sitzungen sind abgemeldet.');
+        return back()->with('status', 'Passwort geändert. Andere Sitzungen sind abgemeldet. Bitte prüfen Sie auch, ob Sie alle Passkeys kennen.');
     }
 
     /** Ein neues Passwort beendet alle anderen Sitzungen. */

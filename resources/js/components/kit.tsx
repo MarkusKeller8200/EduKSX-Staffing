@@ -35,7 +35,10 @@ export function Section({
                         {title}
                     </h2>
                     {description ? (
-                        <p className="max-w-prose text-sm text-muted-foreground">
+                        <p
+                            data-glossary
+                            className="max-w-prose text-sm text-muted-foreground"
+                        >
                             {description}
                         </p>
                     ) : null}
