@@ -16,12 +16,14 @@ use App\Services\PlanView;
 use App\Services\RecordWriter;
 use App\Services\Releases;
 use App\Services\Rollover;
+use App\Services\Substitutes;
 use App\Services\Surveys;
 use App\Services\VzeTool;
 use App\Support\SchoolAccess;
 use EduKSX\Core\Http\ETag;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 /** Fachaktionen einer Planung (KONZEPT-STAFFING §6 API): berechnen, freigeben, anstellen, einladen, übernehmen. */
 class PlanController extends Controller
@@ -49,6 +51,12 @@ class PlanController extends Controller
     public function vzeTool(string $id): JsonResponse
     {
         return $this->json(VzeTool::data($this->view($id)));
+    }
+
+    /** Soll-Arbeitszeit aus freigegebenen Pensen (ST-G3). */
+    public function targetHours(string $id): JsonResponse
+    {
+        return $this->json($this->view($id)->targetHours());
     }
 
     public function workload(string $id): JsonResponse
@@ -159,6 +167,15 @@ class PlanController extends Controller
         Surveys::apply($survey);
 
         return $this->json(Definitions::get('workload-surveys')->present($survey), 200, $survey);
+    }
+
+    /** Vorschläge für eine Stellvertretung (ST-J6). */
+    public function substitutes(string $id): JsonResponse
+    {
+        /** @var Absence $absence */
+        $absence = SchoolAccess::query(Definitions::get('absences'), $this->me())->findOrFail($id);
+
+        return $this->json(Substitutes::for($absence, Gate::allows('surveys.manage')));
     }
 
     /** Einen Tag in den Rapport eintragen (ST-J3); ein vorhandener Tag wird ersetzt, 0 Lektionen löscht ihn. */

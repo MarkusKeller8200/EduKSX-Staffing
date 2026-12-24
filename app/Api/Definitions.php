@@ -49,7 +49,9 @@ use App\Models\StaffMember;
 use App\Models\StaffMemberSubject;
 use App\Models\StaffReview;
 use App\Models\Subject;
+use App\Models\SurveyQuestion;
 use App\Models\WorkloadSurvey;
+use App\Models\WorkloadSurveyAnswer;
 
 /**
  * Alle Ressourcen der API an einer Stelle. Daraus entstehen Prüfung der Eingaben, Ausgabe, Formulare der Oberfläche und
@@ -192,6 +194,7 @@ final class Definitions
                     'school_id' => 'ref:schools',
                     'school_year_id' => 'ref:school-years',
                     'student_count' => 'integer:0',
+                    'updated_student_count' => 'integer?',
                     'social_index' => 'decimal:6,2',
                     'gsl_first_year_count' => 'integer:0',
                     'gsl_following_year_count' => 'integer:0',
@@ -372,6 +375,15 @@ final class Definitions
                 ],
                 readOnly: ['*'],
             ),
+            'survey-questions' => new Definition(
+                SurveyQuestion::class, Scope::Plan, read: ['surveys.manage'], write: ['surveys.manage'],
+                fields: [
+                    'staffing_plan_id' => 'ref:staffing-plans',
+                    'question' => 'string:300',
+                    'sort_order' => 'integer:0',
+                    'is_active' => 'boolean:1',
+                ],
+            ),
             'workload-surveys' => new Definition(
                 WorkloadSurvey::class, Scope::Member, read: ['surveys.manage'], write: ['surveys.manage'],
                 fields: [
@@ -390,6 +402,12 @@ final class Definitions
                     'invited_at' => 'timestamp?',
                     'reminded_at' => 'timestamp?',
                     'submitted_at' => 'timestamp?',
+                ],
+                children: [
+                    'answers' => new Child(WorkloadSurveyAnswer::class, 'answers', [
+                        'survey_question_id' => 'ref:survey-questions',
+                        'answer' => 'string:1000',
+                    ]),
                 ],
                 readOnly: ['status', 'invited_at', 'reminded_at', 'submitted_at'],
             ),

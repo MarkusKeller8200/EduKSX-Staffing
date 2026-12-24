@@ -62,7 +62,10 @@ export default function Privacy({ imprint, retention, glossary }: Props) {
                         Einrichtung und der letzten Verwendung. Fingerabdruck,
                         Gesicht und PIN bleiben auf Ihrem Gerät.
                     </li>
-                    <li>Pensenumfrage: Ihre Wünsche und Bemerkungen.</li>
+                    <li>
+                        Pensenumfrage: Ihre Wünsche, Bemerkungen und Antworten
+                        auf Fragen Ihrer Schule.
+                    </li>
                     <li>
                         Ausfälle: Zeitraum, Vertretung und eine grobe Kategorie.
                         Nie eine Diagnose, es gibt dafür bewusst kein Feld.

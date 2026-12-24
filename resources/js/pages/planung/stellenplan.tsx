@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import {
+    Alert,
     Badge,
     buttonClasses,
     Table,
@@ -21,12 +22,17 @@ import type { Names, PageProps, PlanRecord } from '@/types/shared';
 import type {
     ClassInfo,
     ClassRecord,
+    Growth,
     ResourceUsage,
     Staffing,
 } from '@/types/planning';
 
 type Props = {
-    calculation: { staffing: Staffing; resources: ResourceUsage[] };
+    calculation: {
+        staffing: Staffing;
+        growth: Growth | null;
+        resources: ResourceUsage[];
+    };
     parameters: Record<string, number>;
     people: Names;
     classes: ClassRecord[];
@@ -185,6 +191,13 @@ export default function StaffingPlanPage({
                     </Table>
                 </Panel>
             </Section>
+            {calculation.growth ? (
+                <GrowthSection
+                    growth={calculation.growth}
+                    plan={plan}
+                    baseValue={p.base_value}
+                />
+            ) : null}
             {plan.coordinations.length > 0 ? (
                 <Section title="Koordination">
                     <ul>
@@ -249,6 +262,50 @@ export default function StaffingPlanPage({
             </Section>
             <BudgetLock plan={plan} />
         </AppLayout>
+    );
+}
+
+/** Kredit bei Zunahme der Schülerzahl nach dem Stichtag (ST-Z10). */
+function GrowthSection({
+    growth,
+    plan,
+    baseValue,
+}: {
+    growth: Growth;
+    plan: PlanRecord;
+    baseValue: number;
+}) {
+    const { students } = growth;
+
+    return (
+        <Section
+            title="Veränderung nach dem Stichtag"
+            description={`${plan.student_count} Schüler:innen am Stichtag, neu ${plan.updated_student_count}.`}
+        >
+            <Figures
+                items={[
+                    {
+                        label: 'Schüler:innen',
+                        value: students > 0 ? `+${students}` : students,
+                    },
+                    {
+                        label: 'VZE',
+                        value: num(growth.fte, 4),
+                        hint: `${students} × ${num(plan.social_index)} / 100 / ${num(baseValue, 4)}`,
+                    },
+                    { label: 'Wochenlektionen', value: num(growth.lessons) },
+                ]}
+            />
+            <Alert
+                variant={growth.is_credit || students < 0 ? 'info' : undefined}
+            >
+                {growth.is_credit
+                    ? 'Ab fünf zusätzlichen Schüler:innen ist ein Kredit aus dem Stellenpool möglich. Bitte beim Volksschulamt beantragen und danach als Mutation mit der Finanzierung «Stellenpool» erfassen.'
+                    : students < 0
+                      ? 'Bei weniger Schüler:innen kann der Kanton VZE zurückfordern.'
+                      : 'Unter fünf zusätzlichen Schüler:innen gibt es keinen Kredit.'}
+            </Alert>
+        </Section>
     );
 }
 

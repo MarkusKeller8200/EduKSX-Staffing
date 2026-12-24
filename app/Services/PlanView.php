@@ -29,6 +29,7 @@ final class PlanView
         return [
             'staffing_plan_id' => $this->plan->id,
             'staffing' => array_map(self::round(...), $this->calculator->staffing()),
+            'growth' => self::roundAll($this->calculator->growth()),
             'resources' => $this->resources(),
         ];
     }
@@ -78,6 +79,27 @@ final class PlanView
         }
 
         return $rows;
+    }
+
+    /**
+     * Soll-Arbeitszeit aus den freigegebenen Pensen (ST-G3), für EduKSX-Time. Entwürfe erscheinen nicht.
+     *
+     * @return array{school_year: array{name: string, starts_on: string, ends_on: string}, data: list<array{staff_member_id: string, platform_id: string|null, status: string, released_at: string, workload_percent: float, net_annual_hours: float, target_hours: float}>}
+     */
+    public function targetHours(): array
+    {
+        $rows = [];
+        foreach (Releases::active($this->plan)->with('staffMember.user')->orderBy('released_at')->orderBy('id')->get() as $release) {
+            $percent = (float) $release->snapshot['workload_percent'];
+            $net = $this->calculator->workload($release->staff_member_id)['net_annual_hours'];
+            $rows[] = [
+                'staff_member_id' => $release->staff_member_id, 'platform_id' => $release->staffMember->user->platform_id, 'status' => $release->status->value, 'released_at' => $release->released_at->format('Y-m-d\TH:i:s\Z'),
+                'workload_percent' => $percent, 'net_annual_hours' => self::round($net), 'target_hours' => round($percent / 100 * $net, 1),
+            ];
+        }
+        $year = $this->plan->schoolYear;
+
+        return ['school_year' => ['name' => $year->name, 'starts_on' => substr($year->starts_on, 0, 10), 'ends_on' => substr($year->ends_on, 0, 10)], 'data' => $rows];
     }
 
     /**

@@ -1,7 +1,7 @@
-import { Alert, Button } from '@eduksx/ui';
+import { Alert, Button, Field, Textarea } from '@eduksx/ui';
 import { useState } from 'react';
 import { ActionError, useAction } from '@/components/action-provider';
-import { ConfirmButton } from '@/components/kit';
+import { ConfirmButton, Section } from '@/components/kit';
 import { RecordFields } from '@/components/record-form';
 import AppLayout from '@/layouts/app-layout';
 import { etagOf } from '@/lib/api';
@@ -9,15 +9,28 @@ import { day } from '@/lib/format';
 import { initialValues, payload } from '@/lib/record';
 import type { FormField, Row } from '@/types/shared';
 import { Answers } from '../ablaeufe/umfrage';
+import type { Answer, Question } from '../ablaeufe/umfrage';
 
 type Props = {
-    survey: (Row & { status: string; submitted_at: string | null }) | null;
+    survey:
+        | (Row & {
+              status: string;
+              submitted_at: string | null;
+              answers: Answer[];
+          })
+        | null;
+    questions: Question[];
     for: { school: string; school_year: string } | null;
     fields: Record<string, FormField>;
 };
 
 /** Eigene Pensenumfrage (STF-F-16): ausfüllen, zwischenspeichern, einreichen. */
-export default function OwnSurvey({ survey, for: target, fields }: Props) {
+export default function OwnSurvey({
+    survey,
+    for: target,
+    fields,
+    questions,
+}: Props) {
     const isOpen =
         survey !== null && ['invited', 'in_progress'].includes(survey.status);
 
@@ -40,6 +53,7 @@ export default function OwnSurvey({ survey, for: target, fields }: Props) {
                     key={survey.id}
                     survey={survey}
                     fields={fields}
+                    questions={questions.filter((x) => x.is_active)}
                 />
             ) : (
                 <>
@@ -47,7 +61,11 @@ export default function OwnSurvey({ survey, for: target, fields }: Props) {
                         Eingereicht am {day(survey.submitted_at)}. Änderungen
                         besprechen Sie bitte mit der Schulleitung.
                     </Alert>
-                    <Answers survey={survey} fields={fields} />
+                    <Answers
+                        survey={survey}
+                        fields={fields}
+                        questions={questions}
+                    />
                 </>
             )}
         </AppLayout>
@@ -57,13 +75,26 @@ export default function OwnSurvey({ survey, for: target, fields }: Props) {
 function SurveyForm({
     survey,
     fields,
+    questions,
 }: {
-    survey: Row;
+    survey: Row & { answers: Answer[] };
     fields: Record<string, FormField>;
+    questions: Question[];
 }) {
     const [values, setValues] = useState(() => initialValues(fields, survey));
     const action = useAction();
-    const body = payload(fields, values);
+    const [answers, setAnswers] = useState<Record<string, string>>(() =>
+        Object.fromEntries(
+            survey.answers.map((x) => [x.survey_question_id, x.answer]),
+        ),
+    );
+    const body = {
+        ...payload(fields, values),
+        answers: questions.map(({ id }) => ({
+            survey_question_id: id,
+            answer: answers[id] ?? '',
+        })),
+    };
 
     return (
         <form
@@ -88,6 +119,29 @@ function SurveyForm({
                 errors={action.errors}
                 options={{}}
             />
+            {questions.length > 0 ? (
+                <Section title="Fragen Ihrer Schule">
+                    {questions.map(({ id, question }, i) => (
+                        <Field
+                            key={id}
+                            label={question}
+                            error={action.errors[`answers.${i}.answer`]}
+                        >
+                            <Textarea
+                                rows={2}
+                                maxLength={1000}
+                                value={answers[id] ?? ''}
+                                onChange={(e) =>
+                                    setAnswers({
+                                        ...answers,
+                                        [id]: e.target.value,
+                                    })
+                                }
+                            />
+                        </Field>
+                    ))}
+                </Section>
+            ) : null}
             <div className="flex flex-wrap gap-2">
                 <Button type="submit" variant="outline" loading={action.isBusy}>
                     Zwischenspeichern

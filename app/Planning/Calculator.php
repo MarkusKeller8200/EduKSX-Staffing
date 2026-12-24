@@ -36,6 +36,9 @@ final class Calculator
 {
     public const AREAS = ['school' => 'Schule', 'collaboration' => 'Zusammenarbeit', 'training' => 'Weiterbildung'];
 
+    /** Ab so vielen zusätzlichen Schüler:innen gibt es einen Kredit (ST-Z10). */
+    public const GROWTH_FROM = 5;
+
     /** @var array<string, list<array{assignment: Assignment, amount: float}>> Zuteilungen je Person */
     private array $allocations = [];
 
@@ -161,6 +164,24 @@ final class Calculator
             'gsl_lessons' => $plan['gsl_first_year_count'] * $p('gsl_first_year_lessons') + $plan['gsl_following_year_count'] * $p('gsl_following_year_lessons'),
             'classes_fte' => array_sum(array_column($this->data->classes, 'fte')),
         ];
+    }
+
+    /**
+     * Zusätzliche VZE bei mehr Schüler:innen nach dem Stichtag (ST-Z10); weniger Schüler:innen ergeben negative Werte.
+     * Ein Kredit entsteht erst ab fünf zusätzlichen Schüler:innen.
+     *
+     * @return array{students: int, fte: float, lessons: float, is_credit: bool}|null null = keine neue Schülerzahl erfasst
+     */
+    public function growth(): ?array
+    {
+        $plan = $this->data->plan;
+        if ($plan['updated_student_count'] === null) {
+            return null;
+        }
+        $students = $plan['updated_student_count'] - $plan['student_count'];
+        $fte = self::divide($students * $plan['social_index'], $this->data->parameter('base_value') * 100);
+
+        return ['students' => $students, 'fte' => $fte, 'lessons' => $fte * $this->data->parameter('lessons_per_fte'), 'is_credit' => $students >= self::GROWTH_FROM];
     }
 
     /** @param  ResourceData  $resource */

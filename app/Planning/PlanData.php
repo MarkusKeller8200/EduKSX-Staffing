@@ -20,7 +20,7 @@ final readonly class PlanData
      * @param  array<string, float>  $parameters  Zahlen aus planning_parameters
      * @param  list<AgeBand>  $ageBands  aufsteigend nach Alter
      * @param  array<string, int>  $classSizes  Höchstzahl je Abteilung
-     * @param  array{student_count: int, social_index: float, gsl_first_year_count: int, gsl_following_year_count: int}  $plan
+     * @param  array{student_count: int, updated_student_count: int|null, social_index: float, gsl_first_year_count: int, gsl_following_year_count: int}  $plan
      * @param  array<string, Person>  $people
      * @param  array<string, SchoolClass>  $classes
      * @param  array<string, ResourceData>  $resources

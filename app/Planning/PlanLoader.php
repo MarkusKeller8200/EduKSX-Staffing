@@ -43,6 +43,7 @@ final class PlanLoader
             $parameters->maximum_class_sizes,
             [
                 'student_count' => $plan->student_count,
+                'updated_student_count' => $plan->updated_student_count,
                 'social_index' => (float) $plan->social_index,
                 'gsl_first_year_count' => $plan->gsl_first_year_count,
                 'gsl_following_year_count' => $plan->gsl_following_year_count,

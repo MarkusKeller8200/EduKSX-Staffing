@@ -6,7 +6,9 @@ use App\Enums\ClassTeacherWish;
 use App\Enums\Continuation;
 use App\Enums\SurveyStatus;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Pensenumfrage: Wünsche einer Person für das Schuljahr.
@@ -27,6 +29,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property CarbonImmutable|null $reminded_at
  * @property CarbonImmutable|null $submitted_at
  * @property-read StaffMember $staffMember
+ * @property-read Collection<int, WorkloadSurveyAnswer> $answers
  */
 class WorkloadSurvey extends PlanningModel
 {
@@ -48,5 +51,11 @@ class WorkloadSurvey extends PlanningModel
     public function staffMember(): BelongsTo
     {
         return $this->belongsTo(StaffMember::class, 'staff_member_id')->withTrashed();
+    }
+
+    /** @return HasMany<WorkloadSurveyAnswer, $this> */
+    public function answers(): HasMany
+    {
+        return $this->hasMany(WorkloadSurveyAnswer::class, 'workload_survey_id');
     }
 }

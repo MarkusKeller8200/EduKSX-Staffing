@@ -14,6 +14,10 @@ danach wird er geschlossen.
 - `main` enthält das ganze Modul (#11).
 - Blueprint 0.17.0-beta.1 ist angewendet, samt Labels und Meilensteinen (Admin-Issue #17).
 - Aus dem Konzept ergänzt (24.12.2026): Passkeys (#6), Auflagen 9, 12, 17, 21 (#5), Listen und Glossar (#10). Im Test.
+- Danach ergänzt (24.12.2026, im Test): npm-Updates (#19), ST-Z10, ST-H5, ST-J6 (#10), VZE-Tool für Kindergarten und
+  Primarstufe samt Übernahme (#9), Fristen an EduKSX-Planner und Soll-Arbeitszeit in der API (#7).
+- Offen ist, was Originale oder Entscheide braucht: kantonale Werte (#3), DSFA (#5), weitere Blätter des VZE-Tools (#9),
+  ST-E6, ST-H6, ST-K6 (#10), PHP 8.6 (#19).
 - Wartet auf andere: Row-Level-Security (#8) auf Prototyp und Entscheid DB-E5 in EduKSX-Architektur, Passkey-Pflicht auf
   EduKSX-Core, OIDC auf die App-Registrierung im Mandanten der Schule.
 - Alle Einstellungen des Blueprints sind gesetzt, auch jene von Hand (24.12.2026): Themen, Schutz von `main` und
@@ -34,6 +38,8 @@ Freigabe; #5, #6 und #10 sind teilweise umgesetzt).
 - Demo mit erfundenen Personen: `bash scripts/deploy-lokal.sh`, Zugänge in [DEPLOY.md](DEPLOY.md). Ein Einmalcode gilt nur einmal,
   Skripte melden sich darum je Konto einmal an.
 - Kein VZE-Tool und keine andere Vorlage einchecken. Die Tests bauen eine eigene Arbeitsmappe (`tests/js/workbook.ts`).
+- Fristen an EduKSX-Planner laufen über die Warteschlange; der Zeitplaner arbeitet sie jede Minute ab, wenn `PLANNER_URL` und
+  `PLANNER_TOKEN` gesetzt sind.
 - `public/hilfe` darf nicht entstehen, der Ordner verdeckt die Seite `/hilfe`. Bilder liegen in `public/bilder/hilfe`.
 - Jede neue Seite gehört in die Sitemap, sonst schlägt `SitemapTest` fehl.
 - Nach Änderungen an `Definitions.php` `php artisan staffing:openapi` ausführen, nach Änderungen an Rechten

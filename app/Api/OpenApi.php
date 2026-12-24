@@ -28,7 +28,7 @@ final class OpenApi
     ];
 
     private const RESOURCE_TAGS = [
-        'staffing-plans' => 'Planung', 'staff-members' => 'Planung', 'classes' => 'Planung', 'resources' => 'Planung', 'assignments' => 'Planung', 'job-duties' => 'Planung', 'releases' => 'Freigaben', 'workload-surveys' => 'Abläufe', 'absences' => 'Abläufe', 'mid-year-changes' => 'Abläufe',
+        'staffing-plans' => 'Planung', 'staff-members' => 'Planung', 'classes' => 'Planung', 'resources' => 'Planung', 'assignments' => 'Planung', 'job-duties' => 'Planung', 'releases' => 'Freigaben', 'workload-surveys' => 'Abläufe', 'survey-questions' => 'Abläufe', 'absences' => 'Abläufe', 'mid-year-changes' => 'Abläufe',
         'staff-reviews' => 'Personaldossier', 'dossier-entries' => 'Personaldossier', 'dossier-categories' => 'Personaldossier', 'care-offerings' => 'Tagesstrukturen',
     ];
 
@@ -116,7 +116,8 @@ final class OpenApi
     {
         $survey = Definitions::get('workload-surveys');
         $fields = array_intersect_key($survey->fields, array_flip(Surveys::OWN_FIELDS));
-        $this->schemas['OwnSurveyInput'] = $this->object($this->properties($survey->table(), $fields), [], 'Eigene Angaben zur Umfrage, nur geänderte Felder');
+        $this->schemas['OwnSurveyInput'] = $this->object([...$this->properties($survey->table(), $fields), 'answers' => ['type' => 'array', 'maxItems' => 100, 'description' => 'Antworten auf eigene Fragen der Schule; leer entfernt die Antwort', 'items' => ['$ref' => '#/components/schemas/OwnAnswerInput']]], [], 'Eigene Angaben zur Umfrage, nur geänderte Felder');
+        $this->schemas['OwnAnswerInput'] = $this->object(['survey_question_id' => self::uuid(), 'answer' => ['type' => ['string', 'null'], 'maxLength' => 1000, 'example' => 'Dienstag']], ['survey_question_id', 'answer']);
         $this->schemas['OwnWorkloadList'] = $this->object(['data' => ['type' => 'array', 'items' => ['$ref' => '#/components/schemas/OwnWorkload']]], ['data']);
         $this->schemas['OwnWorkload'] = $this->object(['staff_member_id' => self::uuid(), 'school' => ['type' => 'string'], 'school_year' => ['type' => 'string'], 'status' => ['type' => ['string', 'null']], 'released_at' => ['type' => ['string', 'null'], 'format' => 'date-time'], 'snapshot' => ['type' => ['object', 'null'], 'description' => 'eingefrorener Stand der Freigabe'], 'remark' => ['type' => ['string', 'null']]], ['staff_member_id', 'school', 'school_year', 'status', 'snapshot'], 'Freigegebenes Pensum der eigenen Person');
         $this->schemas['OwnReviewList'] = $this->object(['data' => ['type' => 'array', 'items' => ['$ref' => '#/components/schemas/StaffReview']]], ['data']);
@@ -147,7 +148,7 @@ final class OpenApi
         $number = ['type' => 'number'];
         $text = ['type' => 'string'];
         $list = fn (string $schema): array => ['type' => 'array', 'items' => ['$ref' => "#/components/schemas/{$schema}"]];
-        $this->schemas['PlanCalculation'] = $this->object(['staffing_plan_id' => self::uuid(), 'staffing' => ['type' => 'object', 'description' => 'VZE und Wochenlektionen aus der Stellenformel', 'additionalProperties' => $number], 'resources' => $list('ResourceUsage')], ['staffing_plan_id', 'staffing', 'resources'], 'Stellenplan mit Ressourcen');
+        $this->schemas['PlanCalculation'] = $this->object(['staffing_plan_id' => self::uuid(), 'staffing' => ['type' => 'object', 'description' => 'VZE und Wochenlektionen aus der Stellenformel', 'additionalProperties' => $number], 'growth' => ['type' => ['object', 'null'], 'description' => 'Veränderung nach dem Stichtag: students, fte, lessons und is_credit; null = keine neue Schülerzahl erfasst', 'additionalProperties' => true], 'resources' => $list('ResourceUsage')], ['staffing_plan_id', 'staffing', 'growth', 'resources'], 'Stellenplan mit Ressourcen');
         $this->schemas['ResourceUsage'] = $this->object(['resource_id' => self::uuid(), 'code' => $text, 'name' => $text, 'unit' => $text, 'budget' => $number, 'required' => $number, 'planned' => $number, 'balance' => $number, 'released' => ['type' => 'number', 'description' => 'nur freigegebene Pensen'], 'budget_fte' => $number, 'planned_fte' => $number], ['resource_id', 'code', 'budget', 'planned', 'balance'], 'Budget, Bedarf, Verplant und Saldo');
         $this->schemas['PlanMatrix'] = $this->object(['subjects' => ['type' => 'array', 'items' => ['type' => 'object']], 'rows' => ['type' => 'array', 'items' => ['type' => 'object']]], ['subjects', 'rows'], 'Klassen, Fächer und zugeteilte Personen');
         $this->schemas['Workload'] = ['type' => 'object', 'description' => 'Pensum einer Person mit Rechnungsweg und Hinweisen', 'properties' => ['staff_member_id' => self::uuid(), 'lessons' => $number, 'workload_percent' => $number, 'total_percent' => $number, 'findings' => $list('Finding')], 'required' => ['staff_member_id', 'total_percent', 'findings'], 'additionalProperties' => true];
@@ -166,6 +167,11 @@ final class OpenApi
         $this->schemas['PeopleSelection'] = $this->object(['staffing_plan_id' => self::uuid('Planung'), 'staff_member_ids' => ['type' => 'array', 'maxItems' => 500, 'items' => self::uuid()]], ['staffing_plan_id', 'staff_member_ids']);
         $this->schemas['InvitationResult'] = $this->object(['invited' => ['type' => 'integer'], 'reminded' => ['type' => 'integer']], ['invited', 'reminded']);
         $this->schemas['CreatedLessons'] = $this->object(['created' => ['type' => 'integer', 'description' => 'Anzahl neuer Einsätze']], ['created']);
+        $day = ['type' => 'string', 'format' => 'date'];
+        $this->schemas['TargetHours'] = $this->object(['school_year' => $this->object(['name' => $text, 'starts_on' => $day, 'ends_on' => $day], ['name', 'starts_on', 'ends_on']), 'data' => $list('TargetHoursEntry')], ['school_year', 'data'], 'Soll-Arbeitszeit eines Schuljahrs aus freigegebenen Pensen');
+        $this->schemas['TargetHoursEntry'] = $this->object(['staff_member_id' => self::uuid(), 'platform_id' => ['type' => ['string', 'null'], 'format' => 'uuid', 'description' => 'Kennung in EduKSX-Ident'], 'status' => ['type' => 'string', 'enum' => ['released', 'employed']], 'released_at' => ['type' => 'string', 'format' => 'date-time'], 'workload_percent' => $number, 'net_annual_hours' => ['type' => 'number', 'description' => 'Netto-Jahresarbeitszeit bei 100 %'], 'target_hours' => ['type' => 'number', 'description' => 'Soll im Schuljahr']], ['staff_member_id', 'platform_id', 'status', 'released_at', 'workload_percent', 'net_annual_hours', 'target_hours']);
+        $this->schemas['SubstituteList'] = $this->object(['subjects' => ['type' => 'array', 'items' => $text, 'description' => 'Fächer der abwesenden Person'], 'data' => $list('Substitute')], ['subjects', 'data']);
+        $this->schemas['Substitute'] = $this->object(['staff_member_id' => self::uuid(), 'name' => $text, 'is_pool' => ['type' => 'boolean', 'description' => 'gehört zum Pool der Stellvertretungen'], 'subjects' => ['type' => 'array', 'items' => $text, 'description' => 'gemeinsame Fächer'], 'total_percent' => $number, 'free_lessons' => ['type' => 'number', 'description' => 'Wochenlektionen bis zum Höchstpensum'], 'blocked_times' => ['type' => ['string', 'null'], 'description' => 'Sperrzeiten aus der Umfrage, nur für die Schulleitung']], ['staff_member_id', 'name', 'is_pool', 'subjects', 'total_percent', 'free_lessons', 'blocked_times']);
         $this->schemas['ReportInput'] = $this->object(['held_on' => ['type' => 'string', 'format' => 'date', 'example' => '2027-10-04'], 'lessons' => ['type' => 'number', 'minimum' => 0, 'maximum' => 12, 'example' => 5]], ['held_on', 'lessons']);
 
         $org = '/api/v1/org';
@@ -185,6 +191,8 @@ final class OpenApi
         $this->add('post', "{$org}/releases/{id}/acknowledgement", 'acknowledgeRelease', 'Änderung nach der Freigabe quittieren', 'Freigaben', ['releases.employ'], 'Release', hasMatch: true);
         $this->add('post', "{$org}/workload-surveys/invitations", 'inviteToSurvey', 'Zur Pensenumfrage einladen oder erinnern', 'Abläufe', ['surveys.manage'], 'InvitationResult', 'PeopleSelection');
         $this->add('post', "{$org}/workload-surveys/{id}/application", 'applyWorkloadSurvey', 'Pensenwunsch in die Planung übernehmen', 'Abläufe', ['surveys.manage'], 'WorkloadSurvey', hasMatch: true);
+        $this->add('get', "{$org}/staffing-plans/{id}/target-hours", 'listPlanTargetHours', 'Soll-Arbeitszeit aus freigegebenen Pensen', 'Freigaben', ['planning.read_school'], 'TargetHours');
+        $this->add('get', "{$org}/absences/{id}/substitutes", 'listAbsenceSubstitutes', 'Vorschläge für eine Stellvertretung', 'Abläufe', ['absences.write'], 'SubstituteList');
         $this->add('post', "{$org}/absences/{id}/reports", 'reportAbsenceLessons', 'Gehaltene Lektionen eines Tages erfassen', 'Abläufe', ['absences.write'], 'Absence', 'ReportInput', hasMatch: true);
     }
 
