@@ -1,0 +1,2601 @@
+{
+    "stellen": {
+        "schuelerzahl": 120,
+        "sozialindex": 104,
+        "dazErstesJahr": 3,
+        "dazFolgejahre": 4,
+        "therapieVZE": 0.1,
+        "koordination": [
+            {
+                "person": "p3",
+                "vze": 0.08
+            }
+        ]
+    },
+    "personen": [
+        {
+            "id": "p1",
+            "name": "Lea Muster",
+            "kuerzel": "LMu",
+            "geburtsdatum": "1993-04-12",
+            "art": "Lehrperson",
+            "faecher": ["D", "RZG", "RKE", "MI"],
+            "bgSoll": 75,
+            "pensumVorjahr": 72,
+            "bemerkung": "Wunsch: wieder 1A übernehmen"
+        },
+        {
+            "id": "p2",
+            "name": "Jonas Beispiel",
+            "kuerzel": "JBe",
+            "geburtsdatum": "1975-09-30",
+            "art": "Lehrperson",
+            "faecher": ["Ma", "NT", "MI"],
+            "bgSoll": 85,
+            "pensumVorjahr": 85
+        },
+        {
+            "id": "p3",
+            "name": "Mira Exempel",
+            "kuerzel": "MEx",
+            "geburtsdatum": "1986-01-22",
+            "art": "Lehrperson",
+            "faecher": ["F", "E"],
+            "bgSoll": 80,
+            "pensumVorjahr": 78
+        },
+        {
+            "id": "p4",
+            "name": "Noah Probe",
+            "kuerzel": "NPr",
+            "geburtsdatum": "1998-06-03",
+            "art": "Lehrperson",
+            "faecher": ["Ma", "NT", "BS"],
+            "berufseinfuehrung": true,
+            "neu": true,
+            "bgSoll": 90
+        },
+        {
+            "id": "p5",
+            "name": "Sara Testmann",
+            "kuerzel": "STe",
+            "geburtsdatum": "1968-02-15",
+            "art": "Lehrperson",
+            "faecher": ["D", "RZG", "Mu", "BO", "PU"],
+            "bgSoll": 70,
+            "pensumVorjahr": 80,
+            "bemerkung": "Pensenreduktion vereinbart"
+        },
+        {
+            "id": "p6",
+            "name": "Luca Fiktiv",
+            "kuerzel": "LFi",
+            "geburtsdatum": "1982-11-08",
+            "art": "Lehrperson",
+            "faecher": ["E", "F", "WAH", "PU", "KOM"],
+            "bgSoll": 90,
+            "pensumVorjahr": 88
+        },
+        {
+            "id": "p7",
+            "name": "Elena Modell",
+            "kuerzel": "EMo",
+            "geburtsdatum": "1966-05-27",
+            "art": "Lehrperson",
+            "faecher": ["BG", "TTG", "WAH", "KOM"],
+            "bgSoll": 90,
+            "pensumVorjahr": 90
+        },
+        {
+            "id": "p8",
+            "name": "David Entwurf",
+            "kuerzel": "DEn",
+            "geburtsdatum": "1990-08-19",
+            "art": "Lehrperson",
+            "faecher": ["BS", "NT", "Ma"],
+            "quest": true,
+            "bgSoll": 70,
+            "pensumVorjahr": 65,
+            "bemerkung": "Quereinstieg, Studium berufsbegleitend"
+        },
+        {
+            "id": "p9",
+            "name": "Nina Schema",
+            "kuerzel": "NSc",
+            "geburtsdatum": "1978-03-11",
+            "art": "Schulische Heilpädagogik",
+            "faecher": ["IF"],
+            "bgSoll": 40,
+            "pensumVorjahr": 40
+        },
+        {
+            "id": "p10",
+            "name": "Ruth Vorlage",
+            "kuerzel": "RVo",
+            "geburtsdatum": "1972-12-01",
+            "art": "Lehrperson DaZ",
+            "faecher": ["DaZ", "D"],
+            "bgSoll": 35,
+            "pensumVorjahr": 45,
+            "bemerkung": "zusätzlich Mediothek 10 %",
+            "bemerkungPensen": "Mediothek separat angestellt (kommunal)"
+        },
+        {
+            "id": "p11",
+            "name": "Tim Kurzmann",
+            "kuerzel": "TKu",
+            "geburtsdatum": "2001-07-14",
+            "art": "Klassenassistenz",
+            "faecher": [],
+            "pensumVorjahr": 40
+        },
+        {
+            "id": "p15",
+            "name": "Petra Leitwerk",
+            "kuerzel": "PLe",
+            "geburtsdatum": "1979-03-30",
+            "art": "Schulleitung",
+            "faecher": [],
+            "pensumVorjahr": 50
+        },
+        {
+            "id": "p12",
+            "name": "Aline Pool",
+            "kuerzel": "APo",
+            "geburtsdatum": "1995-10-05",
+            "art": "Stellvertretungspool",
+            "faecher": ["Ma", "D", "BS"],
+            "pool": true
+        },
+        {
+            "id": "p13",
+            "name": "Marco Hort",
+            "kuerzel": "MHo",
+            "geburtsdatum": "1984-04-23",
+            "art": "Betreuung",
+            "faecher": [],
+            "tagesstruktur": true,
+            "pensumVorjahr": 60
+        },
+        {
+            "id": "p14",
+            "name": "Ida Mittag",
+            "kuerzel": "IMi",
+            "geburtsdatum": "1991-09-09",
+            "art": "Betreuung",
+            "faecher": [],
+            "tagesstruktur": true
+        }
+    ],
+    "faecher": {
+        "D": "Deutsch",
+        "E": "Englisch",
+        "F": "Französisch",
+        "Ma": "Mathematik",
+        "NT": "Natur und Technik",
+        "RZG": "Räume, Zeiten, Gesellschaften",
+        "WAH": "Wirtschaft, Arbeit, Haushalt",
+        "RKE": "Religionen, Kulturen, Ethik",
+        "BG": "Bildnerisches Gestalten",
+        "Mu": "Musik",
+        "BS": "Bewegung und Sport",
+        "MI": "Medien und Informatik",
+        "TTG": "Textiles und Technisches Gestalten",
+        "BO": "Berufliche Orientierung",
+        "PU": "Projektunterricht",
+        "KOM": "Wahlfächer (kommunal)",
+        "TT": "Teamteaching",
+        "IF": "Integrative Förderung",
+        "DaZ": "Deutsch als Zweitsprache"
+    },
+    "lektionentafeln": {
+        "1": {
+            "name": "1. Sek (A/B)",
+            "vze": 1.39,
+            "wlKlasse": 38,
+            "pflicht": 35,
+            "faecher": {
+                "D": 5,
+                "E": 3,
+                "F": 3,
+                "Ma": 6,
+                "NT": 3,
+                "RZG": 3,
+                "WAH": [3, true],
+                "RKE": 2,
+                "BG": 2,
+                "Mu": 1,
+                "BS": 3,
+                "MI": 1
+            }
+        },
+        "2": {
+            "name": "2. Sek (A/B)",
+            "vze": 1.36,
+            "wlKlasse": 37,
+            "pflicht": 34,
+            "faecher": {
+                "D": 5,
+                "E": 3,
+                "F": 3,
+                "Ma": 6,
+                "NT": 3,
+                "RZG": 3,
+                "TTG": [3, true],
+                "RKE": 1,
+                "BG": 2,
+                "Mu": 1,
+                "BS": 3,
+                "BO": 1
+            }
+        },
+        "3A": {
+            "name": "3. Sek A (vereinfacht, ZU PRÜFEN)",
+            "vze": 0.81,
+            "wlKlasse": 22,
+            "pflicht": "32–36",
+            "kommunal": 3,
+            "faecher": {
+                "D": 4,
+                "E": 2,
+                "F": 3,
+                "Ma": 4,
+                "NT": 3,
+                "BS": 3,
+                "MI": 1,
+                "PU": 2
+            }
+        },
+        "3B": {
+            "name": "3. Sek B (vereinfacht, ZU PRÜFEN)",
+            "vze": 0.84,
+            "wlKlasse": 23,
+            "pflicht": "32–36",
+            "kommunal": 3,
+            "faecher": {
+                "D": 4,
+                "E": 3,
+                "F": 3,
+                "Ma": 4,
+                "NT": 3,
+                "BS": 3,
+                "MI": 1,
+                "PU": 2
+            }
+        }
+    },
+    "klassen": [
+        {
+            "id": "1A",
+            "jahrgang": 1,
+            "abteilung": "A",
+            "tafel": 1,
+            "schueler": 22,
+            "klp": ["p1"],
+            "nameVorjahr": "",
+            "bemerkung": ""
+        },
+        {
+            "id": "1B",
+            "jahrgang": 1,
+            "abteilung": "B",
+            "tafel": 1,
+            "schueler": 18,
+            "klp": ["p2"],
+            "nameVorjahr": "",
+            "bemerkung": ""
+        },
+        {
+            "id": "2A",
+            "jahrgang": 2,
+            "abteilung": "A",
+            "tafel": 2,
+            "schueler": 24,
+            "klp": ["p3"],
+            "nameVorjahr": "1A",
+            "bemerkung": ""
+        },
+        {
+            "id": "2B",
+            "jahrgang": 2,
+            "abteilung": "B",
+            "tafel": 2,
+            "schueler": 17,
+            "klp": ["p4"],
+            "nameVorjahr": "1B",
+            "bemerkung": ""
+        },
+        {
+            "id": "3A",
+            "jahrgang": 3,
+            "abteilung": "A",
+            "tafel": "3A",
+            "schueler": 26,
+            "klp": ["p5"],
+            "nameVorjahr": "2A",
+            "bemerkung": "Über der Höchstzahl – Teamteaching Deutsch aus dem Gestaltungspool"
+        },
+        {
+            "id": "3B",
+            "jahrgang": 3,
+            "abteilung": "B",
+            "tafel": "3B",
+            "schueler": 13,
+            "klp": ["p6", "p8"],
+            "klpStunden": {
+                "p6": 60,
+                "p8": 40
+            },
+            "nameVorjahr": "2B",
+            "bemerkung": "Klassenlehrperson geteilt (60/40)"
+        }
+    ],
+    "lektionen": [
+        {
+            "id": "l1",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p1",
+                    "wl": 5
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1A",
+            "fach": "D",
+            "wlSus": 5,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l2",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p3",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1A",
+            "fach": "E",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l3",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p3",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1A",
+            "fach": "F",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l4",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p2",
+                    "wl": 4
+                },
+                {
+                    "person": "p8",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "Aufgeteilt auf zwei Lehrpersonen",
+            "klasse": "1A",
+            "fach": "Ma",
+            "wlSus": 6,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l5",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p2",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1A",
+            "fach": "NT",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l6",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p1",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1A",
+            "fach": "RZG",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l7",
+            "halbklassen": true,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p6",
+                    "wl": 3
+                },
+                {
+                    "person": "p7",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1A",
+            "fach": "WAH",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l8",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p1",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1A",
+            "fach": "RKE",
+            "wlSus": 2,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l9",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p7",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1A",
+            "fach": "BG",
+            "wlSus": 2,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l10",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p5",
+                    "wl": 1
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1A",
+            "fach": "Mu",
+            "wlSus": 1,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l11",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p8",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1A",
+            "fach": "BS",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l12",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p1",
+                    "wl": 1
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1A",
+            "fach": "MI",
+            "wlSus": 1,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l13",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p10",
+                    "wl": 5
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1B",
+            "fach": "D",
+            "wlSus": 5,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l14",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p6",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1B",
+            "fach": "E",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l15",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p3",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1B",
+            "fach": "F",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l16",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p2",
+                    "wl": 6
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1B",
+            "fach": "Ma",
+            "wlSus": 6,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l17",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p2",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1B",
+            "fach": "NT",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l18",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p5",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1B",
+            "fach": "RZG",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l19",
+            "halbklassen": true,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p6",
+                    "wl": 3
+                },
+                {
+                    "person": "p7",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1B",
+            "fach": "WAH",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l20",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p1",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1B",
+            "fach": "RKE",
+            "wlSus": 2,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l21",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p7",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1B",
+            "fach": "BG",
+            "wlSus": 2,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l22",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p5",
+                    "wl": 1
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1B",
+            "fach": "Mu",
+            "wlSus": 1,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l23",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p4",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1B",
+            "fach": "BS",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l24",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p2",
+                    "wl": 1
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1B",
+            "fach": "MI",
+            "wlSus": 1,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l25",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p1",
+                    "wl": 5
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2A",
+            "fach": "D",
+            "wlSus": 5,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l26",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p3",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2A",
+            "fach": "E",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l27",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p3",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2A",
+            "fach": "F",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l28",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p4",
+                    "wl": 6
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2A",
+            "fach": "Ma",
+            "wlSus": 6,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l29",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": 60,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p8",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "Faktor 60 h: Laborvorbereitung (Entscheid Schulleitung)",
+            "klasse": "2A",
+            "fach": "NT",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l30",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p5",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2A",
+            "fach": "RZG",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l31",
+            "halbklassen": true,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p7",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2A",
+            "fach": "TTG",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l32",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p1",
+                    "wl": 1
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2A",
+            "fach": "RKE",
+            "wlSus": 1,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l33",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p7",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2A",
+            "fach": "BG",
+            "wlSus": 2,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l34",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p5",
+                    "wl": 1
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2A",
+            "fach": "Mu",
+            "wlSus": 1,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l35",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p8",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2A",
+            "fach": "BS",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l36",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p5",
+                    "wl": 1
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2A",
+            "fach": "BO",
+            "wlSus": 1,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l37",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p5",
+                    "wl": 5
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2B",
+            "fach": "D",
+            "wlSus": 5,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l38",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p6",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2B",
+            "fach": "E",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l39",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p6",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2B",
+            "fach": "F",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l40",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p4",
+                    "wl": 6
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2B",
+            "fach": "Ma",
+            "wlSus": 6,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l41",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p4",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2B",
+            "fach": "NT",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l42",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p1",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2B",
+            "fach": "RZG",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l43",
+            "halbklassen": true,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p7",
+                    "wl": 6
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2B",
+            "fach": "TTG",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l44",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [],
+            "bemerkung": "",
+            "klasse": "2B",
+            "fach": "RKE",
+            "wlSus": 1,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l45",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p7",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2B",
+            "fach": "BG",
+            "wlSus": 2,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l46",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [],
+            "bemerkung": "",
+            "klasse": "2B",
+            "fach": "Mu",
+            "wlSus": 1,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l47",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p4",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2B",
+            "fach": "BS",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l48",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [false, true],
+            "zuteilung": [
+                {
+                    "person": "p5",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "Berufliche Orientierung nur im 2. Semester (2 WL)",
+            "klasse": "2B",
+            "fach": "BO",
+            "wlSus": 2,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l49",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p5",
+                    "wl": 4
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3A",
+            "fach": "D",
+            "wlSus": 4,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l50",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p3",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3A",
+            "fach": "E",
+            "wlSus": 2,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l51",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p3",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3A",
+            "fach": "F",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l52",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p8",
+                    "wl": 4
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3A",
+            "fach": "Ma",
+            "wlSus": 4,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l53",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p2",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3A",
+            "fach": "NT",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l54",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p8",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3A",
+            "fach": "BS",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l55",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [],
+            "bemerkung": "",
+            "klasse": "3A",
+            "fach": "MI",
+            "wlSus": 1,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l56",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p5",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3A",
+            "fach": "PU",
+            "wlSus": 2,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l57",
+            "halbklassen": false,
+            "ressource": "kommunal",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p6",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3A",
+            "fach": "KOM",
+            "wlSus": 3,
+            "gruppe": "weitere",
+            "kategorie": "Wahlfach (3. Sek)",
+            "stufe": "Sek"
+        },
+        {
+            "id": "l58",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p1",
+                    "wl": 4
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3B",
+            "fach": "D",
+            "wlSus": 4,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l59",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p6",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3B",
+            "fach": "E",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l60",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p6",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3B",
+            "fach": "F",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l61",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [],
+            "bemerkung": "",
+            "klasse": "3B",
+            "fach": "Ma",
+            "wlSus": 4,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l62",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p8",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3B",
+            "fach": "NT",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l63",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p4",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3B",
+            "fach": "BS",
+            "wlSus": 3,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l64",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p2",
+                    "wl": 1
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3B",
+            "fach": "MI",
+            "wlSus": 1,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l65",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p6",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3B",
+            "fach": "PU",
+            "wlSus": 2,
+            "gruppe": "klasse"
+        },
+        {
+            "id": "l66",
+            "halbklassen": false,
+            "ressource": "kommunal",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p7",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3B",
+            "fach": "KOM",
+            "wlSus": 3,
+            "gruppe": "weitere",
+            "kategorie": "Wahlfach (3. Sek)",
+            "stufe": "Sek"
+        },
+        {
+            "id": "l67",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p9",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1A",
+            "fach": "IF",
+            "wlSus": 2,
+            "zusatz": true,
+            "gruppe": "sp"
+        },
+        {
+            "id": "l68",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p9",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1B",
+            "fach": "IF",
+            "wlSus": 3,
+            "zusatz": true,
+            "gruppe": "sp"
+        },
+        {
+            "id": "l69",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p9",
+                    "wl": 3
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2B",
+            "fach": "IF",
+            "wlSus": 3,
+            "zusatz": true,
+            "gruppe": "sp"
+        },
+        {
+            "id": "l70",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p9",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3A",
+            "fach": "IF",
+            "wlSus": 2,
+            "zusatz": true,
+            "gruppe": "sp"
+        },
+        {
+            "id": "l71",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p9",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "3B",
+            "fach": "IF",
+            "wlSus": 2,
+            "zusatz": true,
+            "gruppe": "sp"
+        },
+        {
+            "id": "l72",
+            "halbklassen": false,
+            "ressource": "daz",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p10",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "1B",
+            "fach": "DaZ",
+            "wlSus": 2,
+            "zusatz": true,
+            "gruppe": "sp"
+        },
+        {
+            "id": "l73",
+            "halbklassen": false,
+            "ressource": "daz",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p10",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "",
+            "klasse": "2B",
+            "fach": "DaZ",
+            "wlSus": 2,
+            "zusatz": true,
+            "gruppe": "sp"
+        },
+        {
+            "id": "l74",
+            "halbklassen": false,
+            "ressource": "daz",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [],
+            "bemerkung": "",
+            "klasse": "3B",
+            "fach": "DaZ",
+            "wlSus": 2,
+            "zusatz": true,
+            "gruppe": "sp"
+        },
+        {
+            "id": "l75",
+            "halbklassen": false,
+            "ressource": "kommunal",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p5",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "",
+            "gruppe": "weitere",
+            "kategorie": "Freifach",
+            "name": "Freifach Chor",
+            "klasse": "",
+            "stufe": "Sek",
+            "wlSus": 2
+        },
+        {
+            "id": "l76",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [],
+            "bemerkung": "Klassenübergreifend 3A/3B",
+            "gruppe": "weitere",
+            "kategorie": "Niveauunterricht",
+            "name": "Niveaugruppe Mathematik 3. Sek",
+            "klasse": "",
+            "stufe": "Sek 3",
+            "wlSus": 2
+        },
+        {
+            "id": "l77",
+            "halbklassen": false,
+            "ressource": "kommunal",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p3",
+                    "wl": 1
+                }
+            ],
+            "bemerkung": "",
+            "gruppe": "weitere",
+            "kategorie": "Andere Angebote",
+            "name": "Aufgabenstunde",
+            "klasse": "",
+            "stufe": "Sek",
+            "wlSus": 1
+        },
+        {
+            "id": "l78",
+            "halbklassen": false,
+            "ressource": "kommunal",
+            "faktor": null,
+            "semester": [true, false],
+            "zuteilung": [
+                {
+                    "person": "p8",
+                    "wl": 1
+                }
+            ],
+            "bemerkung": "",
+            "gruppe": "weitere",
+            "kategorie": "Kurs",
+            "name": "Kurs Schach",
+            "klasse": "",
+            "stufe": "Sek",
+            "wlSus": 1
+        },
+        {
+            "id": "l79",
+            "halbklassen": false,
+            "ressource": "ba",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [],
+            "bemerkung": "Stelle noch offen",
+            "gruppe": "sp",
+            "kategorie": "Begabungsförderung",
+            "name": "Begabungs- und Begabtenförderung",
+            "klasse": "",
+            "stufe": "Sek",
+            "einheit": "%",
+            "wlLp": 10
+        },
+        {
+            "id": "l80",
+            "halbklassen": false,
+            "ressource": "sl",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p15",
+                    "wl": 52
+                }
+            ],
+            "bemerkung": "",
+            "gruppe": "anstellung",
+            "kategorie": "Schulleitung",
+            "name": "Schulleitung",
+            "klasse": "",
+            "stufe": "Sek",
+            "einheit": "%",
+            "wlLp": 52
+        },
+        {
+            "id": "l81",
+            "halbklassen": false,
+            "ressource": "assistenz",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p11",
+                    "wl": 16
+                }
+            ],
+            "bemerkung": "Wochenstunden während der Schulwochen",
+            "gruppe": "anstellung",
+            "kategorie": "Assistenz",
+            "name": "Klassenassistenz Sek",
+            "klasse": "",
+            "stufe": "Sek",
+            "einheit": "WStd",
+            "wlLp": 20
+        },
+        {
+            "id": "l82",
+            "halbklassen": false,
+            "ressource": "betreuung",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p13",
+                    "wl": 60
+                }
+            ],
+            "bemerkung": "",
+            "gruppe": "anstellung",
+            "kategorie": "Betreuung",
+            "name": "Betreuung Tagesstrukturen",
+            "klasse": "",
+            "stufe": "Sek",
+            "einheit": "%",
+            "wlLp": 70
+        },
+        {
+            "id": "l83",
+            "halbklassen": false,
+            "ressource": "betreuung",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p14",
+                    "wl": 20
+                }
+            ],
+            "bemerkung": "",
+            "gruppe": "anstellung",
+            "kategorie": "Betreuung",
+            "name": "Mittagstisch Sek",
+            "klasse": "",
+            "stufe": "Sek",
+            "einheit": "WStd",
+            "wlLp": 20
+        },
+        {
+            "id": "l84",
+            "halbklassen": false,
+            "ressource": "kommAnst",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p10",
+                    "wl": 10
+                }
+            ],
+            "bemerkung": "",
+            "gruppe": "anstellung",
+            "kategorie": "Kommunal",
+            "name": "Mediothek",
+            "klasse": "",
+            "stufe": "alle",
+            "einheit": "%",
+            "wlLp": 10
+        },
+        {
+            "id": "l85",
+            "halbklassen": false,
+            "ressource": "kommAnst",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [],
+            "bemerkung": "",
+            "gruppe": "anstellung",
+            "kategorie": "Kommunal",
+            "name": "Schulleitungsassistenz",
+            "klasse": "",
+            "stufe": "alle",
+            "einheit": "%",
+            "wlLp": 30
+        },
+        {
+            "id": "l86",
+            "halbklassen": false,
+            "ressource": "pool",
+            "faktor": null,
+            "semester": [true, true],
+            "zuteilung": [
+                {
+                    "person": "p1",
+                    "wl": 2
+                }
+            ],
+            "bemerkung": "Teamteaching Deutsch wegen Klassengrösse",
+            "gruppe": "klasse",
+            "klasse": "3A",
+            "fach": "TT",
+            "wlSus": 0,
+            "wlLp": 2,
+            "zusatz": true
+        }
+    ],
+    "gefaesse": [
+        {
+            "id": "g1",
+            "name": "Schulkonferenz und Teamsitzungen",
+            "kurz": "SK",
+            "bereich": "Schule",
+            "art": "pauschal",
+            "regel": "linear",
+            "stunden": 40,
+            "sockel": 15,
+            "sockelBis": 7,
+            "gesamtAb": 22,
+            "max": 40,
+            "anzahl": 16,
+            "praesenz": 2.5,
+            "vorbereitung": 0,
+            "ressource": "",
+            "teilnehmende": [
+                "p1",
+                "p2",
+                "p3",
+                "p4",
+                "p5",
+                "p6",
+                "p7",
+                "p8",
+                "p9",
+                "p10"
+            ],
+            "beschreibung": "Konferenzen, Teamsitzungen und Schulanlässe"
+        },
+        {
+            "id": "g2",
+            "name": "Pädagogisches Team Zyklus 3",
+            "kurz": "PT3",
+            "bereich": "Zusammenarbeit",
+            "art": "pauschal",
+            "regel": "fix",
+            "anzahl": 12,
+            "praesenz": 2,
+            "vorbereitung": 0.5,
+            "ressource": "",
+            "teilnehmende": ["p1", "p2", "p3", "p4", "p5", "p6"]
+        },
+        {
+            "id": "g3",
+            "name": "Schulinterne Weiterbildung",
+            "kurz": "SCHILF",
+            "bereich": "Weiterbildung",
+            "art": "pauschal",
+            "regel": "linear",
+            "stunden": 16,
+            "sockel": 8,
+            "max": 16,
+            "ressource": "",
+            "teilnehmende": [
+                "p1",
+                "p2",
+                "p3",
+                "p4",
+                "p5",
+                "p6",
+                "p7",
+                "p8",
+                "p9",
+                "p10"
+            ]
+        },
+        {
+            "id": "g9",
+            "name": "Kompakt-Weiterbildung Berufseinstieg",
+            "kurz": "WBE",
+            "bereich": "Weiterbildung",
+            "art": "pauschal",
+            "regel": "fix",
+            "anzahl": 1,
+            "praesenz": 40,
+            "vorbereitung": 0,
+            "ressource": "",
+            "teilnehmende": ["p4"],
+            "beschreibung": "Für Lehrpersonen in der Berufseinführung"
+        },
+        {
+            "id": "g10",
+            "name": "Elternabende und Elterngespräche",
+            "kurz": "EL",
+            "bereich": "Flex",
+            "art": "pauschal",
+            "regel": "linear",
+            "stunden": 20,
+            "sockel": 6,
+            "max": 20,
+            "ressource": "",
+            "teilnehmende": ["p1", "p2", "p3", "p6", "p8"],
+            "bemerkung": "aus der nicht zugewiesenen Zeit"
+        },
+        {
+            "id": "g11",
+            "name": "Entlastung Altersjahr (Beispiel)",
+            "kurz": "ENT",
+            "bereich": "Schule",
+            "art": "pauschal",
+            "vorzeichen": "-",
+            "regel": "fix",
+            "anzahl": 1,
+            "praesenz": 10,
+            "vorbereitung": 0,
+            "ressource": "",
+            "teilnehmende": []
+        },
+        {
+            "id": "g4",
+            "name": "Stufenleitung",
+            "kurz": "STL",
+            "bereich": "Schule",
+            "art": "zusatz",
+            "amt": true,
+            "soll": 120,
+            "regel": "fix",
+            "stunden": 120,
+            "ressource": "pool",
+            "teilnehmende": ["p3"]
+        },
+        {
+            "id": "g5",
+            "name": "ICT-Verantwortung",
+            "kurz": "ICT",
+            "bereich": "Schule",
+            "art": "zusatz",
+            "amt": true,
+            "soll": 60,
+            "regel": "fix",
+            "stunden": 60,
+            "ressource": "pool",
+            "teilnehmende": ["p8"]
+        },
+        {
+            "id": "g6",
+            "name": "Projektgruppe Lernlandschaft",
+            "kurz": "PLL",
+            "bereich": "Zusammenarbeit",
+            "art": "zusatz",
+            "regel": "fix",
+            "stunden": 30,
+            "ressource": "",
+            "teilnehmende": ["p1", "p4", "p6"]
+        },
+        {
+            "id": "g12",
+            "name": "Berufswahl-Koordination",
+            "kurz": "BWK",
+            "bereich": "Schule",
+            "art": "zusatz",
+            "amt": true,
+            "soll": 10,
+            "regel": "fix",
+            "stunden": 10,
+            "ressource": "",
+            "teilnehmende": ["p2"]
+        },
+        {
+            "id": "g13",
+            "name": "Elternrat-Begleitung",
+            "kurz": "ER",
+            "bereich": "Schule",
+            "art": "zusatz",
+            "amt": true,
+            "soll": 30,
+            "regel": "fix",
+            "stunden": 15,
+            "ressource": "",
+            "teilnehmende": ["p6"],
+            "bemerkung": "zweite Person gesucht"
+        },
+        {
+            "id": "g7",
+            "name": "Kustodie Sport",
+            "kurz": "KSP",
+            "bereich": "Schule",
+            "art": "zusatz",
+            "amt": true,
+            "kustodie": true,
+            "soll": 25,
+            "regel": "fix",
+            "stunden": 25,
+            "ressource": "",
+            "teilnehmende": ["p4"]
+        },
+        {
+            "id": "g8",
+            "name": "Kustodie Informatikräume",
+            "kurz": "KIN",
+            "bereich": "Schule",
+            "art": "zusatz",
+            "amt": true,
+            "kustodie": true,
+            "entschaedigt": true,
+            "soll": 70,
+            "regel": "fix",
+            "stunden": 70,
+            "ressource": "",
+            "teilnehmende": ["p8"]
+        }
+    ],
+    "ressourcen": [
+        {
+            "id": "ba",
+            "name": "VZE Berufsauftrag (Unterricht und IF)",
+            "einheit": "WL",
+            "berechnet": true,
+            "kantonal": true
+        },
+        {
+            "id": "pool",
+            "name": "Gestaltungspool",
+            "einheit": "WL",
+            "berechnet": true,
+            "kantonal": true
+        },
+        {
+            "id": "kommunal",
+            "name": "Kommunal: 3 WL je 3. Sek, Wahlfächer",
+            "einheit": "WL",
+            "budget": 6
+        },
+        {
+            "id": "daz",
+            "name": "DaZ-Aufnahmeunterricht (ausserhalb VZE)",
+            "einheit": "WL",
+            "berechnet": true
+        },
+        {
+            "id": "assistenz",
+            "name": "Klassenassistenz (ausserhalb Berufsauftrag)",
+            "einheit": "WStd",
+            "budget": 20
+        },
+        {
+            "id": "sl",
+            "name": "Schulleitung (VZE Schulleitung)",
+            "einheit": "%",
+            "berechnet": true,
+            "kantonal": true
+        },
+        {
+            "id": "betreuung",
+            "name": "Betreuung Tagesstrukturen (kommunal)",
+            "einheit": "%",
+            "budget": 120
+        },
+        {
+            "id": "kommAnst",
+            "name": "Kommunale Anstellungen (Mediothek, SL-Assistenz)",
+            "einheit": "%",
+            "budget": 40
+        }
+    ],
+    "umfrage": {
+        "p1": {
+            "status": "eingereicht",
+            "weiter": "ja",
+            "wunschProzent": 90,
+            "wunschWL": 25,
+            "stufen": "Sek A/B",
+            "faecher": "D, RZG, RKE, MI",
+            "klp": "ja",
+            "wuensche": "gerne wieder 1A",
+            "sperr": "Mittwochnachmittag",
+            "frei": "Freitag",
+            "bemerkung": ""
+        },
+        "p2": {
+            "status": "eingereicht",
+            "weiter": "ja",
+            "wunschProzent": 85,
+            "wunschWL": 23,
+            "stufen": "Sek A/B",
+            "faecher": "Ma, NT, MI",
+            "klp": "ja",
+            "wuensche": "Projektgruppe MINT",
+            "sperr": "",
+            "frei": "Montagmorgen",
+            "bemerkung": ""
+        },
+        "p3": {
+            "status": "eingereicht",
+            "weiter": "ja",
+            "wunschProzent": 80,
+            "wunschWL": 20,
+            "stufen": "Sek A/B",
+            "faecher": "F, E",
+            "klp": "ja",
+            "wuensche": "Stufenleitung weiterführen",
+            "sperr": "",
+            "frei": "",
+            "bemerkung": ""
+        },
+        "p4": {
+            "status": "in Bearbeitung",
+            "weiter": "ja",
+            "wunschProzent": 90,
+            "wunschWL": 25,
+            "stufen": "",
+            "faecher": "",
+            "klp": "",
+            "wuensche": "",
+            "sperr": "",
+            "frei": "",
+            "bemerkung": ""
+        },
+        "p5": {
+            "status": "eingereicht",
+            "weiter": "ja",
+            "wunschProzent": 70,
+            "wunschWL": 18,
+            "stufen": "Sek A/B",
+            "faecher": "D, RZG, Mu, BO",
+            "klp": "nein",
+            "wuensche": "keine Klassenlehrperson mehr",
+            "sperr": "Dienstag",
+            "frei": "",
+            "bemerkung": "Pensenreduktion gewünscht"
+        },
+        "p6": {
+            "status": "eingereicht",
+            "weiter": "ja",
+            "wunschProzent": 90,
+            "wunschWL": 25,
+            "stufen": "Sek A/B",
+            "faecher": "E, F, WAH",
+            "klp": "ja",
+            "wuensche": "",
+            "sperr": "",
+            "frei": "Mittwoch",
+            "bemerkung": ""
+        },
+        "p7": {
+            "status": "eingeladen"
+        },
+        "p8": {
+            "status": "eingereicht",
+            "weiter": "ja",
+            "wunschProzent": 80,
+            "wunschWL": 21,
+            "stufen": "Sek A/B",
+            "faecher": "BS, NT, Ma",
+            "klp": "ja",
+            "wuensche": "ICT-Verantwortung",
+            "sperr": "",
+            "frei": "",
+            "bemerkung": ""
+        },
+        "p9": {
+            "status": "eingereicht",
+            "weiter": "ja",
+            "wunschProzent": 45,
+            "wunschWL": 12,
+            "stufen": "Sek",
+            "faecher": "IF",
+            "klp": "nein",
+            "wuensche": "",
+            "sperr": "Montag",
+            "frei": "",
+            "bemerkung": ""
+        },
+        "p10": {
+            "status": "eingereicht",
+            "weiter": "ja",
+            "wunschProzent": 40,
+            "wunschWL": 10,
+            "stufen": "Sek",
+            "faecher": "DaZ, D",
+            "klp": "nein",
+            "wuensche": "mehr DaZ",
+            "sperr": "",
+            "frei": "",
+            "bemerkung": ""
+        },
+        "p11": {
+            "status": "eingereicht",
+            "weiter": "nein",
+            "wunschProzent": 0,
+            "wunschWL": 0,
+            "stufen": "",
+            "faecher": "",
+            "klp": "nein",
+            "wuensche": "",
+            "sperr": "",
+            "frei": "",
+            "bemerkung": "Studium ab Sommer"
+        }
+    },
+    "ausfaelle": [
+        {
+            "id": "a1",
+            "person": "p7",
+            "grund": "Krankheit",
+            "von": "2027-10-04",
+            "bis": "2027-10-29",
+            "wl": 26,
+            "vertretung": "p12",
+            "quelle": "Kurzvikariat (ausserhalb Berufsauftrag)",
+            "status": "geplant",
+            "rapport": []
+        },
+        {
+            "id": "a2",
+            "person": "p4",
+            "grund": "Weiterbildung",
+            "von": "2027-11-08",
+            "bis": "2027-11-12",
+            "wl": 24,
+            "vertretung": "",
+            "quelle": "Gestaltungspool",
+            "status": "erfasst",
+            "rapport": []
+        },
+        {
+            "id": "a3",
+            "person": "p2",
+            "grund": "Unfall",
+            "von": "2027-09-13",
+            "bis": "2027-09-24",
+            "wl": 23,
+            "vertretung": "p12",
+            "quelle": "Kurzvikariat (ausserhalb Berufsauftrag)",
+            "status": "an Kanton gemeldet",
+            "rapport": [
+                {
+                    "datum": "2027-09-13",
+                    "lektionen": 5
+                },
+                {
+                    "datum": "2027-09-14",
+                    "lektionen": 4
+                },
+                {
+                    "datum": "2027-09-15",
+                    "lektionen": 3
+                }
+            ]
+        }
+    ],
+    "mutationen": [
+        {
+            "id": "u1",
+            "klasse": "3A",
+            "was": "Teamteaching",
+            "warum": "Klasse 3A über der Höchstzahl (26 statt 25)",
+            "lektionen": 2,
+            "quelle": "Gestaltungspool",
+            "person": "p12",
+            "start": "2027-08-23",
+            "status": "erfasst"
+        }
+    ],
+    "angebote": [
+        {
+            "id": "t1",
+            "name": "Mittagstisch",
+            "tag": "Mo",
+            "von": "11:45",
+            "bis": "13:30",
+            "kinder": 34
+        },
+        {
+            "id": "t2",
+            "name": "Mittagstisch",
+            "tag": "Di",
+            "von": "11:45",
+            "bis": "13:30",
+            "kinder": 28
+        },
+        {
+            "id": "t3",
+            "name": "Mittagstisch",
+            "tag": "Do",
+            "von": "11:45",
+            "bis": "13:30",
+            "kinder": 30
+        },
+        {
+            "id": "t4",
+            "name": "Mittagstisch",
+            "tag": "Fr",
+            "von": "11:45",
+            "bis": "13:30",
+            "kinder": 22
+        },
+        {
+            "id": "t5",
+            "name": "Aufgabenbetreuung",
+            "tag": "Mo",
+            "von": "15:30",
+            "bis": "17:00",
+            "kinder": 15
+        },
+        {
+            "id": "t6",
+            "name": "Aufgabenbetreuung",
+            "tag": "Di",
+            "von": "15:30",
+            "bis": "17:00",
+            "kinder": 12
+        },
+        {
+            "id": "t7",
+            "name": "Aufgabenbetreuung",
+            "tag": "Do",
+            "von": "15:30",
+            "bis": "17:00",
+            "kinder": 10
+        }
+    ],
+    "gespraeche": [
+        {
+            "id": "m1",
+            "person": "p4",
+            "art": "Probezeitgespräch",
+            "datum": "2027-10-21",
+            "status": "geplant",
+            "freigegeben": false
+        },
+        {
+            "id": "m2",
+            "person": "p6",
+            "art": "Mitarbeitendenbeurteilung",
+            "datum": "2027-11-30",
+            "status": "Formular vorbereitet",
+            "freigegeben": false
+        },
+        {
+            "id": "m3",
+            "person": "p1",
+            "art": "Unterrichtsbesuch",
+            "datum": "2027-09-28",
+            "status": "dokumentiert",
+            "freigegeben": true
+        },
+        {
+            "id": "m4",
+            "person": "p8",
+            "art": "Mitarbeitendengespräch (Arbeitszeit)",
+            "datum": "2027-03-15",
+            "status": "geplant",
+            "freigegeben": false
+        }
+    ],
+    "termine": [
+        {
+            "datum": "2026-09-15",
+            "titel": "Stichtag Schülerzahlen (Bildungsstatistik)",
+            "wer": "Schulverwaltung"
+        },
+        {
+            "datum": "2026-12-18",
+            "titel": "Beschäftigungsgrad mit den Lehrpersonen klären (vor Weihnachten), Pensenumfrage abschliessen",
+            "wer": "Schulleitung",
+            "recht": ["LPVO", "9"]
+        },
+        {
+            "datum": "2027-02-15",
+            "titel": "Stellenplan, Zusammenstellung VZE und VZE-Tool an das Volksschulamt (Weisung; Verordnung: bis 1. März)",
+            "wer": "Schulpflege / Schulverwaltung",
+            "recht": ["LPVO", "2", "Abs. 5"]
+        },
+        {
+            "datum": "2027-03-31",
+            "titel": "Arbeitszuweisung (Pensenvereinbarung) – muss nicht vorher abgeschlossen sein",
+            "wer": "Schulleitung",
+            "recht": ["LPVO", "10", "Abs. 1"]
+        },
+        {
+            "datum": "2027-06-30",
+            "titel": "Letzte Korrektur Schülerzahlen, Kredit und Umlagerung Therapie → IF",
+            "wer": "Schulverwaltung"
+        },
+        {
+            "datum": "2027-07-09",
+            "titel": "Klassenbildung vor den Sommerferien abschliessen",
+            "wer": "Schulleitung"
+        },
+        {
+            "datum": "2027-08-16",
+            "titel": "Schuljahresbeginn 2027/28 (anstellungsrechtlich 1. August)",
+            "wer": "alle",
+            "recht": ["LPVO", "1 a"]
+        },
+        {
+            "datum": "2027-09-30",
+            "titel": "Nicht besetzte Ressourcen (Vakanzen) per VZE-Tool und Liste «VZE Mutationen» melden",
+            "wer": "Schulverwaltung",
+            "recht": ["LPG", "3", "Abs. 3"]
+        }
+    ],
+    "dossier": {
+        "p1": [
+            {
+                "id": "d1",
+                "kategorie": 0,
+                "titel": "Lehrdiplom Sekundarstufe I",
+                "datum": "2008-07-01",
+                "notiz": "Fächer D, Geschichte"
+            },
+            {
+                "id": "d2",
+                "kategorie": 3,
+                "titel": "Unterrichtsbesuch",
+                "datum": "2026-09-28",
+                "notiz": ""
+            }
+        ],
+        "p4": [
+            {
+                "id": "d3",
+                "kategorie": 1,
+                "titel": "Anstellungsverfügung",
+                "datum": "2026-08-01",
+                "notiz": "Probezeit bis 31.1."
+            },
+            {
+                "id": "d4",
+                "kategorie": 3,
+                "titel": "Probezeit: Zwischengespräch",
+                "datum": "2026-10-21",
+                "notiz": ""
+            }
+        ],
+        "p6": [
+            {
+                "id": "d5",
+                "kategorie": 2,
+                "titel": "Mitarbeitendenbeurteilung Lehrperson",
+                "datum": "2025-11-30",
+                "notiz": ""
+            }
+        ]
+    },
+    "dossierKategorien": [
+        "Diplome, Weiterbildung, Fächer",
+        "Anstellung, Urlaub, Abwesenheit",
+        "Mitarbeitendenbeurteilung",
+        "Besuche, Gespräche, Notizen",
+        "Weitere Unterlagen"
+    ],
+    "dossierVorlagen": [
+        {
+            "titel": "Diplom oder Zertifikat",
+            "kategorie": 0
+        },
+        {
+            "titel": "Dokument zur Anstellung",
+            "kategorie": 1
+        },
+        {
+            "titel": "Probezeit: Zwischengespräch",
+            "kategorie": 3
+        },
+        {
+            "titel": "Probezeit: Schlussgespräch",
+            "kategorie": 3
+        },
+        {
+            "titel": "Mitarbeitendenbeurteilung Lehrperson",
+            "kategorie": 2
+        },
+        {
+            "titel": "Mitarbeitendenbeurteilung Fachperson Sonderpädagogik",
+            "kategorie": 2
+        },
+        {
+            "titel": "Zielvereinbarung",
+            "kategorie": 2
+        },
+        {
+            "titel": "Vertiefte Beurteilung",
+            "kategorie": 2
+        },
+        {
+            "titel": "Unterrichtsbesuch",
+            "kategorie": 3
+        },
+        {
+            "titel": "Therapie-/Förderbesuch",
+            "kategorie": 3
+        },
+        {
+            "titel": "Gespräch",
+            "kategorie": 3
+        },
+        {
+            "titel": "Notiz",
+            "kategorie": 3
+        },
+        {
+            "titel": "Urlaub oder Abwesenheit",
+            "kategorie": 1
+        },
+        {
+            "titel": "Weitere Unterlage",
+            "kategorie": 4
+        }
+    ]
+}

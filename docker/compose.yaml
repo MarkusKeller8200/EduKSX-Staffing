@@ -1,0 +1,54 @@
+# EduKSX-Staffing mit PostgreSQL 18 auf einem Server, hinter einem Reverse Proxy mit HTTPS (docs/DEPLOY.md).
+# Werte in docker/.env, Passwörter als Dateien unter docker/secrets/ (beides nie im Repository).
+name: eduksx-staffing
+services:
+    app:
+        image: ${STAFFING_IMAGE:-eduksx-staffing:lokal}
+        build:
+            context: ..
+        container_name: eduksx-staffing
+        restart: unless-stopped
+        depends_on:
+            postgres:
+                condition: service_healthy
+        environment:
+            APP_URL: ${APP_URL:?APP_URL fehlt, z. B. https://staffing.schule.example}
+            APP_STUFE: ${APP_STUFE:-dev}
+            STAFFING_ORGANIZATION_NAME: ${STAFFING_ORGANIZATION_NAME:?STAFFING_ORGANIZATION_NAME fehlt}
+            STAFFING_RETENTION_PLAN_YEARS: ${STAFFING_RETENTION_PLAN_YEARS:-10}
+            STAFFING_RETENTION_SURVEY_YEARS: ${STAFFING_RETENTION_SURVEY_YEARS:-2}
+            STAFFING_RETENTION_ABSENCE_YEARS: ${STAFFING_RETENTION_ABSENCE_YEARS:-5}
+            STAFFING_RETENTION_DOSSIER_YEARS: ${STAFFING_RETENTION_DOSSIER_YEARS:-10}
+            STAFFING_RETENTION_TRASH_DAYS: ${STAFFING_RETENTION_TRASH_DAYS:-90}
+            DB_CONNECTION: pgsql
+            DB_HOST: postgres
+            DB_DATABASE: staffing
+            DB_USERNAME: staffing
+            DB_PASSWORD_FILE: /run/secrets/db_password
+        secrets: [db_password]
+        ports:
+            - 127.0.0.1:${STAFFING_PORT:-8190}:80
+        volumes:
+            - daten:/var/www/html/storage
+        security_opt: [no-new-privileges:true]
+    postgres:
+        image: postgres:18
+        restart: unless-stopped
+        environment:
+            POSTGRES_USER: staffing
+            POSTGRES_DB: staffing
+            POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+        secrets: [db_password]
+        volumes:
+            - postgres:/var/lib/postgresql
+        healthcheck:
+            test: [CMD-SHELL, pg_isready -U staffing]
+            interval: 5s
+            timeout: 5s
+            retries: 20
+secrets:
+    db_password:
+        file: ./secrets/db_password
+volumes:
+    daten:
+    postgres:

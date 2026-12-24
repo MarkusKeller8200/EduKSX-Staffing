@@ -1,0 +1,110 @@
+<?php
+
+namespace App\Services;
+
+use App\Api\Definitions;
+use App\Enums\ReleaseStatus;
+use App\Models\Absence;
+use App\Models\DossierEntry;
+use App\Models\MidYearChange;
+use App\Models\Release;
+use App\Models\School;
+use App\Models\SchoolAssignment;
+use App\Models\StaffMember;
+use App\Models\StaffReview;
+use App\Models\User;
+use App\Models\WorkloadSurvey;
+use Illuminate\Database\Eloquent\Builder;
+
+/** Was eine Person über sich selbst sieht (STF-NF-01): eigene Umfrage, freigegebenes Pensum und freigegebene Gespräche. */
+final class OwnData
+{
+    /** @return Builder<StaffMember> */
+    public static function members(User $user): Builder
+    {
+        return StaffMember::query()->where('user_id', $user->id);
+    }
+
+    /** @return Builder<WorkloadSurvey> */
+    public static function surveys(User $user): Builder
+    {
+        return WorkloadSurvey::query()->whereIn('staff_member_id', self::members($user)->select('id'));
+    }
+
+    /**
+     * Pensen je Planung. Gezeigt wird nur der freigegebene Stand, nie ein Entwurf der Schulleitung.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function workloads(User $user): array
+    {
+        $rows = [];
+        foreach (self::members($user)->with(['staffingPlan.school', 'staffingPlan.schoolYear'])->get()->sortByDesc('staffingPlan.schoolYear.starts_on') as $member) {
+            $release = Release::query()->where('staff_member_id', $member->id)->whereIn('status', [ReleaseStatus::Released->value, ReleaseStatus::Employed->value])->first();
+            $rows[] = [
+                'staff_member_id' => $member->id,
+                'school' => $member->staffingPlan->school->name,
+                'school_year' => $member->staffingPlan->schoolYear->name,
+                'status' => $release?->status->value,
+                'released_at' => $release?->released_at->format('Y-m-d\TH:i:s\Z'),
+                'snapshot' => $release !== null ? array_diff_key($release->snapshot, ['resources' => 0]) : null,
+                'remark' => $release !== null ? $member->workload_remark : null,
+            ];
+        }
+
+        return $rows;
+    }
+
+    /** @return list<array<string, mixed>> freigegebene Gespräche */
+    public static function reviews(User $user): array
+    {
+        return array_values(StaffReview::query()->where('user_id', $user->id)->where('is_shared', true)->orderByDesc('held_on')->get()
+            ->map(fn (StaffReview $review): array => array_diff_key(Definitions::get('staff-reviews')->present($review), ['preparation' => 0, 'is_shared_with_administration' => 0]))->all());
+    }
+
+    /** @return list<array<string, mixed>> freigegebene Einträge im Dossier */
+    public static function dossier(User $user): array
+    {
+        return array_values(DossierEntry::query()->with('dossierCategory')->where('user_id', $user->id)->where('is_shared', true)->orderByDesc('entry_on')->get()
+            ->map(fn (DossierEntry $entry): array => ['id' => $entry->id, 'category' => $entry->dossierCategory->name, 'title' => $entry->title, 'entry_on' => substr($entry->entry_on, 0, 10), 'note' => $entry->note, 'document_uri' => $entry->document_uri])->all());
+    }
+
+    /**
+     * Auskunft nach IDG § 20 für das eigene Konto. Nicht freigegebene Gespräche und Einträge nennt sie nur als Anzahl;
+     * über deren Herausgabe entscheidet die Schule.
+     *
+     * @return array<string, mixed>
+     */
+    public static function export(User $user): array
+    {
+        $members = StaffMember::withTrashed()->with('subjects')->where('user_id', $user->id)->get();
+        $ids = $members->modelKeys();
+        $releases = Release::query()->whereIn('staff_member_id', $ids)->orderBy('released_at')->get();
+        $changes = MidYearChange::withTrashed()->with('class')->whereIn('staff_member_id', $ids)->get();
+        $schools = School::query()->whereIn('id', SchoolAssignment::query()->where('user_id', $user->id)->select('school_id'))->orderBy('name')->pluck('name');
+
+        return [
+            'person' => ['name' => $user->name, 'short_name' => $user->short_name, 'email' => $user->email, 'role' => $user->role->value],
+            'schools' => array_values($schools->all()),
+            'planning' => array_values($members->map(fn (StaffMember $member): array => array_diff_key(Definitions::get('staff-members')->present($member), ['remark' => 0]))->all()),
+            'workloads' => self::workloads($user),
+            // auch zurückgezogene und ersetzte Freigaben
+            'releases' => array_values($releases->map(fn (Release $release): array => ['status' => $release->status->value, 'released_at' => $release->released_at->format('Y-m-d\TH:i:s\Z'), 'employed_at' => $release->employed_at?->format('Y-m-d\TH:i:s\Z'), 'snapshot' => array_diff_key($release->snapshot, ['resources' => 0])])->all()),
+            'mid_year_changes' => array_values($changes->map(fn (MidYearChange $change): array => ['type' => $change->change_type, 'class' => $change->class?->code, 'weekly_lessons' => (float) $change->weekly_lessons, 'starts_on' => substr($change->starts_on, 0, 10), 'status' => $change->status->value])->all()),
+            'workload_surveys' => array_values(self::surveys($user)->get()->map(Definitions::get('workload-surveys')->present(...))->all()),
+            'absences' => array_values(Absence::withTrashed()->with('reports')->whereIn('staff_member_id', $ids)->get()->map(Definitions::get('absences')->present(...))->all()),
+            // eigene Einsätze als Stellvertretung, ohne Angaben zur vertretenen Person
+            'substitutions' => array_values(Absence::withTrashed()->with('reports')->whereIn('substitute_id', $ids)->get()->map(fn (Absence $absence): array => array_diff_key(Definitions::get('absences')->present($absence), ['staff_member_id' => 0, 'reason' => 0]))->all()),
+            'staff_reviews' => self::reviews($user),
+            'dossier_entries' => self::dossier($user),
+            'not_shared' => [
+                'staff_reviews' => StaffReview::withTrashed()->where('user_id', $user->id)->where(fn ($query) => $query->where('is_shared', false)->orWhereNotNull('deleted_at'))->count(),
+                'dossier_entries' => DossierEntry::withTrashed()->where('user_id', $user->id)->where(fn ($query) => $query->where('is_shared', false)->orWhereNotNull('deleted_at'))->count(),
+                'planning_remarks' => $members->whereNotNull('remark')->count(),
+                'release_remarks' => $releases->filter(fn (Release $release): bool => $release->remark !== null || $release->administration_note !== null)->count(),
+                'draft_workloads' => $members->whereNotIn('id', $releases->pluck('staff_member_id'))->count(),
+                'mid_year_change_reasons' => $changes->count(),
+            ],
+        ];
+    }
+}

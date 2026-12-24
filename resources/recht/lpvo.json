@@ -1,0 +1,1522 @@
+{
+    "short": "LPVO",
+    "title": "Lehrpersonalverordnung (LPVO)",
+    "number": "412.311",
+    "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-412_311-2000_07_19-2000_10_01-132.html",
+    "as_of": "1.4.2026",
+    "sections": [
+        {
+            "title": "I. Allgemeine Bestimmungen",
+            "paragraphs": [
+                {
+                    "number": "1",
+                    "title": "Gegenstand",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Diese Verordnung regelt den Vollzug des Lehrerpersonalgesetzes."
+                        }
+                    ]
+                },
+                {
+                    "number": "1 a",
+                    "title": "Schuljahr",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Anstellungsrechtlich beginnt das Schuljahr am 1. August und endet im Folgejahr am 31. Juli."
+                        }
+                    ]
+                },
+                {
+                    "number": "2",
+                    "title": "Stellenplan",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Bildungsdirektion teilt den Gemeinden Lehrerstellen in Vollzeiteinheiten und Bruchteilen davon zu, berechnet gemäss folgender Formel: (Schülerzahl × Sozialindex × Korrekturfaktor) / (Basiswert × 100)"
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Schülerzahl entspricht der Anzahl Schülerinnen und Schüler, die eine Gemeinde am 15. September des Vorjahres aufweist."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Der Basiswert beträgt:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. auf der Kindergartenstufe 22,41"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. auf der Primarstufe 17,65"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. auf der Sekundarstufe 16,88."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Der Korrekturfaktor verhindert, dass sich die Gesamtzahl der zugeteilten Vollzeiteinheiten durch eine Änderung des durchschnittlichen Sozialindexes von 112,6 erhöht oder vermindert. Das Volksschulamt legt ihn jährlich fest."
+                        },
+                        {
+                            "number": "5",
+                            "text": "Die Gemeinden melden dem Volksschulamt bis zum 1. März den Stellenplan für das folgende Schuljahr."
+                        }
+                    ]
+                },
+                {
+                    "number": "2 a",
+                    "title": "Sozialindex",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Der Sozialindex ist eine Kennzahl für die soziale Belastung der Gemeinde. Er liegt zwischen den Werten 100 für die tiefste soziale Belastung und 120 für die höchste soziale Belastung und wird auf eine Stelle nach dem Komma berechnet."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Er wird für jede Gemeinde auf der Grundlage der folgenden Merkmale festgelegt:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. Anteil ausländischer Schülerinnen und Schüler,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. Anteil Kinder oder Jugendlicher aus Familien mit Sozialhilfe,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. Anteil Einkommensschwacher mit steuerabzugsberechtigten Kindern."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Die Bildungsdirektion erlässt Richtlinien für die Festsetzung und Gewichtung der Faktoren."
+                        }
+                    ]
+                },
+                {
+                    "number": "2 b",
+                    "title": "Berechnung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Bildungsdirektion legt jährlich den Sozialindex jeder Gemeinde fest. Für die Zuweisung der Vollzeiteinheiten an die Gemeinden wird das Mittel der Sozialindizes der drei vorangehenden Jahre verwendet."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Bei der Festlegung des neuesten Sozialindexes stützt sich die Bildungsdirektion auf die in den Gemeinden erhobenen aktuellen Daten."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Umfasst das Gebiet einer Gemeinde mehrere politische Gemeinden, werden die Sozialindizes der betroffenen politischen Gemeinden nach ihrer Bevölkerungszahl gewichtet."
+                        }
+                    ]
+                },
+                {
+                    "number": "2 c",
+                    "title": "Zusätzliche Vollzeiteinheiten",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Bildungsdirektion teilt den Gemeinden für die Schulleitung folgende zusätzliche Vollzeiteinheiten zu:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. 0,204 in jeder Gemeinde,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. 0,041 pro Vollzeiteinheit,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. in Gemeinden mit 25 oder mehr Vollzeiteinheiten weitere 0,128 pro 25 Vollzeiteinheiten."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Vollzeiteinheiten für die Schulleitungen werden jeweils für drei Jahre zugeteilt. Vorbehalten bleiben grössere Veränderungen der Lehrerstellen, die sich in Vollzeiteinheiten in einer Gemeinde auswirken."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Die Schulpflege kann mit einem Teil der Vollzeiteinheiten für die Schulleitungen den Beschäftigungsumfang der Lehrpersonen erhöhen, falls diese Aufgaben der Schulleitungen übernehmen."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Die Bildungsdirektion teilt den Gemeinden für jede Lehrerstelle in Vollzeiteinheiten zusätzlich 0,028 Vollzeiteinheiten zu. Diese dienen dazu,"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. den Beschäftigungsumfang der Lehrpersonen für die Erfüllung von Aufgaben gemäss §§ 10 a und 10 b zu erhöhen,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. die Anzahl Vollzeiteinheiten der Schulleitungen zu erhöhen,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. die Anzahl Vollzeiteinheiten für den Unterricht zu erhöhen oder vorübergehend zusätzliche Lektionen an einer Klasse oder in der Integrativen Förderung einzurichten,"
+                        },
+                        {
+                            "number": null,
+                            "text": "d. Stellvertretungen für Lehrpersonen, die für die Erfüllung von Aufgaben gemäss §§ 10 a und 10 b beurlaubt werden, einzusetzen."
+                        },
+                        {
+                            "number": "5",
+                            "text": "Die Schulpflege regelt auf Antrag der Schulleitung Verwendung und Aufteilung."
+                        },
+                        {
+                            "number": "6",
+                            "text": "Die Bildungsdirektion kann zusätzliche Vollzeiteinheiten zuteilen, insbesondere:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. für kleine Gemeinden,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. für Gemeinden mit besonderer Siedlungsstruktur,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. für Gemeinden mit einem überdurchschnittlichen Anteil von Schülerinnen und Schülern in der Aufnahmeklasse,"
+                        },
+                        {
+                            "number": null,
+                            "text": "d. bei unvorhergesehenen Veränderungen."
+                        }
+                    ]
+                },
+                {
+                    "number": "2 d",
+                    "title": "Einsatz der Vollzeiteinheiten",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Die Gemeinden setzen pro Vollzeiteinheit gemäss § 2 27,3 Wochenlektionen Unterricht sowie zusätzlich pro Regelklasse der Kindergartenstufe 0,02 Vollzeiteinheiten für Tätigkeiten gemäss §§ 10 a, 10 b, 10 c und 10 f ein."
+                        }
+                    ]
+                },
+                {
+                    "number": "2 e",
+                    "title": "Gemeindeeigene Vollzeiteinheiten",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Gemeinden setzen für jede ihnen auf der Sekundarstufe zugeteilte Vollzeiteinheit 0,011 Vollzeiteinheiten auf eigene Kosten für Koordinationsaufgaben ein. Der Beschäftigungsumfang der Lehrpersonen oder der Schulleitungen wird entsprechend erhöht."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Gemeinden dürfen auf eigene Kosten zusätzliche Vollzeiteinheiten ausschliesslich einsetzen für:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. Wahlfächer und Wahlpflichtfächer, ohne Wahlpflichtfächer im Sprachbereich, sowie drei Wochenlektionen aus dem Pflichtbereich der 3. Klassen der Sekundarstufe,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. Freifächer,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. Therapien,"
+                        },
+                        {
+                            "number": null,
+                            "text": "d. Aufnahmeunterricht,"
+                        },
+                        {
+                            "number": null,
+                            "text": "e. Kompensation von nicht verwendeten Vollzeiteinheiten für Therapien gemäss § 8 der Verordnung über die sonderpädagogischen Massnahmen vom 11. Juli 2007,"
+                        },
+                        {
+                            "number": null,
+                            "text": "f. die Schulleitung, wenn dieser zusätzliche Aufgaben übertragen werden und das Volksschulamt die Erhöhung des Anstellungspensums bewilligt hat,"
+                        },
+                        {
+                            "number": null,
+                            "text": "g. den zusätzlichen Mittelbedarf aufgrund des erhöhten Ferienanspruchs für Lehrpersonen vom Beginn des Schuljahres an, in dem sie das 50. Altersjahr vollenden."
+                        }
+                    ]
+                },
+                {
+                    "number": "2 f",
+                    "title": "Zusätzliche Entschädigungen",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Gemeinden können die Lehrpersonen auf eigene Kosten für die Erfüllung einzelner Aufgaben im Schulwesen gemäss § 10 a zusätzlich entschädigen, wenn"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. die Lehrperson dafür mehr als 50 Stunden einsetzt oder"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. die Aufgabe nicht zwingend durch eine Lehrperson zu erledigen ist."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Auszahlung der Entschädigung gemäss Abs. 1 kann im Einvernehmen mit dem Volksschulamt durch das zentrale Personalmanagement- und Lohnadministrationssystem erfolgen."
+                        }
+                    ]
+                },
+                {
+                    "number": "3",
+                    "title": "Zuständigkeiten",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Sieht das Gesetz nichts anderes vor, übt die Schulpflege die Rechte und Pflichten des Arbeitgebers aus."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Das Volksschulamt ist zuständig für:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. die Auflösung des Arbeitsverhältnisses infolge Invalidität,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. die Ausrichtung einer Abfindung und die Festlegung deren Höhe oder für eine allfällige Verlängerung des Anstellungsverhältnisses für die Abfindungsdauer,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. die Weiterausrichtung des Lohnes gemäss § 99 Abs. 4 und 5 der Vollzugsverordnung zum Personalgesetz vom 19. Mai 1999 (VVO),"
+                        },
+                        {
+                            "number": null,
+                            "text": "d. die Freistellung gemäss § 15 Abs. 2 VVO,"
+                        },
+                        {
+                            "number": null,
+                            "text": "e. die Zuordnung der einzelnen Tätigkeiten der Lehrpersonen zu den Tätigkeitsbereichen gemäss §§ 7, 10 a, 10 b, 10 c und 10 f."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Das Volksschulamt fasst die Beschlüsse gemäss Abs. 2 lit. a–d in der Regel nach Rücksprache mit der Gemeinde. Die Festsetzung einer Abfindung gemäss lit. b erfolgt im Einvernehmen mit dem Personalamt."
+                        }
+                    ]
+                },
+                {
+                    "number": "4",
+                    "title": "Meldepflicht",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Gemeinden melden dem Volksschulamt unverzüglich alle Änderungen, die sich auf die Entlöhnung der Lehrpersonen und der Schulleiterinnen und Schulleiter auswirken, sowie die Anstellung und die Beendigung des Arbeitsverhältnisses von Lehrpersonen und Schulleitungen."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Sie verwenden dafür die vom Volksschulamt zur Verfügung gestellten Formulare."
+                        }
+                    ]
+                },
+                {
+                    "number": "5",
+                    "title": null,
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Aufgehoben."
+                        }
+                    ]
+                },
+                {
+                    "number": "6",
+                    "title": "Personalkommission",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Das Volksschulamt ernennt eine Personalkommission, die in Lehrpersonalfragen beratende Funktionen wahrnimmt."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Es regelt die Zuständigkeit, die Zusammensetzung und die Arbeitsweise der Kommission."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "II. Arbeitszeit",
+            "paragraphs": [
+                {
+                    "number": "7",
+                    "title": "Unterricht a. Im Allgemeinen",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Für den Tätigkeitsbereich Unterricht gemäss § 18 des Lehrpersonalgesetzes vom 10. Mai 1999 (LPG) werden pro Wochenlektion 58 Stunden als Arbeitszeit angerechnet. Der Tätigkeitsbereich umfasst insbesondere:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. die Planung, Vorbereitung und Durchführung der Lektionen,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. die Nachbereitung und Auswertung der Lektionen sowie die Korrekturarbeit,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. die Planung, Vorbereitung, Durchführung und Nachbereitung von Exkursionen, Schulreisen, Projektwochen und anderen besonderen Anlässen sowie die Durchführung von Klassenlagern,"
+                        },
+                        {
+                            "number": null,
+                            "text": "d. das Führen der Absenzenliste."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Zur Arbeitszeit gemäss Abs. 1 zählen zudem:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. die Pausen zwischen zwei aufeinanderfolgenden Unterrichtslektionen und"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. die begleiteten Pausen und die Auffangzeit in der Regelklasse der Kindergartenstufe."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Eine Lektion dauert 45 Minuten."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Lehrpersonen in der Berufseinführung gemäss der Verordnung über die Berufseinführung der Lehrpersonen der Volksschule vom 1. März 2023 wird pro Wochenlektion jährlich pauschal eine zusätzliche Arbeitszeit von 1,5 Stunden angerechnet."
+                        }
+                    ]
+                },
+                {
+                    "number": "7 a",
+                    "title": "b. Auf Kindergartenstufe",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Lehrpersonen an Regelklassen der Kindergartenstufe erteilen in der Regel an den Vormittagen je vier Lektionen und an zwei Nachmittagen je zwei Lektionen."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Teilen sich zwei Lehrpersonen das ganze Pensum einer Regelklasse, können sie im Einverständnis mit der Schulleitung den Unterricht am Mittwoch abwechslungsweise erteilen. Der Beschäftigungsgrad wird als Durchschnitt von zwei Wochen bestimmt."
+                        }
+                    ]
+                },
+                {
+                    "number": "8",
+                    "title": "Teilpensen",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Teilbeschäftigte Lehrpersonen sowie Schulleiterinnen und Schulleiter können nicht zur Erhöhung ihres Pensums verpflichtet werden."
+                        }
+                    ]
+                },
+                {
+                    "number": "9",
+                    "title": "Beschäftigungsgrad der Lehrpersonen",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Schulleitungen legen den Beschäftigungsgrad der Lehrpersonen im Rahmen des bewilligten Stellenplans fest."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Der Beschäftigungsgrad einer Lehrperson bestimmt die zu leistende Arbeitszeit."
+                        }
+                    ]
+                },
+                {
+                    "number": "10",
+                    "title": "Arbeitszeit der Lehrpersonen",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Schulleitungen teilen den Lehrpersonen das Unterrichtspensum zu, legen bei Bedarf eine abweichende Arbeitszeit pro Wochenlektion fest und bestimmen den zeitlichen Aufwand für die Tätigkeitsbereiche gemäss §§ 10 a–10 c."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Lehrpersonen erfüllen die Arbeitsleistung innerhalb der festgelegten Arbeitszeit. Sie weisen den erfassten Zeitaufwand für die Tätigkeitsbereiche gemäss §§ 10 a–10 c am Ende des Schuljahres gegenüber der Schulleitung aus."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Bei Absenzen von mehr als einem Monat wird die anrechenbare Arbeitszeit für jeden ganzen Monat um 1/12 gekürzt."
+                        },
+                        {
+                            "number": "4",
+                            "text": "§§ 118–134 VVO sind nicht anwendbar."
+                        }
+                    ]
+                },
+                {
+                    "number": "10 a",
+                    "title": "Einsatz der festgelegten Arbeitszeit a. Tätigkeitsbereich gemäss § 18 a LPG",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Bei einem Beschäftigungsgrad von 100% beträgt die Arbeitszeit einer Lehrperson für den Tätigkeitsbereich gemäss § 18 a LPG jährlich 60 Stunden. Bei tieferem Beschäftigungsgrad verringert sich der Stundenaufwand anteilmässig."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Der Tätigkeitsbereich umfasst insbesondere:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. die pädagogische Mitgestaltung der Schule,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. die Zusammenarbeit im Kollegium, mit Schulbehörden und Amtsstellen,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. die Mitarbeit bei Qualitätssicherung und -entwicklung,"
+                        },
+                        {
+                            "number": null,
+                            "text": "d. die Teilnahme an Sitzungen der Schulkonferenz,"
+                        },
+                        {
+                            "number": null,
+                            "text": "e. die Übernahme von Aufgaben für die Schule."
+                        }
+                    ]
+                },
+                {
+                    "number": "10 b",
+                    "title": "b. Tätigkeitsbereich gemäss § 18 b LPG",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Bei einem Beschäftigungsgrad von 100% beträgt die Arbeitszeit einer Lehrperson für den Tätigkeitsbereich gemäss § 18 b LPG jährlich 50 Stunden. Bei tieferem Beschäftigungsgrad verringert sich der Stundenaufwand anteilmässig."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Der Tätigkeitsbereich umfasst insbesondere:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. die Beurteilung der Schülerinnen und Schüler, deren Lern- und Laufbahnberatung sowie die Teilnahme an Beurteilungs- und Übertrittsgesprächen,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. die Besprechung mit Erziehungsberechtigten,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. die Zusammenarbeit mit anderen Lehrpersonen, Therapeutinnen und Therapeuten, weiteren Fachpersonen im schulischen Umfeld, Schulen und Betrieben, in welche die Schülerinnen und Schüler übertreten, sowie weiteren Amts- und Fachstellen."
+                        }
+                    ]
+                },
+                {
+                    "number": "10 c",
+                    "title": "c. Tätigkeitsbereich gemäss § 18 c LPG",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Bei einem Beschäftigungsgrad von 100% beträgt die Arbeitszeit einer Lehrperson für den Tätigkeitsbereich gemäss § 18 c LPG jährlich 30 Stunden. Bei tieferem Beschäftigungsgrad verringert sich der Stundenaufwand anteilmässig."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Der Tätigkeitsbereich umfasst insbesondere:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. die Weiterbildung in Form von gemeindeeigener Weiterbildung, Kursen und Zertifikatslehrgängen sowie im Rahmen der Berufseinführung,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. die professionell begleitete Reflexion der eigenen Tätigkeit und Arbeit."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Finden gemeindeeigene Weiterbildungen während der Unterrichtszeit statt, können sie nicht diesem Tätigkeitsbereich zugerechnet werden."
+                        }
+                    ]
+                },
+                {
+                    "number": "10 d",
+                    "title": "d. Weitere anrechenbare Tätigkeiten",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Das Volksschulamt kann aus schulorganisatorischen oder pädagogischen Gründen weitere Tätigkeiten festlegen, die beim Beschäftigungsgrad berücksichtigt werden."
+                        }
+                    ]
+                },
+                {
+                    "number": "10 e",
+                    "title": "e. Zeitliche Durchführung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Tätigkeiten gemäss §§ 10 a und 10 b finden in der unterrichtsfreien Zeit statt. Die Schulleitungen können dafür höchstens eine Woche während der Schulferien, allenfalls aufgeteilt in zwei Teile, festlegen."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die gemeindeeigene Weiterbildung fällt mindestens zur Hälfte in die unterrichtsfreie Zeit."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Die Schulleitungen legen mit der Jahresplanung die gemeinsamen Sitzungs- und Arbeitstermine fest."
+                        }
+                    ]
+                },
+                {
+                    "number": "10 f",
+                    "title": "f. Tätigkeit als Klassenlehrperson",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Den Klassenlehrpersonen werden zusätzlich jährlich 100 Stunden pro Klasse als Arbeitszeit insbesondere angerechnet für:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. die Organisation von Klassenlagern,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. die Organisation, Vorbereitung und Durchführung von Elternabenden,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. die Organisation, Vorbereitung und Leitung von Zeugnis-, Standort- und Übertrittsgesprächen,"
+                        },
+                        {
+                            "number": null,
+                            "text": "d. die Vermittlung in Konflikten,"
+                        },
+                        {
+                            "number": null,
+                            "text": "e. die Vertretung der Klasse in der Schule,"
+                        },
+                        {
+                            "number": null,
+                            "text": "f. das Verfassen der Zeugnisse."
+                        }
+                    ]
+                },
+                {
+                    "number": "11",
+                    "title": "Arbeitszeitsaldo für Lehrpersonen a. Übertragung auf das nächste Schuljahr",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Ein positiver Arbeitszeitsaldo kann beim Schuljahreswechsel auf das nächste Schuljahr übertragen werden, wenn:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. die Schulleitung der Lehrperson zusätzliche Unterrichtslektionen oder Aufgaben übergibt,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. die Lehrperson in Bezug auf die Tätigkeitsbereiche gemäss §§ 10 a und 10 b ausserordentliche, nicht vorgesehene Leistungen erbringen muss und darüber die Schulleitung innert zweier Wochen informiert hat."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Übertragen werden:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. bei einem positiven Arbeitszeitsaldo höchstens 300 Stunden,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. bei einem negativen Arbeitszeitsaldo höchstens 50 Stunden."
+                        }
+                    ]
+                },
+                {
+                    "number": "12",
+                    "title": "b. Vergütung und Verrechnung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Übersteigt ein positiver Arbeitszeitsaldo 300 Stunden, verfallen die darüber hinaus geleisteten Stunden Ende Schuljahr. Ein positiver Arbeitszeitsaldo kann ausnahmsweise vergütet werden, wenn er die der Gemeinde zugeteilten Vollzeiteinheiten nicht übersteigt."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Bei einem negativen Arbeitszeitsaldo von mehr als 50 Stunden wird eine Lohnkürzung vorgenommen."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Bei der Auflösung des Arbeitsverhältnisses wird"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. ein positiver Arbeitszeitsaldo ohne Zuschlag vergütet,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. ein negativer Arbeitszeitsaldo mit dem Lohn verrechnet."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Die Gemeinde beantragt dem Volksschulamt Vergütung, Lohnkürzung oder Verrechnung. Diese erfolgen zulasten bzw. zugunsten der Gemeinde. Die Vergütung eines positiven Arbeitszeitsaldos oder von zusätzlichen, das Vollpensum übersteigenden Lektionen durch die Gemeinde ist nicht zulässig."
+                        }
+                    ]
+                },
+                {
+                    "number": "13",
+                    "title": "Ferien",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Lehrpersonen beziehen ihre Ferien während der Schulferien."
+                        },
+                        {
+                            "number": "2",
+                            "text": "§§ 81–83 VVO sind nicht anwendbar."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Der in § 79 VVO geregelte Ferienanspruch gilt ab Beginn des Schuljahres, in dem das jeweilige Altersjahr vollendet wird."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "III. Lohn",
+            "paragraphs": [
+                {
+                    "number": "14",
+                    "title": "Einreihung und Lohnkategorien",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Lehrpersonen werden aufgrund ihrer Unterrichtstätigkeit in folgende Lohnkategorien gemäss Anhang eingereiht: Kategorie I:... Kategorie II:... Kategorie III: a. Lehrpersonen in Regelklassen auf der Kindergartenstufe,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. Förderlehrpersonen auf der Kindergartenstufe ohne Lehrdiplom in Schulischer Heilpädagogik,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. Lehrpersonen in Regel- und Aufnahmeklassen auf der Primarstufe,"
+                        },
+                        {
+                            "number": null,
+                            "text": "d. Fachlehrpersonen auf der Primarstufe,"
+                        },
+                        {
+                            "number": null,
+                            "text": "e. Förderlehrpersonen und Lehrpersonen in Einschulungs- und Kleinklassen auf der Primarstufe ohne Lehrdiplom in Schulischer Heilpädagogik; Kategorie IV: a. Lehrpersonen in Regel- und Aufnahmeklassen auf der Sekundarstufe,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. Fachlehrpersonen auf der Sekundarstufe,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. Förderlehrpersonen auf der Kindergartenstufe sowie Förderlehrpersonen und Lehrpersonen in Einschulungs- und Kleinklassen auf der Primarstufe mit Lehrdiplom in Schulischer Heilpädagogik,"
+                        },
+                        {
+                            "number": null,
+                            "text": "d. Förderlehrpersonen und Lehrpersonen in Kleinklassen auf der Sekundarstufe ohne Lehrdiplom in Schulischer Heilpädagogik; Kategorie V: Förderlehrpersonen und Lehrpersonen in Kleinklassen auf der Sekundarstufe mit Lehrdiplom in Schulischer Heilpädagogik."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Mit dem Lohn wird die Erfüllung aller Berufspflichten abgegolten."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Der Lohn wird entsprechend dem Beschäftigungsgrad ausgerichtet."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Ein Wechsel in der Lohnkategorie erfolgt auf Beginn des Schuljahres oder des Monats nach Erhalt des Fähigkeitszeugnisses oder Diploms."
+                        }
+                    ]
+                },
+                {
+                    "number": "15",
+                    "title": "Unterrichtstätigkeit in verschiedenen Kategorien",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Üben Lehrpersonen Unterrichtstätigkeiten verschiedener Lohnkategorien aus, erhalten sie den Lohn in der Regel anteilmässig."
+                        },
+                        {
+                            "number": "2",
+                            "text": "..."
+                        }
+                    ]
+                },
+                {
+                    "number": "16",
+                    "title": "Einstufung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Neu in den Schuldienst eintretende Lehrpersonen werden in Stufe 1 eingestuft, sofern nicht die Anrechnung von Unterrichts- und Berufstätigkeiten zu einer höheren Einstufung führt."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Unterrichts-, Schulleitungs- und andere Berufstätigkeiten werden ab dem vollendeten 23. (Kindergarten- und Primarstufe) oder dem vollendeten 24. Altersjahr (Sekundarstufe) gegen schriftlichen Nachweis wie folgt angerechnet:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. zu 100%: Unterrichtstätigkeiten in Klassen und als Förderlehrpersonen sowie Schulleitungstätigkeit an der Volksschule, an Privatschulen gemäss § 68 VSG, an Sonderschulen oder in Sonderschulheimen,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. zu 75%: anderweitige Unterrichtstätigkeit, einschliesslich des auf der Volksschulstufe erteilten Unterrichts an einer Mittelschule (Langgymnasium), oder schulische Therapietätigkeiten mit Schülerinnen und Schülern der Volksschulstufe oder der Sekundarstufe II sowie Unterrichtstätigkeit in der Lehrerbildung, sofern dieselbe Zeitspanne nicht bereits unter lit. a angerechnet wurde,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. zu 50%: anderweitige Berufstätigkeit, Aus- und Weiterbildung sowie Haus-, Erziehungs- und Betreuungsarbeit, sofern dieselbe Zeitspanne nicht bereits unter lit. a oder b angerechnet wurde."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Unterrichts- und Berufstätigkeiten müssen vor dem Eintritt in den Schuldienst geltend gemacht werden. Spätere Eingaben werden nicht mehr berücksichtigt."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Beim Wechsel der Gemeinde oder beim Wiedereintritt in den Zürcher Schuldienst innert einer Frist von drei Jahren zuzüglich eines Tages wird die bisherige Einstufung der kantonalen Anstellung übernommen. Bei einem späteren Wiedereintritt wird mindestens die bisherige Einstufung der kantonalen Anstellung gewährt."
+                        },
+                        {
+                            "number": "5",
+                            "text": "Eine Anrechnung von Tätigkeiten gemäss Abs. 2 erfolgt höchstens bis zur Stufe, in der die Lehrperson eingestuft wäre, wenn sie während der anrechenbaren Zeit unterrichtet hätte. Fachlehrpersonen und nach Massgabe des Gesetzes über den Beitritt des Kantons Zürich zur Interkantonalen Vereinbarung über die Anerkennung von Ausbildungsabschlüssen vom 22. September 1996 nicht stufengerecht ausgebildete Lehrpersonen werden tiefer eingestuft. Die Bildungsdirektion legt die Einstufungen in einer Tabelle fest."
+                        }
+                    ]
+                },
+                {
+                    "number": "16 a",
+                    "title": "Lohnanspruch bei Anstellungen ohne Lehrdiplom für die Volksschule",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Lehrpersonen ohne Lehrdiplom für die Volksschule erhalten den monatlichen Lohn"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. zu 100% mit Lehrdiplom für die Sekundarstufe II,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. zu 90% nach erfolgreichem Abschluss des Basisstudiums als Volksschullehrperson und positiver Beurteilung der Eignung,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. zu 80% in den übrigen Fällen."
+                        }
+                    ]
+                },
+                {
+                    "number": "17",
+                    "title": "Lohnzahlung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Lehrpersonen sowie Schulleiterinnen und Schulleiter, die auf Beginn eines Schuljahres angestellt werden, beziehen den Lohn ab 1. August. Bei der Beendigung des Arbeitsverhältnisses auf Ende eines Schuljahres wird der Lohn bis 31. Juli ausgerichtet."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Bei Anstellung oder Auflösung des Arbeitsverhältnisses während des Schuljahres beginnt oder endet das Anstellungsverhältnis der Lehrperson mit dem ersten oder letzten Schultag."
+                        }
+                    ]
+                },
+                {
+                    "number": "18",
+                    "title": "Schulferienanteil",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Zur Abgeltung der Schulferien und der Ruhetage werden die Schultage in Kalendertage umgerechnet. Die Erfüllung des Vollpensums während einer Schulwoche entspricht einem Wert von 9,83 Kalendertagen. Die Grundlage der Berechnung bilden 39 Schulwochen und 365 bzw. 366 Kalendertage pro Jahr."
+                        }
+                    ]
+                },
+                {
+                    "number": "19",
+                    "title": "Einmalzulage",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Schulpflege gewährt Lehrpersonen, Schulleiterinnen und Schulleitern auf der Grundlage von § 26 Abs. 3 der Personalverordnung vom 16. Dezember 1998 eine Einmalzulage in Form eines Geldbetrags. Sie berücksichtigt zusätzlich zu den in § 44 Abs. 2 VVO erwähnten Voraussetzungen insbesondere die Tätigkeit an mehrklassigen Klassen und an überdurchschnittlich grossen Klassen."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Das Volksschulamt legt für jede Gemeinde den Betrag für die Einmalzulagen fest. Dieser setzt sich zusammen aus"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. 0,35% des Lohnes der Stufe 1 der Lohnkategorie III für jede Lehrerstelle in Vollzeiteinheiten und"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. dem auf die Gemeinde entfallenden Anteil der budgetierten Einmalzulagen."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Die Schulpflege meldet dem Volksschulamt bis spätestens Ende April die im laufenden Schuljahr zulagenberechtigten Lehrpersonen, Schulleiterinnen und Schulleiter."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Vikarinnen und Vikare erhalten keine Zulagen."
+                        }
+                    ]
+                },
+                {
+                    "number": "19 a",
+                    "title": "Verpflegungszulage",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Lehrpersonen sowie Schulleiterinnen und Schulleiter erhalten entsprechend ihrem Beschäftigungsgrad als Beitrag an die Mittagsverpflegung bei einem Vollpensum eine monatliche Zulage von Fr. 100. Die Regelungen des Regierungsrates auf der Grundlage von § 69 Abs. 3 VVO gelten sinngemäss."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Vikarinnen und Vikare erhalten die Zulage anteilmässig."
+                        }
+                    ]
+                },
+                {
+                    "number": "20",
+                    "title": "Dienstliche Auslagen",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Gemeinden ersetzen den Lehrpersonen sowie den Schulleiterinnen und Schulleitern die notwendigen dienstlichen Auslagen. Die Auszahlung kann im Einvernehmen mit dem Volksschulamt durch das zentrale Personalmanagement- und Lohnadministrationssystem erfolgen."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Das Volksschulamt kann den Lehrpersonen, den Schulleiterinnen und Schulleitern besondere Auslagen im Zusammenhang mit dem Besuch von obligatorischen Weiterbildungsveranstaltungen ganz oder teilweise vergüten."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Es bestimmt die Ansätze; es kann Spesen pauschal abgelten."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Bei freiwilligen Weiterbildungsveranstaltungen kann die Gemeinde die Spesen vergüten."
+                        }
+                    ]
+                },
+                {
+                    "number": "21",
+                    "title": "Dienstaltersgeschenk",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Grundlage für die Berechnung des Dienstaltersgeschenks in Form von Urlaub bilden 39 Schulwochen pro Jahr."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Der Bezug des Dienstaltersgeschenks in Form von Urlaub ist nur möglich, wenn die Stellvertretung gesichert ist. Der Urlaub kann in höchstens zwei Teilen bis zwei Jahre nach Fälligkeit bezogen werden, wobei ein Teil auch ausbezahlt werden kann."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Die Gemeinde meldet im Einvernehmen mit der Lehrperson, der Schulleiterin oder dem Schulleiter dem Volksschulamt bis spätestens einen Monat vor Fälligkeit, in welcher Form das Dienstaltersgeschenk bezogen wird."
+                        }
+                    ]
+                },
+                {
+                    "number": "22 und 22 a",
+                    "title": null,
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Aufgehoben."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "IV. Beurteilungsverfahren",
+            "paragraphs": [
+                {
+                    "number": "23",
+                    "title": "Mitarbeiterbeurteilung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Alle Lehrpersonen sowie Schulleiterinnen und Schulleiter werden in der Regel jährlich beurteilt."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Im begründeten Einzelfall, insbesondere bei länger dauernder Abwesenheit der Lehrperson, der Schulleiterin oder des Schulleiters, kann die Mitarbeiterbeurteilung erst im folgenden Schuljahr durchgeführt werden."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Für die Mitarbeiterbeurteilung können Fachpersonen beigezogen werden."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Hat eine Lehrperson gleichzeitig kantonale Anstellungen in mehreren Gemeinden, kann eine Gemeinde die Mitarbeiterbeurteilung einer anderen Gemeinde übernehmen."
+                        }
+                    ]
+                },
+                {
+                    "number": "24",
+                    "title": "Lohnerhöhung und Rückstufung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "In den Lohnstufen 1 und 2 (Anlaufstufen) wird der Lohn auf Beginn des folgenden Kalenderjahres um eine Stufe erhöht."
+                        },
+                        {
+                            "number": "2",
+                            "text": "In den Lohnstufen 3, 5, 7, 9, 11 und 12 wird der Lohn auf den 1. Juli um eine Stufe erhöht, sofern die Lehrperson vor dem 1. Januar angestellt wurde und in der Mitarbeiterbeurteilung mit «Gut» qualifiziert worden ist. Mit der Qualifikation «Sehr gut» kann zudem eine Individuelle Lohnerhöhung um eine weitere Stufe gewährt werden."
+                        },
+                        {
+                            "number": "3",
+                            "text": "In den Lohnstufen 4, 6, 8, 10 und 13–22 kann mit der Qualifikation «Gut» auf den 1. Juli eine Individuelle Lohnerhöhung um eine Stufe, mit der Qualifikation «Sehr gut» eine solche um eine oder zwei Stufen gewährt werden."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Ab Lohnstufe 23 kann mit der Qualifikation «Sehr gut» auf den 1. Juli eine Individuelle Lohnerhöhung um eine Lohnstufe gewährt werden."
+                        },
+                        {
+                            "number": "5",
+                            "text": "Eine Lohnerhöhung gemäss Abs. 2–4 wird gestützt auf die im laufenden Schuljahr durchgeführte Mitarbeiterbeurteilung gewährt. Wurde die Mitarbeiterbeurteilung ausnahmsweise verschoben, kann die Lohnerhöhung gestützt auf die letztjährige Mitarbeiterbeurteilung der gleichen Gemeinde gewährt werden."
+                        },
+                        {
+                            "number": "6",
+                            "text": "Lehrpersonen sowie Schulleiterinnen und Schulleiter, deren Leistung oder Verhalten mit mangelhaft bzw. unbefriedigend qualifiziert wird, können durch das Volksschulamt auf Antrag der Schulpflege in eine tiefere Stufe zurückversetzt werden. Voraussetzung für die Rückstufung ist eine schriftliche Mahnung, verbunden mit einer Frist zur Verbesserung von längstens drei Monaten. Eine zweite Rückstufung kann frühestens ein Jahr nach der ersten Rückstufung erfolgen."
+                        }
+                    ]
+                },
+                {
+                    "number": "25",
+                    "title": "Ergänzende Bestimmungen",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Individuelle Lohnerhöhungen sind nur im Rahmen der bewilligten Kredite und Quoten zulässig."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Bildungsdirektion erlässt Weisungen über die Aufteilung der für Individuelle Lohnerhöhungen zur Verfügung stehenden Lohnsumme auf die Personen, welche die Voraussetzung nach § 24 Abs. 2–4 erfüllen."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "V. Weitere Rechte und Pflichten",
+            "paragraphs": [
+                {
+                    "number": "26",
+                    "title": "Einhaltung des Stundenplans",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Der Unterricht findet in der Regel gemäss Stundenplan statt. Über Abweichungen vom Stundenplan und die Einstellung des Unterrichts sowie über den Abtausch von Unterrichtslektionen zwischen Lehrpersonen entscheidet"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. die Schulpflege auf Gesuch ganzer Schulen,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. die Schulleitung auf Gesuch einzelner Lehrpersonen."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Gesuche sind rechtzeitig vor der geplanten Abweichung einzureichen."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Fehlt eine Lehrperson unvorhergesehen an einer Klasse, übernehmen die anderen Lehrpersonen oder die Schulleitung im Rahmen ihres Pensums die Stellvertretung, bis ein Ersatz zur Verfügung steht. Die Wochenlektionenzahl der betroffenen Klasse kann angemessen eingeschränkt werden, sofern die Betreuungszeiten gemäss § 26 Abs. 3 der Volksschulverordnung vom 28. Juni 2006 gewährleistet sind. In Ausnahmefällen kann die Gemeinde von der Stellvertretung absehen, insbesondere bei Aussenwachtschulen oder nicht in eine Schulanlage integrierten Kindergärten."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Die Gemeinde sorgt unverzüglich für einen Ersatz."
+                        }
+                    ]
+                },
+                {
+                    "number": "27",
+                    "title": "Bezahlte Abwesenheiten",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Zusätzlich zu den im allgemeinen Personalrecht in den §§ 84–115 VVO genannten Gründen kann auch zur beruflichen Weiterbildung, für Aufgaben im Schulwesen oder aus anderen wichtigen Gründen bezahlter Urlaub gewährt werden."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Lehrpersonen sowie Schulleiterinnen und Schulleiter, die infolge ansteckender Krankheiten in der Familie oder in der Schule an der Ausübung ihrer Tätigkeit verhindert sind, erhalten dieselben Lohnleistungen wie im Falle eigener Erkrankung."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Die gemäss §§ 85–90 VVO vorgesehenen Urlaube können nicht kompensiert werden, falls sie nicht in die Unterrichtszeit fallen. Ebenso berechtigen Krankheit, Unfall, Mutterschaftsurlaub, Militärdienst-, Zivilschutz- und Zivildienstleistungen nicht zur Kompensation während der Unterrichtszeit."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Fallen die letzten zwei Wochen vor dem ärztlich bestimmten Niederkunftstermin in die Schulferien, wird diese Zeit an den Mutterschaftsurlaub angerechnet. Ersucht die Lehrerin oder die Schulleiterin nach der Niederkunft um Entlassung, wird das Arbeitsverhältnis auf Ende des bezahlten Schwangerschafts- und Mutterschaftsurlaubs aufgelöst."
+                        },
+                        {
+                            "number": "5",
+                            "text": "Lehrpersonen müssen die bezahlten Urlaube gemäss §§ 96 Abs. 5 und 96 a VVO wochenweise beziehen. Es besteht kein Anspruch auf unbezahlten Urlaub."
+                        }
+                    ]
+                },
+                {
+                    "number": "28",
+                    "title": "Bezahlter Urlaub",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Gemeinde bewilligt bezahlten Urlaub bis zu einer Woche. Sie meldet diesen dem Volksschulamt."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Das Volksschulamt bewilligt auf Antrag der Gemeinde:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. Urlaub von mehr als einer Woche,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. Urlaub gemäss §§ 87–90 und 98 VVO."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Das Volksschulamt entscheidet auf Antrag der Gemeinde über die Auferlegung der Stellvertretungskosten."
+                        }
+                    ]
+                },
+                {
+                    "number": "29",
+                    "title": "Unbezahlter Urlaub",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Für die Bewilligung von unbezahltem Urlaub ist die Gemeinde zuständig. Die Stellvertretung muss gewährleistet sein."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Der auf den unbezahlten Urlaub entfallende Schulferienanteil gemäss § 18 wird auf ganze Besoldungstage abgerundet und an die Dauer der Lohnsistierung angerechnet."
+                        }
+                    ]
+                },
+                {
+                    "number": "29 a",
+                    "title": "Berufspflichtverletzung",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Werden im Rahmen einer Fachaufsicht Berufspflichtverletzungen festgestellt, kann das Volksschulamt die Erlaubnis zur Fortführung oder Aufnahme der Lehrtätigkeit in einer anderen Gemeinde mit Auflagen versehen."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "VI. Besondere Bestimmungen für Schulleitungen",
+            "paragraphs": [
+                {
+                    "number": "29 b",
+                    "title": "Nicht anwendbare Bestimmungen",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Die §§ 7, 7 a, 9–13, 15, 16 a, 17 Abs. 2, 18, 21 Abs. 1, 26 und 29 Abs. 2 dieser Verordnung sowie die §§ 132–134 VVO finden auf die Anstellungen der Schulleiterinnen und Schulleiter keine Anwendung."
+                        }
+                    ]
+                },
+                {
+                    "number": "29 c",
+                    "title": "Ausbildung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Schulleiterinnen und Schulleiter ohne entsprechende Ausbildung können für höchstens drei Jahre eingesetzt werden, wenn sie während dieser Zeit die Ausbildung absolvieren."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Das Volksschulamt bezeichnet die anerkannten Ausbildungen."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Es kann im Einzelfall gleichwertige Ausbildungen oder berufsspezifische Aus- und Weiterbildungen in Kombination mit Berufserfahrung als Schulleiterin oder Schulleiter als genügende Ausbildung anerkennen."
+                        }
+                    ]
+                },
+                {
+                    "number": "29 d",
+                    "title": "Einreihung und Einstufung der Schulleitung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Schulleiterinnen und Schulleiter mit entsprechender Ausbildung werden in der Lohnkategorie V gemäss Teil A des Anhangs eingereiht. Ohne Ausbildung werden sie in der Lohnkategorie IV eingereiht."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Ist eine Schulleiterin oder ein Schulleiter bisher als Lehrperson angestellt, erfolgt der Wechsel in die Lohnkategorie V bzw. IV unter Beibehaltung der bisherigen Einstufung."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Tritt eine Schulleiterin oder ein Schulleiter neu in den Schuldienst ein, wird sie oder er gemäss Abs. 1 eingereiht und nach § 16 eingestuft. Verfügt sie oder er nicht über ein Lehrdiplom, wird die Berufstätigkeit ab dem vollendeten 23. Altersjahr angerechnet."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Ausserschulische Führungserfahrung wird bei der Einstufung gemäss Abs. 2 und 3 angerechnet."
+                        },
+                        {
+                            "number": "5",
+                            "text": "Die gemäss Abs. 2–4 festgelegte Einstufung wird erhöht, wenn die Schulleiterin oder der Schulleiter über"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. ein Lehrdiplom für die Kindergarten- oder für die Primarstufe verfügt: um eine Lohnstufe,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. ein Lehrdiplom für die Sekundarstufe verfügt: um zwei Lohnstufen."
+                        }
+                    ]
+                },
+                {
+                    "number": "29 e",
+                    "title": "Ferien",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Schulleiterinnen und Schulleiter beziehen ihre Ferien während der Schulferien."
+                        },
+                        {
+                            "number": "2",
+                            "text": "..."
+                        }
+                    ]
+                },
+                {
+                    "number": "29 f",
+                    "title": "Stellvertretung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Bei längeren Abwesenheiten kann die Schulpflege die Stellvertretung der Schulleiterin oder des Schulleiters einer Lehrperson oder einer anderen Schulleiterin oder einem anderen Schulleiter wie folgt übertragen:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. bei unvorhergesehenen Abwesenheiten ab der 2. Schulwoche,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. bei vorhergesehenen Abwesenheiten von mehr als einer Schulwoche bis längstens drei Schulwochen ab der 1. Schulwoche, für höchstens die Hälfte des Beschäftigungsumfangs der zu vertretenden Schulleiterin oder des zu vertretenden Schulleiters,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. bei vorhergesehenen Abwesenheiten von mehr als drei Schulwochen ab der 1. Schulwoche."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Das Volksschulamt errichtet für den Unterricht der Stellvertreterin oder des Stellvertreters ein Vikariat. Ausnahmsweise und mit Bewilligung des Volksschulamts kann die Schulpflege eine Aushilfe auf der Grundlage von § 161 VVO anstellen."
+                        }
+                    ]
+                },
+                {
+                    "number": "29 g",
+                    "title": "Überzeit",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Das Volksschulamt kann Überzeit gemäss § 125 VVO auf Antrag der Schulpflege vergüten, wenn diese die Überzeit ausdrücklich angeordnet oder ausnahmsweise nachträglich genehmigt hat."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "VII. Besondere Bestimmungen für Vikariate",
+            "paragraphs": [
+                {
+                    "number": "30",
+                    "title": "Arbeitsverhältnis der Vikarinnen und Vikare",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Vikariate für voraussichtlich mehr als drei Tage werden durch das Volksschulamt errichtet. Ist mit der Abwesenheit eine Erwerbsersatzleistung verbunden, wird die Vikarin oder der Vikar auch für eine kürzere Dauer abgeordnet."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Für Abwesenheiten bis zu drei Tagen kann die Gemeinde auf eigene Kosten ein Vikariat errichten."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Die Vikarin oder der Vikar meldet dem Volksschulamt die Beendigung des Vikariats innert einer Woche unter Angabe des letzten Schultags."
+                        }
+                    ]
+                },
+                {
+                    "number": "31",
+                    "title": "Lohnanspruch",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Der Lohn wird für die tatsächlich erteilten Unterrichtslektionen ausgerichtet. Die Lektionenansätze gemäss Teil C des Anhangs enthalten die Vergütungen für Sonntage, weitere Ruhetage und Ferien."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Als Berechnungsgrundlage dienen die §§ 2 d, 14 und 18 sowie die Stufen 1 der Lohnskalen gemäss Anhang."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Die Lektionenansätze gemäss Anhang umfassen die Vergütung für sämtliche Tätigkeitsbereiche gemäss §§ 10 a, 10 b, 10 c und 10 f. Die Vikarin oder der Vikar mit Entlöhnung auf der Basis des Lektionenansatzes erbringt keinen Arbeitszeitnachweis."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Wird ein Vikariat während insgesamt 16 Schulwochen ununterbrochen an der gleichen Stelle geleistet, richtet das Volksschulamt auf Antrag der Vikarin oder des Vikars oder der Gemeinde den monatlichen Lohn gemäss §§ 14–18 und 19 a aus. Der Antrag ist spätestens innert sechs Monaten nach Abschluss des Vikariats zu stellen. Das Volksschulamt kann den monatlichen Lohn für kürzere Einsätze bewilligen. Vikarinnen und Vikare ohne Lehrdiplom für die Volksschule erhalten den monatlichen Lohn"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. zu 100% mit Lehrdiplom für die Sekundarstufe II,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. zu 90% nach erfolgreichem Abschluss des Basisstudiums als Volksschullehrperson und positiver Beurteilung der Eignung,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. zu 80% in den übrigen Fällen."
+                        },
+                        {
+                            "number": "5",
+                            "text": "Steht vor der Abordnung fest, dass das Vikariat länger als 16 Schulwochen dauern wird, kann ab Beginn des Vikariats der Lohn einer Lehrperson ausbezahlt werden."
+                        }
+                    ]
+                },
+                {
+                    "number": "31 a",
+                    "title": null,
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Aufgehoben."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "VIII. Schlussbestimmungen",
+            "paragraphs": [
+                {
+                    "number": "32",
+                    "title": "Überführung",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Die Schulpflegen erlassen bis spätestens Ende 2000 Anstellungsverfügungen für die gemäss den Übergangsbestimmungen vom 19. Januar 2000 überführten Lehrpersonen. Die bisherigen Pensenverpflichtungen sowie Einreihungen und Einstufungen bleiben unverändert."
+                        }
+                    ]
+                },
+                {
+                    "number": "33",
+                    "title": "Inkrafttreten",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Diese Verordnung tritt unter Vorbehalt der Genehmigung der §§ 14 und 19 sowie den Teilen A und B des Anhanges durch den Kantonsrat am 1. Oktober 2000 in Kraft."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die §§ 8 Abs. 1, 9 und 10 treten am 16. August 2001 in Kraft. Für Lehrpersonen mit Geburtsdatum vor 16. August 1944 gelten die Regeln der bisherigen Altersentlastung. Bei Änderung des Beschäftigungsgrads entfällt der Besitzstand."
+                        },
+                        {
+                            "number": "3",
+                            "text": "§ 21 und der Lektionenansatz der Vikariate gemäss Anhang C treten am 1. Januar 2001 in Kraft."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Die Lehrerbesoldungsverordnung vom 5. März 1986 wird mit Ausnahme von § 33, der bis 15. August 2009 in Kraft bleibt, aufgehoben."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Übergangsbestimmung zur Änderung vom 15. Dezember 2004",
+            "paragraphs": [
+                {
+                    "number": "",
+                    "title": null,
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "(OS 59, 509) Die im Jahr 2005 auszurichtenden Staatsbeiträge bemessen sich nach der am 1. Januar 2005 geltenden Rechtslage."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Übergangsbestimmung zur Änderung vom 11. Juli 2007 (OS 62, 314)",
+            "paragraphs": [
+                {
+                    "number": "",
+                    "title": null,
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "§ 2 c Abs. 3 gilt für die Gemeinden der ersten Staffel gemäss § 6 der Übergangsordnung zum Volksschulgesetz vom 28. Juni 2006 (LS 412.100.2) ab dem Schuljahr 2008/09, für die Gemeinden der zweiten und dritten Staffel ein bzw. zwei Jahre später."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Übergangsbestimmung zur Änderung vom 24. März 2010 (OS 65, 187)",
+            "paragraphs": [
+                {
+                    "number": "",
+                    "title": null,
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Lehrpersonen, die gestützt auf § 16 Abs. 2 in der Fassung vom 24. März 2010 eine Änderung ihrer Einstufung begehren, haben bis spätestens 30. April 2011 beim Volksschulamt ein entsprechendes Gesuch einzureichen. Die geleisteten Berufstätigkeiten sind nachzuweisen."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Sind die Voraussetzungen für eine höhere Einstufung erfüllt, wird diese auf Beginn des Monats gewährt, der dem Monat des Gesuchseingangs folgt."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Übergangsbestimmung zur Änderung vom 5. Mai 2010 (OS 65, 885)",
+            "paragraphs": [
+                {
+                    "number": "",
+                    "title": null,
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Die bisherigen Stufen 1–3 werden wie folgt aufgehoben:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. Stufen 1 aller Lohnkategorien per 1. Januar 2011,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. Stufen 2 aller Lohnkategorien per 1. Januar 2012,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. Stufen 3 der Lohnkategorien I, II und III per 1. Januar 2013."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Übergangsbestimmung zur Änderung vom 16. Februar 2011",
+            "paragraphs": [
+                {
+                    "number": "",
+                    "title": null,
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "(OS 66, 291) Alle Lehrpersonen, Schulleiterinnen und Schulleiter sowie Vikarinnen und Vikare im Monatslohn, die am 31. Juli 2011 angestellt sind, erhalten spätestens Ende Dezember 2016 eine Lohnnachzahlung für einen halben Monat. Die Lohnnachzahlung berechnet sich auf der Grundlage des aktuellen Lohns und des Beschäftigungsgrads am 31. Juli 2011 und ist BVK-versichert, sofern ein Versicherungsverhältnis besteht."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Für die Zuweisung der Vollzeiteinheiten an die Gemeinden für das Schuljahr 2012/13 werden zu zwei Dritteln die nach bisheriger Methode berechneten Sozialindizes der Jahre 2010 und 2011 einbezogen. Für die Zuweisung der Vollzeiteinheiten an die Gemeinden für das Schuljahr 2013/14 wird zu einem Drittel der nach bisheriger Methode berechnete Sozialindex 2011 einbezogen."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Übergangsbestimmungen zur Änderung vom 27. November 2013",
+            "paragraphs": [
+                {
+                    "number": "",
+                    "title": null,
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "(OS 68, 522)"
+                        }
+                    ]
+                },
+                {
+                    "number": "1",
+                    "title": null,
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Bei einer Lehrperson, die gestützt auf § 1 des Lehrpersonalgesetzes vom 10. Mai 1999 gemäss Änderung vom 6. Februar 2012 in ein kantonales Anstellungsverhältnis übergeführt wird, wird die bisherige betragsmässige Lohneinstufung der kommunalen Anstellung übernommen, wenn"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. ihre Lohneinstufung zu Beginn der kommunalen Anstellung und die weitere Lohnentwicklung §§ 16, 24, 25 und Teil A des Anhangs entsprechen und"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. bei ihr spätestens im Schuljahr 2014/15 eine Mitarbeiterbeurteilung gemäss den kantonalen Vorgaben durchgeführt wurde, die mit einer Gesamtwürdigung «Gut» oder «Sehr gut» abgeschlossen wurde."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Hat die Gemeinde die Lehrperson betragsmässig gegenüber den kantonalen Vorgaben um eine oder zwei Lohnstufen höher eingestuft, wird diese Einstufung übernommen. Hat die Gemeinde die Lehrperson betragsmässig gegenüber den kantonalen Vorgaben um mehr als zwei Lohnstufen höher eingestuft, wird eine um zwei Lohnstufen höhere Lohneinstufung übernommen. Die weitere Lohnentwicklung wird ausgesetzt, bis die Einstufung den kantonalen Vorgaben entspricht."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Hat die Gemeinde eine Lehrperson gegenüber den kantonalen Vorgaben betragsmässig tiefer eingestuft, wird die Lehrperson gemäss den kantonalen Vorgaben eingestuft."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Lehrpersonen, die aufgrund einer Pensenerhöhung bereits zu einem früheren Zeitpunkt in ein kantonales Anstellungsverhältnis hätten übergeführt werden müssen, werden rückwirkend auf jenen Zeitpunkt nach den damals geltenden Grundlagen eingestuft und die weitere Lohnentwicklung gemäss §§ 24 und 25 vollzogen. Kommunale Dienstjahre werden bei der kantonalen Anstellung nicht berücksichtigt."
+                        }
+                    ]
+                },
+                {
+                    "number": "2",
+                    "title": null,
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Schulleiterinnen und Schulleitern mit Lehrdiplom für die Primarstufe, die am 1. Januar 2014 angestellt sind und deren Lohneinstufung nicht höher als jene als Lehrperson ist, werden auf den 1. Juli 2014 mit Wirkung ab 1. Januar 2014 um eine Lohnstufe höher eingestuft, höchstens aber in Lohnstufe 23."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Schulleiterinnen und Schulleitern mit Lehrdiplom für die Sekundarstufe, die am 1. Januar 2014 angestellt sind und deren Lohneinstufung nicht höher als jene als Lehrperson ist, werden auf den 1. Juli 2014 mit Wirkung ab 1. Januar 2014 um zwei Lohnstufen höher eingestuft. Sind sie eine Lohnstufe höher eingestuft, wird die Lohneinstufung um eine Lohnstufe erhöht. Die Einstufung erfolgt in jedem Fall höchstens in Lohnstufe 23."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Ist die höhere Lohneinstufung der Schulleiterin oder des Schulleiters auf die Anrechnung von ausserschulischer Führungserfahrung zurückzuführen, wird die Lohneinstufung nach den Grundsätzen von § 29 d Abs. 5 korrigiert."
+                        }
+                    ]
+                },
+                {
+                    "number": "3",
+                    "title": null,
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Für Lehrpersonen gilt bis zum Ende des Schuljahres 2014/15 (31. Juli 2015) die minimale Unterrichtsverpflichtung gemäss § 8 Abs. 1 lit. a und b dieser Verordnung in der Fassung vom 28. Juni 2006."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Eine zusätzliche Anstellung von Schulleiterinnen und Schulleitern als Lehrperson erfolgt im Schuljahr 2014/15 unabhängig vom Unterrichtspensum nach kantonalem Recht. Abs. 1 ist nicht anwendbar."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Übergangsbestimmung zur Änderung vom 26. Juni 2013 (OS 69, 244)",
+            "paragraphs": [
+                {
+                    "number": "",
+                    "title": null,
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Im Kalenderjahr 2014 erfolgt die Meldung gemäss § 19 Abs. 3 bis Ende Oktober."
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
