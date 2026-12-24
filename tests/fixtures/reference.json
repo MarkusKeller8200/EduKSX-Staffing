@@ -1,0 +1,3016 @@
+{
+    "input": {
+        "parameters": {
+            "reference_year": 2027,
+            "hours_per_annual_lesson": 58,
+            "class_teacher_hours": 100,
+            "school_allowance_hours": 60,
+            "collaboration_allowance_hours": 50,
+            "training_allowance_hours": 30,
+            "full_time_hours": 1890,
+            "induction_hours_per_lesson": 1.5,
+            "minimum_workload_percent": 35,
+            "maximum_workload_percent": 100,
+            "minimum_teaching_share_percent": 60,
+            "class_teacher_minimum_lessons": 6,
+            "custodian_maximum_hours": 50,
+            "lessons_per_fte": 27.3,
+            "base_value": 16.88,
+            "correction_factor": 1.032,
+            "principal_base_fte": 0.204,
+            "principal_per_fte": 0.041,
+            "principal_large_per_25_fte": 0.128,
+            "design_pool_per_fte": 0.028,
+            "coordination_per_fte": 0.011,
+            "therapy_max_per_100_students": 0.1,
+            "gsl_first_year_lessons": 2,
+            "gsl_following_year_lessons": 0.625,
+            "care_ratio": 12,
+            "care_minimum_staff": 2,
+            "school_weeks": 39,
+            "care_annual_hours": 2000
+        },
+        "ageBands": [
+            {
+                "maximum_age": 20,
+                "net_hours": 1873,
+                "vacation_days": 27
+            },
+            {
+                "maximum_age": 49,
+                "net_hours": 1890,
+                "vacation_days": 25
+            },
+            {
+                "maximum_age": 59,
+                "net_hours": 1873,
+                "vacation_days": 27
+            },
+            {
+                "maximum_age": 200,
+                "net_hours": 1831,
+                "vacation_days": 32
+            }
+        ],
+        "classSizes": {
+            "A": 25,
+            "B": 23,
+            "C": 18
+        },
+        "plan": {
+            "student_count": 120,
+            "social_index": 104,
+            "gsl_first_year_count": 3,
+            "gsl_following_year_count": 4
+        },
+        "people": {
+            "p1": {
+                "id": "p1",
+                "name": "Lea Muster",
+                "short_name": "LMu",
+                "birth_on": "1993-04-12",
+                "agreed_workload_percent": 75,
+                "is_in_induction": false
+            },
+            "p2": {
+                "id": "p2",
+                "name": "Jonas Beispiel",
+                "short_name": "JBe",
+                "birth_on": "1975-09-30",
+                "agreed_workload_percent": 85,
+                "is_in_induction": false
+            },
+            "p3": {
+                "id": "p3",
+                "name": "Mira Exempel",
+                "short_name": "MEx",
+                "birth_on": "1986-01-22",
+                "agreed_workload_percent": 80,
+                "is_in_induction": false
+            },
+            "p4": {
+                "id": "p4",
+                "name": "Noah Probe",
+                "short_name": "NPr",
+                "birth_on": "1998-06-03",
+                "agreed_workload_percent": 90,
+                "is_in_induction": true
+            },
+            "p5": {
+                "id": "p5",
+                "name": "Sara Testmann",
+                "short_name": "STe",
+                "birth_on": "1968-02-15",
+                "agreed_workload_percent": 70,
+                "is_in_induction": false
+            },
+            "p6": {
+                "id": "p6",
+                "name": "Luca Fiktiv",
+                "short_name": "LFi",
+                "birth_on": "1982-11-08",
+                "agreed_workload_percent": 90,
+                "is_in_induction": false
+            },
+            "p7": {
+                "id": "p7",
+                "name": "Elena Modell",
+                "short_name": "EMo",
+                "birth_on": "1966-05-27",
+                "agreed_workload_percent": 90,
+                "is_in_induction": false
+            },
+            "p8": {
+                "id": "p8",
+                "name": "David Entwurf",
+                "short_name": "DEn",
+                "birth_on": "1990-08-19",
+                "agreed_workload_percent": 70,
+                "is_in_induction": false
+            },
+            "p9": {
+                "id": "p9",
+                "name": "Nina Schema",
+                "short_name": "NSc",
+                "birth_on": "1978-03-11",
+                "agreed_workload_percent": 40,
+                "is_in_induction": false
+            },
+            "p10": {
+                "id": "p10",
+                "name": "Ruth Vorlage",
+                "short_name": "RVo",
+                "birth_on": "1972-12-01",
+                "agreed_workload_percent": 35,
+                "is_in_induction": false
+            },
+            "p11": {
+                "id": "p11",
+                "name": "Tim Kurzmann",
+                "short_name": "TKu",
+                "birth_on": "2001-07-14",
+                "agreed_workload_percent": null,
+                "is_in_induction": false
+            },
+            "p15": {
+                "id": "p15",
+                "name": "Petra Leitwerk",
+                "short_name": "PLe",
+                "birth_on": "1979-03-30",
+                "agreed_workload_percent": null,
+                "is_in_induction": false
+            },
+            "p12": {
+                "id": "p12",
+                "name": "Aline Pool",
+                "short_name": "APo",
+                "birth_on": "1995-10-05",
+                "agreed_workload_percent": null,
+                "is_in_induction": false
+            },
+            "p13": {
+                "id": "p13",
+                "name": "Marco Hort",
+                "short_name": "MHo",
+                "birth_on": "1984-04-23",
+                "agreed_workload_percent": null,
+                "is_in_induction": false
+            },
+            "p14": {
+                "id": "p14",
+                "name": "Ida Mittag",
+                "short_name": "IMi",
+                "birth_on": "1991-09-09",
+                "agreed_workload_percent": null,
+                "is_in_induction": false
+            }
+        },
+        "classes": {
+            "1A": {
+                "id": "1A",
+                "code": "1A",
+                "grade": 1,
+                "track": "A",
+                "student_count": 22,
+                "fte": 1.39,
+                "class_lessons": 38,
+                "teachers": {
+                    "p1": null
+                }
+            },
+            "1B": {
+                "id": "1B",
+                "code": "1B",
+                "grade": 1,
+                "track": "B",
+                "student_count": 18,
+                "fte": 1.39,
+                "class_lessons": 38,
+                "teachers": {
+                    "p2": null
+                }
+            },
+            "2A": {
+                "id": "2A",
+                "code": "2A",
+                "grade": 2,
+                "track": "A",
+                "student_count": 24,
+                "fte": 1.36,
+                "class_lessons": 37,
+                "teachers": {
+                    "p3": null
+                }
+            },
+            "2B": {
+                "id": "2B",
+                "code": "2B",
+                "grade": 2,
+                "track": "B",
+                "student_count": 17,
+                "fte": 1.36,
+                "class_lessons": 37,
+                "teachers": {
+                    "p4": null
+                }
+            },
+            "3A": {
+                "id": "3A",
+                "code": "3A",
+                "grade": 3,
+                "track": "A",
+                "student_count": 26,
+                "fte": 0.81,
+                "class_lessons": 22,
+                "teachers": {
+                    "p5": null
+                }
+            },
+            "3B": {
+                "id": "3B",
+                "code": "3B",
+                "grade": 3,
+                "track": "B",
+                "student_count": 13,
+                "fte": 0.84,
+                "class_lessons": 23,
+                "teachers": {
+                    "p6": 60,
+                    "p8": 40
+                }
+            }
+        },
+        "resources": {
+            "ba": {
+                "id": "ba",
+                "code": "teaching",
+                "name": "VZE Berufsauftrag (Unterricht und IF)",
+                "unit": "weekly_lessons",
+                "is_calculated": true,
+                "is_cantonal": true,
+                "budget": 0
+            },
+            "pool": {
+                "id": "pool",
+                "code": "pool",
+                "name": "Gestaltungspool",
+                "unit": "weekly_lessons",
+                "is_calculated": true,
+                "is_cantonal": true,
+                "budget": 0
+            },
+            "kommunal": {
+                "id": "kommunal",
+                "code": "municipal_lessons",
+                "name": "Kommunal: 3 WL je 3. Sek, Wahlfächer",
+                "unit": "weekly_lessons",
+                "is_calculated": false,
+                "is_cantonal": false,
+                "budget": 6
+            },
+            "daz": {
+                "id": "daz",
+                "code": "gsl",
+                "name": "DaZ-Aufnahmeunterricht (ausserhalb VZE)",
+                "unit": "weekly_lessons",
+                "is_calculated": true,
+                "is_cantonal": false,
+                "budget": 0
+            },
+            "assistenz": {
+                "id": "assistenz",
+                "code": "assistance",
+                "name": "Klassenassistenz (ausserhalb Berufsauftrag)",
+                "unit": "weekly_hours",
+                "is_calculated": false,
+                "is_cantonal": false,
+                "budget": 20
+            },
+            "sl": {
+                "id": "sl",
+                "code": "principal",
+                "name": "Schulleitung (VZE Schulleitung)",
+                "unit": "percent",
+                "is_calculated": true,
+                "is_cantonal": true,
+                "budget": 0
+            },
+            "betreuung": {
+                "id": "betreuung",
+                "code": "care",
+                "name": "Betreuung Tagesstrukturen (kommunal)",
+                "unit": "percent",
+                "is_calculated": false,
+                "is_cantonal": false,
+                "budget": 120
+            },
+            "kommAnst": {
+                "id": "kommAnst",
+                "code": "municipal_staff",
+                "name": "Kommunale Anstellungen (Mediothek, SL-Assistenz)",
+                "unit": "percent",
+                "is_calculated": false,
+                "is_cantonal": false,
+                "budget": 40
+            }
+        },
+        "assignments": {
+            "l1": {
+                "id": "l1",
+                "group": "class_lesson",
+                "title": "1A Deutsch",
+                "class_id": "1A",
+                "subject_id": "D",
+                "unit": "weekly_lessons",
+                "student_lessons": 5,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p1": 5
+                }
+            },
+            "l2": {
+                "id": "l2",
+                "group": "class_lesson",
+                "title": "1A Englisch",
+                "class_id": "1A",
+                "subject_id": "E",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p3": 3
+                }
+            },
+            "l3": {
+                "id": "l3",
+                "group": "class_lesson",
+                "title": "1A Französisch",
+                "class_id": "1A",
+                "subject_id": "F",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p3": 3
+                }
+            },
+            "l4": {
+                "id": "l4",
+                "group": "class_lesson",
+                "title": "1A Mathematik",
+                "class_id": "1A",
+                "subject_id": "Ma",
+                "unit": "weekly_lessons",
+                "student_lessons": 6,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p2": 4,
+                    "p8": 2
+                }
+            },
+            "l5": {
+                "id": "l5",
+                "group": "class_lesson",
+                "title": "1A Natur und Technik",
+                "class_id": "1A",
+                "subject_id": "NT",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p2": 3
+                }
+            },
+            "l6": {
+                "id": "l6",
+                "group": "class_lesson",
+                "title": "1A Räume, Zeiten, Gesellschaften",
+                "class_id": "1A",
+                "subject_id": "RZG",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p1": 3
+                }
+            },
+            "l7": {
+                "id": "l7",
+                "group": "class_lesson",
+                "title": "1A Wirtschaft, Arbeit, Haushalt",
+                "class_id": "1A",
+                "subject_id": "WAH",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": true,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p6": 3,
+                    "p7": 3
+                }
+            },
+            "l8": {
+                "id": "l8",
+                "group": "class_lesson",
+                "title": "1A Religionen, Kulturen, Ethik",
+                "class_id": "1A",
+                "subject_id": "RKE",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p1": 2
+                }
+            },
+            "l9": {
+                "id": "l9",
+                "group": "class_lesson",
+                "title": "1A Bildnerisches Gestalten",
+                "class_id": "1A",
+                "subject_id": "BG",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p7": 2
+                }
+            },
+            "l10": {
+                "id": "l10",
+                "group": "class_lesson",
+                "title": "1A Musik",
+                "class_id": "1A",
+                "subject_id": "Mu",
+                "unit": "weekly_lessons",
+                "student_lessons": 1,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p5": 1
+                }
+            },
+            "l11": {
+                "id": "l11",
+                "group": "class_lesson",
+                "title": "1A Bewegung und Sport",
+                "class_id": "1A",
+                "subject_id": "BS",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p8": 3
+                }
+            },
+            "l12": {
+                "id": "l12",
+                "group": "class_lesson",
+                "title": "1A Medien und Informatik",
+                "class_id": "1A",
+                "subject_id": "MI",
+                "unit": "weekly_lessons",
+                "student_lessons": 1,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p1": 1
+                }
+            },
+            "l13": {
+                "id": "l13",
+                "group": "class_lesson",
+                "title": "1B Deutsch",
+                "class_id": "1B",
+                "subject_id": "D",
+                "unit": "weekly_lessons",
+                "student_lessons": 5,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p10": 5
+                }
+            },
+            "l14": {
+                "id": "l14",
+                "group": "class_lesson",
+                "title": "1B Englisch",
+                "class_id": "1B",
+                "subject_id": "E",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p6": 3
+                }
+            },
+            "l15": {
+                "id": "l15",
+                "group": "class_lesson",
+                "title": "1B Französisch",
+                "class_id": "1B",
+                "subject_id": "F",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p3": 3
+                }
+            },
+            "l16": {
+                "id": "l16",
+                "group": "class_lesson",
+                "title": "1B Mathematik",
+                "class_id": "1B",
+                "subject_id": "Ma",
+                "unit": "weekly_lessons",
+                "student_lessons": 6,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p2": 6
+                }
+            },
+            "l17": {
+                "id": "l17",
+                "group": "class_lesson",
+                "title": "1B Natur und Technik",
+                "class_id": "1B",
+                "subject_id": "NT",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p2": 3
+                }
+            },
+            "l18": {
+                "id": "l18",
+                "group": "class_lesson",
+                "title": "1B Räume, Zeiten, Gesellschaften",
+                "class_id": "1B",
+                "subject_id": "RZG",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p5": 3
+                }
+            },
+            "l19": {
+                "id": "l19",
+                "group": "class_lesson",
+                "title": "1B Wirtschaft, Arbeit, Haushalt",
+                "class_id": "1B",
+                "subject_id": "WAH",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": true,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p6": 3,
+                    "p7": 3
+                }
+            },
+            "l20": {
+                "id": "l20",
+                "group": "class_lesson",
+                "title": "1B Religionen, Kulturen, Ethik",
+                "class_id": "1B",
+                "subject_id": "RKE",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p1": 2
+                }
+            },
+            "l21": {
+                "id": "l21",
+                "group": "class_lesson",
+                "title": "1B Bildnerisches Gestalten",
+                "class_id": "1B",
+                "subject_id": "BG",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p7": 2
+                }
+            },
+            "l22": {
+                "id": "l22",
+                "group": "class_lesson",
+                "title": "1B Musik",
+                "class_id": "1B",
+                "subject_id": "Mu",
+                "unit": "weekly_lessons",
+                "student_lessons": 1,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p5": 1
+                }
+            },
+            "l23": {
+                "id": "l23",
+                "group": "class_lesson",
+                "title": "1B Bewegung und Sport",
+                "class_id": "1B",
+                "subject_id": "BS",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p4": 3
+                }
+            },
+            "l24": {
+                "id": "l24",
+                "group": "class_lesson",
+                "title": "1B Medien und Informatik",
+                "class_id": "1B",
+                "subject_id": "MI",
+                "unit": "weekly_lessons",
+                "student_lessons": 1,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p2": 1
+                }
+            },
+            "l25": {
+                "id": "l25",
+                "group": "class_lesson",
+                "title": "2A Deutsch",
+                "class_id": "2A",
+                "subject_id": "D",
+                "unit": "weekly_lessons",
+                "student_lessons": 5,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p1": 5
+                }
+            },
+            "l26": {
+                "id": "l26",
+                "group": "class_lesson",
+                "title": "2A Englisch",
+                "class_id": "2A",
+                "subject_id": "E",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p3": 3
+                }
+            },
+            "l27": {
+                "id": "l27",
+                "group": "class_lesson",
+                "title": "2A Französisch",
+                "class_id": "2A",
+                "subject_id": "F",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p3": 3
+                }
+            },
+            "l28": {
+                "id": "l28",
+                "group": "class_lesson",
+                "title": "2A Mathematik",
+                "class_id": "2A",
+                "subject_id": "Ma",
+                "unit": "weekly_lessons",
+                "student_lessons": 6,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p4": 6
+                }
+            },
+            "l29": {
+                "id": "l29",
+                "group": "class_lesson",
+                "title": "2A Natur und Technik",
+                "class_id": "2A",
+                "subject_id": "NT",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": 60,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p8": 3
+                }
+            },
+            "l30": {
+                "id": "l30",
+                "group": "class_lesson",
+                "title": "2A Räume, Zeiten, Gesellschaften",
+                "class_id": "2A",
+                "subject_id": "RZG",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p5": 3
+                }
+            },
+            "l31": {
+                "id": "l31",
+                "group": "class_lesson",
+                "title": "2A Textiles und Technisches Gestalten",
+                "class_id": "2A",
+                "subject_id": "TTG",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": true,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p7": 3
+                }
+            },
+            "l32": {
+                "id": "l32",
+                "group": "class_lesson",
+                "title": "2A Religionen, Kulturen, Ethik",
+                "class_id": "2A",
+                "subject_id": "RKE",
+                "unit": "weekly_lessons",
+                "student_lessons": 1,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p1": 1
+                }
+            },
+            "l33": {
+                "id": "l33",
+                "group": "class_lesson",
+                "title": "2A Bildnerisches Gestalten",
+                "class_id": "2A",
+                "subject_id": "BG",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p7": 2
+                }
+            },
+            "l34": {
+                "id": "l34",
+                "group": "class_lesson",
+                "title": "2A Musik",
+                "class_id": "2A",
+                "subject_id": "Mu",
+                "unit": "weekly_lessons",
+                "student_lessons": 1,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p5": 1
+                }
+            },
+            "l35": {
+                "id": "l35",
+                "group": "class_lesson",
+                "title": "2A Bewegung und Sport",
+                "class_id": "2A",
+                "subject_id": "BS",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p8": 3
+                }
+            },
+            "l36": {
+                "id": "l36",
+                "group": "class_lesson",
+                "title": "2A Berufliche Orientierung",
+                "class_id": "2A",
+                "subject_id": "BO",
+                "unit": "weekly_lessons",
+                "student_lessons": 1,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p5": 1
+                }
+            },
+            "l37": {
+                "id": "l37",
+                "group": "class_lesson",
+                "title": "2B Deutsch",
+                "class_id": "2B",
+                "subject_id": "D",
+                "unit": "weekly_lessons",
+                "student_lessons": 5,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p5": 5
+                }
+            },
+            "l38": {
+                "id": "l38",
+                "group": "class_lesson",
+                "title": "2B Englisch",
+                "class_id": "2B",
+                "subject_id": "E",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p6": 3
+                }
+            },
+            "l39": {
+                "id": "l39",
+                "group": "class_lesson",
+                "title": "2B Französisch",
+                "class_id": "2B",
+                "subject_id": "F",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p6": 3
+                }
+            },
+            "l40": {
+                "id": "l40",
+                "group": "class_lesson",
+                "title": "2B Mathematik",
+                "class_id": "2B",
+                "subject_id": "Ma",
+                "unit": "weekly_lessons",
+                "student_lessons": 6,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p4": 6
+                }
+            },
+            "l41": {
+                "id": "l41",
+                "group": "class_lesson",
+                "title": "2B Natur und Technik",
+                "class_id": "2B",
+                "subject_id": "NT",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p4": 3
+                }
+            },
+            "l42": {
+                "id": "l42",
+                "group": "class_lesson",
+                "title": "2B Räume, Zeiten, Gesellschaften",
+                "class_id": "2B",
+                "subject_id": "RZG",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p1": 3
+                }
+            },
+            "l43": {
+                "id": "l43",
+                "group": "class_lesson",
+                "title": "2B Textiles und Technisches Gestalten",
+                "class_id": "2B",
+                "subject_id": "TTG",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": true,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p7": 6
+                }
+            },
+            "l44": {
+                "id": "l44",
+                "group": "class_lesson",
+                "title": "2B Religionen, Kulturen, Ethik",
+                "class_id": "2B",
+                "subject_id": "RKE",
+                "unit": "weekly_lessons",
+                "student_lessons": 1,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {}
+            },
+            "l45": {
+                "id": "l45",
+                "group": "class_lesson",
+                "title": "2B Bildnerisches Gestalten",
+                "class_id": "2B",
+                "subject_id": "BG",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p7": 2
+                }
+            },
+            "l46": {
+                "id": "l46",
+                "group": "class_lesson",
+                "title": "2B Musik",
+                "class_id": "2B",
+                "subject_id": "Mu",
+                "unit": "weekly_lessons",
+                "student_lessons": 1,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {}
+            },
+            "l47": {
+                "id": "l47",
+                "group": "class_lesson",
+                "title": "2B Bewegung und Sport",
+                "class_id": "2B",
+                "subject_id": "BS",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p4": 3
+                }
+            },
+            "l48": {
+                "id": "l48",
+                "group": "class_lesson",
+                "title": "2B Berufliche Orientierung",
+                "class_id": "2B",
+                "subject_id": "BO",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": false,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p5": 2
+                }
+            },
+            "l49": {
+                "id": "l49",
+                "group": "class_lesson",
+                "title": "3A Deutsch",
+                "class_id": "3A",
+                "subject_id": "D",
+                "unit": "weekly_lessons",
+                "student_lessons": 4,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p5": 4
+                }
+            },
+            "l50": {
+                "id": "l50",
+                "group": "class_lesson",
+                "title": "3A Englisch",
+                "class_id": "3A",
+                "subject_id": "E",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p3": 2
+                }
+            },
+            "l51": {
+                "id": "l51",
+                "group": "class_lesson",
+                "title": "3A Französisch",
+                "class_id": "3A",
+                "subject_id": "F",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p3": 3
+                }
+            },
+            "l52": {
+                "id": "l52",
+                "group": "class_lesson",
+                "title": "3A Mathematik",
+                "class_id": "3A",
+                "subject_id": "Ma",
+                "unit": "weekly_lessons",
+                "student_lessons": 4,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p8": 4
+                }
+            },
+            "l53": {
+                "id": "l53",
+                "group": "class_lesson",
+                "title": "3A Natur und Technik",
+                "class_id": "3A",
+                "subject_id": "NT",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p2": 3
+                }
+            },
+            "l54": {
+                "id": "l54",
+                "group": "class_lesson",
+                "title": "3A Bewegung und Sport",
+                "class_id": "3A",
+                "subject_id": "BS",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p8": 3
+                }
+            },
+            "l55": {
+                "id": "l55",
+                "group": "class_lesson",
+                "title": "3A Medien und Informatik",
+                "class_id": "3A",
+                "subject_id": "MI",
+                "unit": "weekly_lessons",
+                "student_lessons": 1,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {}
+            },
+            "l56": {
+                "id": "l56",
+                "group": "class_lesson",
+                "title": "3A Projektunterricht",
+                "class_id": "3A",
+                "subject_id": "PU",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p5": 2
+                }
+            },
+            "l57": {
+                "id": "l57",
+                "group": "other_lesson",
+                "title": "3A Wahlfächer (kommunal)",
+                "class_id": "3A",
+                "subject_id": "KOM",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "kommunal",
+                "employment_type": null,
+                "allocations": {
+                    "p6": 3
+                }
+            },
+            "l58": {
+                "id": "l58",
+                "group": "class_lesson",
+                "title": "3B Deutsch",
+                "class_id": "3B",
+                "subject_id": "D",
+                "unit": "weekly_lessons",
+                "student_lessons": 4,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p1": 4
+                }
+            },
+            "l59": {
+                "id": "l59",
+                "group": "class_lesson",
+                "title": "3B Englisch",
+                "class_id": "3B",
+                "subject_id": "E",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p6": 3
+                }
+            },
+            "l60": {
+                "id": "l60",
+                "group": "class_lesson",
+                "title": "3B Französisch",
+                "class_id": "3B",
+                "subject_id": "F",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p6": 3
+                }
+            },
+            "l61": {
+                "id": "l61",
+                "group": "class_lesson",
+                "title": "3B Mathematik",
+                "class_id": "3B",
+                "subject_id": "Ma",
+                "unit": "weekly_lessons",
+                "student_lessons": 4,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {}
+            },
+            "l62": {
+                "id": "l62",
+                "group": "class_lesson",
+                "title": "3B Natur und Technik",
+                "class_id": "3B",
+                "subject_id": "NT",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p8": 3
+                }
+            },
+            "l63": {
+                "id": "l63",
+                "group": "class_lesson",
+                "title": "3B Bewegung und Sport",
+                "class_id": "3B",
+                "subject_id": "BS",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p4": 3
+                }
+            },
+            "l64": {
+                "id": "l64",
+                "group": "class_lesson",
+                "title": "3B Medien und Informatik",
+                "class_id": "3B",
+                "subject_id": "MI",
+                "unit": "weekly_lessons",
+                "student_lessons": 1,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p2": 1
+                }
+            },
+            "l65": {
+                "id": "l65",
+                "group": "class_lesson",
+                "title": "3B Projektunterricht",
+                "class_id": "3B",
+                "subject_id": "PU",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p6": 2
+                }
+            },
+            "l66": {
+                "id": "l66",
+                "group": "other_lesson",
+                "title": "3B Wahlfächer (kommunal)",
+                "class_id": "3B",
+                "subject_id": "KOM",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "kommunal",
+                "employment_type": null,
+                "allocations": {
+                    "p7": 3
+                }
+            },
+            "l67": {
+                "id": "l67",
+                "group": "special_needs",
+                "title": "1A Integrative Förderung",
+                "class_id": "1A",
+                "subject_id": "IF",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p9": 2
+                }
+            },
+            "l68": {
+                "id": "l68",
+                "group": "special_needs",
+                "title": "1B Integrative Förderung",
+                "class_id": "1B",
+                "subject_id": "IF",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p9": 3
+                }
+            },
+            "l69": {
+                "id": "l69",
+                "group": "special_needs",
+                "title": "2B Integrative Förderung",
+                "class_id": "2B",
+                "subject_id": "IF",
+                "unit": "weekly_lessons",
+                "student_lessons": 3,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p9": 3
+                }
+            },
+            "l70": {
+                "id": "l70",
+                "group": "special_needs",
+                "title": "3A Integrative Förderung",
+                "class_id": "3A",
+                "subject_id": "IF",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p9": 2
+                }
+            },
+            "l71": {
+                "id": "l71",
+                "group": "special_needs",
+                "title": "3B Integrative Förderung",
+                "class_id": "3B",
+                "subject_id": "IF",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {
+                    "p9": 2
+                }
+            },
+            "l72": {
+                "id": "l72",
+                "group": "special_needs",
+                "title": "1B Deutsch als Zweitsprache",
+                "class_id": "1B",
+                "subject_id": "DaZ",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "daz",
+                "employment_type": null,
+                "allocations": {
+                    "p10": 2
+                }
+            },
+            "l73": {
+                "id": "l73",
+                "group": "special_needs",
+                "title": "2B Deutsch als Zweitsprache",
+                "class_id": "2B",
+                "subject_id": "DaZ",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "daz",
+                "employment_type": null,
+                "allocations": {
+                    "p10": 2
+                }
+            },
+            "l74": {
+                "id": "l74",
+                "group": "special_needs",
+                "title": "3B Deutsch als Zweitsprache",
+                "class_id": "3B",
+                "subject_id": "DaZ",
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "daz",
+                "employment_type": null,
+                "allocations": {}
+            },
+            "l75": {
+                "id": "l75",
+                "group": "other_lesson",
+                "title": "Freifach Chor",
+                "class_id": null,
+                "subject_id": null,
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "kommunal",
+                "employment_type": null,
+                "allocations": {
+                    "p5": 2
+                }
+            },
+            "l76": {
+                "id": "l76",
+                "group": "other_lesson",
+                "title": "Niveaugruppe Mathematik 3. Sek",
+                "class_id": null,
+                "subject_id": null,
+                "unit": "weekly_lessons",
+                "student_lessons": 2,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {}
+            },
+            "l77": {
+                "id": "l77",
+                "group": "other_lesson",
+                "title": "Aufgabenstunde",
+                "class_id": null,
+                "subject_id": null,
+                "unit": "weekly_lessons",
+                "student_lessons": 1,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "kommunal",
+                "employment_type": null,
+                "allocations": {
+                    "p3": 1
+                }
+            },
+            "l78": {
+                "id": "l78",
+                "group": "other_lesson",
+                "title": "Kurs Schach",
+                "class_id": null,
+                "subject_id": null,
+                "unit": "weekly_lessons",
+                "student_lessons": 1,
+                "teacher_amount": null,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": false,
+                "hours_factor": null,
+                "resource_id": "kommunal",
+                "employment_type": null,
+                "allocations": {
+                    "p8": 1
+                }
+            },
+            "l79": {
+                "id": "l79",
+                "group": "special_needs",
+                "title": "Begabungs- und Begabtenförderung",
+                "class_id": null,
+                "subject_id": null,
+                "unit": "percent",
+                "student_lessons": null,
+                "teacher_amount": 10,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "ba",
+                "employment_type": null,
+                "allocations": {}
+            },
+            "l80": {
+                "id": "l80",
+                "group": "position",
+                "title": "Schulleitung",
+                "class_id": null,
+                "subject_id": null,
+                "unit": "percent",
+                "student_lessons": null,
+                "teacher_amount": 52,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "sl",
+                "employment_type": null,
+                "allocations": {
+                    "p15": 52
+                }
+            },
+            "l81": {
+                "id": "l81",
+                "group": "position",
+                "title": "Klassenassistenz Sek",
+                "class_id": null,
+                "subject_id": null,
+                "unit": "weekly_hours",
+                "student_lessons": null,
+                "teacher_amount": 20,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "assistenz",
+                "employment_type": null,
+                "allocations": {
+                    "p11": 16
+                }
+            },
+            "l82": {
+                "id": "l82",
+                "group": "position",
+                "title": "Betreuung Tagesstrukturen",
+                "class_id": null,
+                "subject_id": null,
+                "unit": "percent",
+                "student_lessons": null,
+                "teacher_amount": 70,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "betreuung",
+                "employment_type": null,
+                "allocations": {
+                    "p13": 60
+                }
+            },
+            "l83": {
+                "id": "l83",
+                "group": "position",
+                "title": "Mittagstisch Sek",
+                "class_id": null,
+                "subject_id": null,
+                "unit": "weekly_hours",
+                "student_lessons": null,
+                "teacher_amount": 20,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "betreuung",
+                "employment_type": null,
+                "allocations": {
+                    "p14": 20
+                }
+            },
+            "l84": {
+                "id": "l84",
+                "group": "position",
+                "title": "Mediothek",
+                "class_id": null,
+                "subject_id": null,
+                "unit": "percent",
+                "student_lessons": null,
+                "teacher_amount": 10,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "kommAnst",
+                "employment_type": null,
+                "allocations": {
+                    "p10": 10
+                }
+            },
+            "l85": {
+                "id": "l85",
+                "group": "position",
+                "title": "Schulleitungsassistenz",
+                "class_id": null,
+                "subject_id": null,
+                "unit": "percent",
+                "student_lessons": null,
+                "teacher_amount": 30,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "kommAnst",
+                "employment_type": null,
+                "allocations": {}
+            },
+            "l86": {
+                "id": "l86",
+                "group": "class_lesson",
+                "title": "3A Teamteaching",
+                "class_id": "3A",
+                "subject_id": "TT",
+                "unit": "weekly_lessons",
+                "student_lessons": 0,
+                "teacher_amount": 2,
+                "is_half_class": false,
+                "is_first_semester": true,
+                "is_second_semester": true,
+                "hours_factor": null,
+                "resource_id": "pool",
+                "employment_type": null,
+                "allocations": {
+                    "p1": 2
+                }
+            }
+        },
+        "duties": {
+            "g1": {
+                "id": "g1",
+                "name": "Schulkonferenz und Teamsitzungen",
+                "area": "school",
+                "funding_type": "allowance",
+                "rule_type": "linear",
+                "hours": 40,
+                "base_hours": 15,
+                "base_up_to_lessons": 7,
+                "full_from_lessons": 22,
+                "maximum_hours": 40,
+                "session_count": 16,
+                "attendance_hours": 2.5,
+                "preparation_hours": 0,
+                "is_relief": false,
+                "is_custodianship": false,
+                "is_compensated": false,
+                "resource_id": null,
+                "participants": {
+                    "p1": null,
+                    "p2": null,
+                    "p3": null,
+                    "p4": null,
+                    "p5": null,
+                    "p6": null,
+                    "p7": null,
+                    "p8": null,
+                    "p9": null,
+                    "p10": null
+                }
+            },
+            "g2": {
+                "id": "g2",
+                "name": "Pädagogisches Team Zyklus 3",
+                "area": "collaboration",
+                "funding_type": "allowance",
+                "rule_type": "fixed",
+                "hours": null,
+                "base_hours": null,
+                "base_up_to_lessons": null,
+                "full_from_lessons": null,
+                "maximum_hours": null,
+                "session_count": 12,
+                "attendance_hours": 2,
+                "preparation_hours": 0.5,
+                "is_relief": false,
+                "is_custodianship": false,
+                "is_compensated": false,
+                "resource_id": null,
+                "participants": {
+                    "p1": null,
+                    "p2": null,
+                    "p3": null,
+                    "p4": null,
+                    "p5": null,
+                    "p6": null
+                }
+            },
+            "g3": {
+                "id": "g3",
+                "name": "Schulinterne Weiterbildung",
+                "area": "training",
+                "funding_type": "allowance",
+                "rule_type": "linear",
+                "hours": 16,
+                "base_hours": 8,
+                "base_up_to_lessons": null,
+                "full_from_lessons": null,
+                "maximum_hours": 16,
+                "session_count": null,
+                "attendance_hours": null,
+                "preparation_hours": null,
+                "is_relief": false,
+                "is_custodianship": false,
+                "is_compensated": false,
+                "resource_id": null,
+                "participants": {
+                    "p1": null,
+                    "p2": null,
+                    "p3": null,
+                    "p4": null,
+                    "p5": null,
+                    "p6": null,
+                    "p7": null,
+                    "p8": null,
+                    "p9": null,
+                    "p10": null
+                }
+            },
+            "g9": {
+                "id": "g9",
+                "name": "Kompakt-Weiterbildung Berufseinstieg",
+                "area": "training",
+                "funding_type": "allowance",
+                "rule_type": "fixed",
+                "hours": null,
+                "base_hours": null,
+                "base_up_to_lessons": null,
+                "full_from_lessons": null,
+                "maximum_hours": null,
+                "session_count": 1,
+                "attendance_hours": 40,
+                "preparation_hours": 0,
+                "is_relief": false,
+                "is_custodianship": false,
+                "is_compensated": false,
+                "resource_id": null,
+                "participants": {
+                    "p4": null
+                }
+            },
+            "g10": {
+                "id": "g10",
+                "name": "Elternabende und Elterngespräche",
+                "area": "flex",
+                "funding_type": "allowance",
+                "rule_type": "linear",
+                "hours": 20,
+                "base_hours": 6,
+                "base_up_to_lessons": null,
+                "full_from_lessons": null,
+                "maximum_hours": 20,
+                "session_count": null,
+                "attendance_hours": null,
+                "preparation_hours": null,
+                "is_relief": false,
+                "is_custodianship": false,
+                "is_compensated": false,
+                "resource_id": null,
+                "participants": {
+                    "p1": null,
+                    "p2": null,
+                    "p3": null,
+                    "p6": null,
+                    "p8": null
+                }
+            },
+            "g11": {
+                "id": "g11",
+                "name": "Entlastung Altersjahr (Beispiel)",
+                "area": "school",
+                "funding_type": "allowance",
+                "rule_type": "fixed",
+                "hours": null,
+                "base_hours": null,
+                "base_up_to_lessons": null,
+                "full_from_lessons": null,
+                "maximum_hours": null,
+                "session_count": 1,
+                "attendance_hours": 10,
+                "preparation_hours": 0,
+                "is_relief": true,
+                "is_custodianship": false,
+                "is_compensated": false,
+                "resource_id": null,
+                "participants": {}
+            },
+            "g4": {
+                "id": "g4",
+                "name": "Stufenleitung",
+                "area": "school",
+                "funding_type": "additional",
+                "rule_type": "fixed",
+                "hours": 120,
+                "base_hours": null,
+                "base_up_to_lessons": null,
+                "full_from_lessons": null,
+                "maximum_hours": null,
+                "session_count": null,
+                "attendance_hours": null,
+                "preparation_hours": null,
+                "is_relief": false,
+                "is_custodianship": false,
+                "is_compensated": false,
+                "resource_id": "pool",
+                "participants": {
+                    "p3": null
+                }
+            },
+            "g5": {
+                "id": "g5",
+                "name": "ICT-Verantwortung",
+                "area": "school",
+                "funding_type": "additional",
+                "rule_type": "fixed",
+                "hours": 60,
+                "base_hours": null,
+                "base_up_to_lessons": null,
+                "full_from_lessons": null,
+                "maximum_hours": null,
+                "session_count": null,
+                "attendance_hours": null,
+                "preparation_hours": null,
+                "is_relief": false,
+                "is_custodianship": false,
+                "is_compensated": false,
+                "resource_id": "pool",
+                "participants": {
+                    "p8": null
+                }
+            },
+            "g6": {
+                "id": "g6",
+                "name": "Projektgruppe Lernlandschaft",
+                "area": "collaboration",
+                "funding_type": "additional",
+                "rule_type": "fixed",
+                "hours": 30,
+                "base_hours": null,
+                "base_up_to_lessons": null,
+                "full_from_lessons": null,
+                "maximum_hours": null,
+                "session_count": null,
+                "attendance_hours": null,
+                "preparation_hours": null,
+                "is_relief": false,
+                "is_custodianship": false,
+                "is_compensated": false,
+                "resource_id": null,
+                "participants": {
+                    "p1": null,
+                    "p4": null,
+                    "p6": null
+                }
+            },
+            "g12": {
+                "id": "g12",
+                "name": "Berufswahl-Koordination",
+                "area": "school",
+                "funding_type": "additional",
+                "rule_type": "fixed",
+                "hours": 10,
+                "base_hours": null,
+                "base_up_to_lessons": null,
+                "full_from_lessons": null,
+                "maximum_hours": null,
+                "session_count": null,
+                "attendance_hours": null,
+                "preparation_hours": null,
+                "is_relief": false,
+                "is_custodianship": false,
+                "is_compensated": false,
+                "resource_id": null,
+                "participants": {
+                    "p2": null
+                }
+            },
+            "g13": {
+                "id": "g13",
+                "name": "Elternrat-Begleitung",
+                "area": "school",
+                "funding_type": "additional",
+                "rule_type": "fixed",
+                "hours": 15,
+                "base_hours": null,
+                "base_up_to_lessons": null,
+                "full_from_lessons": null,
+                "maximum_hours": null,
+                "session_count": null,
+                "attendance_hours": null,
+                "preparation_hours": null,
+                "is_relief": false,
+                "is_custodianship": false,
+                "is_compensated": false,
+                "resource_id": null,
+                "participants": {
+                    "p6": null
+                }
+            },
+            "g7": {
+                "id": "g7",
+                "name": "Kustodie Sport",
+                "area": "school",
+                "funding_type": "additional",
+                "rule_type": "fixed",
+                "hours": 25,
+                "base_hours": null,
+                "base_up_to_lessons": null,
+                "full_from_lessons": null,
+                "maximum_hours": null,
+                "session_count": null,
+                "attendance_hours": null,
+                "preparation_hours": null,
+                "is_relief": false,
+                "is_custodianship": true,
+                "is_compensated": false,
+                "resource_id": null,
+                "participants": {
+                    "p4": null
+                }
+            },
+            "g8": {
+                "id": "g8",
+                "name": "Kustodie Informatikräume",
+                "area": "school",
+                "funding_type": "additional",
+                "rule_type": "fixed",
+                "hours": 70,
+                "base_hours": null,
+                "base_up_to_lessons": null,
+                "full_from_lessons": null,
+                "maximum_hours": null,
+                "session_count": null,
+                "attendance_hours": null,
+                "preparation_hours": null,
+                "is_relief": false,
+                "is_custodianship": true,
+                "is_compensated": true,
+                "resource_id": null,
+                "participants": {
+                    "p8": null
+                }
+            }
+        },
+        "offerings": [
+            {
+                "id": "t1",
+                "starts_at_time": "11:45",
+                "ends_at_time": "13:30",
+                "child_count": 34
+            },
+            {
+                "id": "t2",
+                "starts_at_time": "11:45",
+                "ends_at_time": "13:30",
+                "child_count": 28
+            },
+            {
+                "id": "t3",
+                "starts_at_time": "11:45",
+                "ends_at_time": "13:30",
+                "child_count": 30
+            },
+            {
+                "id": "t4",
+                "starts_at_time": "11:45",
+                "ends_at_time": "13:30",
+                "child_count": 22
+            },
+            {
+                "id": "t5",
+                "starts_at_time": "15:30",
+                "ends_at_time": "17:00",
+                "child_count": 15
+            },
+            {
+                "id": "t6",
+                "starts_at_time": "15:30",
+                "ends_at_time": "17:00",
+                "child_count": 12
+            },
+            {
+                "id": "t7",
+                "starts_at_time": "15:30",
+                "ends_at_time": "17:00",
+                "child_count": 10
+            }
+        ]
+    },
+    "expected": {
+        "staffing": {
+            "fte": 7.629952606635071,
+            "lessons": 208.29770616113746,
+            "principal_fte": 0.5168280568720379,
+            "pool_fte": 0.213638672985782,
+            "pool_lessons": 5.832335772511849,
+            "coordination_fte": 0.08392947867298578,
+            "therapy_maximum_fte": 0.12,
+            "gsl_lessons": 8.5,
+            "classes_fte": 7.15
+        },
+        "workloads": {
+            "p1": {
+                "net_annual_hours": 1890,
+                "lessons": 28,
+                "teaching_hours": 1624,
+                "class_teacher_hours": 100,
+                "additional_hours": 30,
+                "compensated_hours": 0,
+                "workload_percent": 100.22857142857143,
+                "municipal_percent": 0,
+                "other_percent": 0,
+                "total_percent": 100.22857142857143,
+                "teaching_share_percent": 85.72997170488618,
+                "flex_hours": 20,
+                "reserve_hours": 34.31999999999999,
+                "difference_hours": 441.5,
+                "areas": {
+                    "school": {
+                        "target": 60.137142857142855,
+                        "planned": 40
+                    },
+                    "collaboration": {
+                        "target": 50.114285714285714,
+                        "planned": 30
+                    },
+                    "training": {
+                        "target": 30.068571428571428,
+                        "planned": 16
+                    }
+                },
+                "findings": ["LPVO 9", "LPVO 9"],
+                "resources": {
+                    "ba": 26,
+                    "pool": 2,
+                    "kommunal": 0,
+                    "daz": 0,
+                    "assistenz": 0,
+                    "sl": 0,
+                    "betreuung": 0,
+                    "kommAnst": 0
+                },
+                "snapshot": {
+                    "lessons": 28,
+                    "hours": 1754,
+                    "workload_percent": 100.2
+                }
+            },
+            "p2": {
+                "net_annual_hours": 1873,
+                "lessons": 21,
+                "teaching_hours": 1218,
+                "class_teacher_hours": 100,
+                "additional_hours": 10,
+                "compensated_hours": 0,
+                "workload_percent": 76.63012117714946,
+                "municipal_percent": 0,
+                "other_percent": 0,
+                "total_percent": 76.63012117714946,
+                "teaching_share_percent": 84.86136215979775,
+                "flex_hours": 15.384615384615385,
+                "reserve_hours": 18.820631186470777,
+                "difference_hours": -145.04999999999995,
+                "areas": {
+                    "school": {
+                        "target": 45.97807270628967,
+                        "planned": 30.76923076923077
+                    },
+                    "collaboration": {
+                        "target": 38.31506058857473,
+                        "planned": 30
+                    },
+                    "training": {
+                        "target": 22.989036353144837,
+                        "planned": 12.307692307692307
+                    }
+                },
+                "findings": ["LPVO 9"],
+                "resources": {
+                    "ba": 21,
+                    "pool": 0,
+                    "kommunal": 0,
+                    "daz": 0,
+                    "assistenz": 0,
+                    "sl": 0,
+                    "betreuung": 0,
+                    "kommAnst": 0
+                },
+                "snapshot": {
+                    "lessons": 21,
+                    "hours": 1328,
+                    "workload_percent": 76.6
+                }
+            },
+            "p3": {
+                "net_annual_hours": 1890,
+                "lessons": 21,
+                "teaching_hours": 1218,
+                "class_teacher_hours": 100,
+                "additional_hours": 120,
+                "compensated_hours": 0,
+                "workload_percent": 82.17142857142858,
+                "municipal_percent": 3.3142857142857145,
+                "other_percent": 0,
+                "total_percent": 82.17142857142858,
+                "teaching_share_percent": 78.42682738371195,
+                "flex_hours": 15.384615384615385,
+                "reserve_hours": 26.57846153846154,
+                "difference_hours": 38,
+                "areas": {
+                    "school": {
+                        "target": 49.30285714285714,
+                        "planned": 30.76923076923077
+                    },
+                    "collaboration": {
+                        "target": 41.08571428571429,
+                        "planned": 30
+                    },
+                    "training": {
+                        "target": 24.65142857142857,
+                        "planned": 12.307692307692307
+                    }
+                },
+                "findings": ["LPVO 9"],
+                "resources": {
+                    "ba": 20,
+                    "pool": 2.0689655172413794,
+                    "kommunal": 1,
+                    "daz": 0,
+                    "assistenz": 0,
+                    "sl": 0,
+                    "betreuung": 0,
+                    "kommAnst": 0
+                },
+                "snapshot": {
+                    "lessons": 21,
+                    "hours": 1438,
+                    "workload_percent": 82.2
+                }
+            },
+            "p4": {
+                "net_annual_hours": 1890,
+                "lessons": 24,
+                "teaching_hours": 1428,
+                "class_teacher_hours": 100,
+                "additional_hours": 55,
+                "compensated_hours": 0,
+                "workload_percent": 90.45714285714286,
+                "municipal_percent": 0,
+                "other_percent": 0,
+                "total_percent": 90.45714285714286,
+                "teaching_share_percent": 83.52635642591423,
+                "flex_hours": 0,
+                "reserve_hours": 29.502857142857145,
+                "difference_hours": 8,
+                "areas": {
+                    "school": {
+                        "target": 54.27428571428572,
+                        "planned": 40
+                    },
+                    "collaboration": {
+                        "target": 45.22857142857143,
+                        "planned": 30
+                    },
+                    "training": {
+                        "target": 27.13714285714286,
+                        "planned": 54.065934065934066
+                    }
+                },
+                "findings": ["LPVO 9", "LPVO 10 c"],
+                "resources": {
+                    "ba": 24,
+                    "pool": 0,
+                    "kommunal": 0,
+                    "daz": 0,
+                    "assistenz": 0,
+                    "sl": 0,
+                    "betreuung": 0,
+                    "kommAnst": 0
+                },
+                "snapshot": {
+                    "lessons": 24,
+                    "hours": 1583,
+                    "workload_percent": 90.5
+                }
+            },
+            "p5": {
+                "net_annual_hours": 1831,
+                "lessons": 24,
+                "teaching_hours": 1392,
+                "class_teacher_hours": 100,
+                "additional_hours": 0,
+                "compensated_hours": 0,
+                "workload_percent": 88.23181549379065,
+                "municipal_percent": 6.859846244825546,
+                "other_percent": 0,
+                "total_percent": 88.23181549379065,
+                "teaching_share_percent": 86.16396495857023,
+                "flex_hours": 0,
+                "reserve_hours": 39.45860762537285,
+                "difference_hours": 308.3000000000002,
+                "areas": {
+                    "school": {
+                        "target": 52.939089296274396,
+                        "planned": 40
+                    },
+                    "collaboration": {
+                        "target": 44.115907746895324,
+                        "planned": 30
+                    },
+                    "training": {
+                        "target": 26.469544648137198,
+                        "planned": 14.065934065934066
+                    }
+                },
+                "findings": ["LPVO 9"],
+                "resources": {
+                    "ba": 22,
+                    "pool": 0,
+                    "kommunal": 2,
+                    "daz": 0,
+                    "assistenz": 0,
+                    "sl": 0,
+                    "betreuung": 0,
+                    "kommAnst": 0
+                },
+                "snapshot": {
+                    "lessons": 24,
+                    "hours": 1492,
+                    "workload_percent": 88.2
+                }
+            },
+            "p6": {
+                "net_annual_hours": 1890,
+                "lessons": 26,
+                "teaching_hours": 1508,
+                "class_teacher_hours": 60,
+                "additional_hours": 45,
+                "compensated_hours": 0,
+                "workload_percent": 92.17142857142858,
+                "municipal_percent": 9.942857142857143,
+                "other_percent": 0,
+                "total_percent": 92.17142857142858,
+                "teaching_share_percent": 86.56517645978279,
+                "flex_hours": 19.047619047619047,
+                "reserve_hours": 24.754285714285718,
+                "difference_hours": 38,
+                "areas": {
+                    "school": {
+                        "target": 55.30285714285714,
+                        "planned": 40
+                    },
+                    "collaboration": {
+                        "target": 46.08571428571429,
+                        "planned": 30
+                    },
+                    "training": {
+                        "target": 27.65142857142857,
+                        "planned": 15.238095238095237
+                    }
+                },
+                "findings": ["LPVO 9"],
+                "resources": {
+                    "ba": 23,
+                    "pool": 0,
+                    "kommunal": 3,
+                    "daz": 0,
+                    "assistenz": 0,
+                    "sl": 0,
+                    "betreuung": 0,
+                    "kommAnst": 0
+                },
+                "snapshot": {
+                    "lessons": 26,
+                    "hours": 1613,
+                    "workload_percent": 92.2
+                }
+            },
+            "p7": {
+                "net_annual_hours": 1831,
+                "lessons": 26,
+                "teaching_hours": 1508,
+                "class_teacher_hours": 0,
+                "additional_hours": 0,
+                "compensated_hours": 0,
+                "workload_percent": 89.17800118273212,
+                "municipal_percent": 10.289769367238321,
+                "other_percent": 0,
+                "total_percent": 89.17800118273212,
+                "teaching_share_percent": 92.35390496996176,
+                "flex_hours": 0,
+                "reserve_hours": 69.61110641772972,
+                "difference_hours": -13.900000000000091,
+                "areas": {
+                    "school": {
+                        "target": 53.506800709639265,
+                        "planned": 40
+                    },
+                    "collaboration": {
+                        "target": 44.58900059136606,
+                        "planned": 0
+                    },
+                    "training": {
+                        "target": 26.753400354819632,
+                        "planned": 15.238095238095237
+                    }
+                },
+                "findings": ["LPVO 9"],
+                "resources": {
+                    "ba": 23,
+                    "pool": 0,
+                    "kommunal": 3,
+                    "daz": 0,
+                    "assistenz": 0,
+                    "sl": 0,
+                    "betreuung": 0,
+                    "kommAnst": 0
+                },
+                "snapshot": {
+                    "lessons": 26,
+                    "hours": 1508,
+                    "workload_percent": 89.2
+                }
+            },
+            "p8": {
+                "net_annual_hours": 1890,
+                "lessons": 21.5,
+                "teaching_hours": 1253,
+                "class_teacher_hours": 40,
+                "additional_hours": 60,
+                "compensated_hours": 70,
+                "workload_percent": 77.31428571428572,
+                "municipal_percent": 1.6571428571428573,
+                "other_percent": 0,
+                "total_percent": 77.31428571428572,
+                "teaching_share_percent": 85.74908981413046,
+                "flex_hours": 15.75091575091575,
+                "reserve_hours": 48.38652014652014,
+                "difference_hours": 128,
+                "areas": {
+                    "school": {
+                        "target": 46.388571428571424,
+                        "planned": 31.5018315018315
+                    },
+                    "collaboration": {
+                        "target": 38.65714285714286,
+                        "planned": 0
+                    },
+                    "training": {
+                        "target": 23.194285714285712,
+                        "planned": 12.6007326007326
+                    }
+                },
+                "findings": ["LPVO 9", "LPVO 10 f"],
+                "resources": {
+                    "ba": 21,
+                    "pool": 1.0344827586206897,
+                    "kommunal": 0.5,
+                    "daz": 0,
+                    "assistenz": 0,
+                    "sl": 0,
+                    "betreuung": 0,
+                    "kommAnst": 0
+                },
+                "snapshot": {
+                    "lessons": 21.5,
+                    "hours": 1353,
+                    "workload_percent": 77.3
+                }
+            },
+            "p9": {
+                "net_annual_hours": 1873,
+                "lessons": 12,
+                "teaching_hours": 696,
+                "class_teacher_hours": 0,
+                "additional_hours": 0,
+                "compensated_hours": 0,
+                "workload_percent": 40.16156953260243,
+                "municipal_percent": 0,
+                "other_percent": 0,
+                "total_percent": 40.16156953260243,
+                "teaching_share_percent": 92.52536038441004,
+                "flex_hours": 0,
+                "reserve_hours": 30.64377976322582,
+                "difference_hours": 2.7999999999999545,
+                "areas": {
+                    "school": {
+                        "target": 24.096941719561457,
+                        "planned": 17.58241758241758
+                    },
+                    "collaboration": {
+                        "target": 20.080784766301214,
+                        "planned": 0
+                    },
+                    "training": {
+                        "target": 12.048470859780728,
+                        "planned": 8
+                    }
+                },
+                "findings": [],
+                "resources": {
+                    "ba": 12,
+                    "pool": 0,
+                    "kommunal": 0,
+                    "daz": 0,
+                    "assistenz": 0,
+                    "sl": 0,
+                    "betreuung": 0,
+                    "kommAnst": 0
+                },
+                "snapshot": {
+                    "lessons": 12,
+                    "hours": 696,
+                    "workload_percent": 40.2
+                }
+            },
+            "p10": {
+                "net_annual_hours": 1873,
+                "lessons": 9,
+                "teaching_hours": 522,
+                "class_teacher_hours": 0,
+                "additional_hours": 0,
+                "compensated_hours": 0,
+                "workload_percent": 30.121177149451817,
+                "municipal_percent": 13.387189844200806,
+                "other_percent": 10.09076348104645,
+                "total_percent": 40.21194063049827,
+                "teaching_share_percent": 92.52536038441004,
+                "flex_hours": 0,
+                "reserve_hours": 20.982834822419356,
+                "difference_hours": -84.54999999999995,
+                "areas": {
+                    "school": {
+                        "target": 18.07270628967109,
+                        "planned": 13.186813186813186
+                    },
+                    "collaboration": {
+                        "target": 15.060588574725909,
+                        "planned": 0
+                    },
+                    "training": {
+                        "target": 9.036353144835545,
+                        "planned": 8
+                    }
+                },
+                "findings": ["LPG 6", "LPVO 9"],
+                "resources": {
+                    "ba": 5,
+                    "pool": 0,
+                    "kommunal": 0,
+                    "daz": 4,
+                    "assistenz": 0,
+                    "sl": 0,
+                    "betreuung": 0,
+                    "kommAnst": 10
+                },
+                "snapshot": {
+                    "lessons": 9,
+                    "hours": 711,
+                    "workload_percent": 40.2
+                }
+            },
+            "p11": {
+                "net_annual_hours": 1890,
+                "lessons": 0,
+                "teaching_hours": 0,
+                "class_teacher_hours": 0,
+                "additional_hours": 0,
+                "compensated_hours": 0,
+                "workload_percent": 0,
+                "municipal_percent": 0,
+                "other_percent": 33.01587301587301,
+                "total_percent": 33.01587301587301,
+                "teaching_share_percent": 0,
+                "flex_hours": 0,
+                "reserve_hours": 0,
+                "difference_hours": null,
+                "areas": {},
+                "findings": [],
+                "resources": {
+                    "ba": 0,
+                    "pool": 0,
+                    "kommunal": 0,
+                    "daz": 0,
+                    "assistenz": 16,
+                    "sl": 0,
+                    "betreuung": 0,
+                    "kommAnst": 0
+                },
+                "snapshot": {
+                    "lessons": 0,
+                    "hours": 624,
+                    "workload_percent": 33
+                }
+            },
+            "p15": {
+                "net_annual_hours": 1890,
+                "lessons": 0,
+                "teaching_hours": 0,
+                "class_teacher_hours": 0,
+                "additional_hours": 0,
+                "compensated_hours": 0,
+                "workload_percent": 0,
+                "municipal_percent": 0,
+                "other_percent": 52,
+                "total_percent": 52,
+                "teaching_share_percent": 0,
+                "flex_hours": 0,
+                "reserve_hours": 0,
+                "difference_hours": null,
+                "areas": {},
+                "findings": [],
+                "resources": {
+                    "ba": 0,
+                    "pool": 0,
+                    "kommunal": 0,
+                    "daz": 0,
+                    "assistenz": 0,
+                    "sl": 52,
+                    "betreuung": 0,
+                    "kommAnst": 0
+                },
+                "snapshot": {
+                    "lessons": 0,
+                    "hours": 983,
+                    "workload_percent": 52
+                }
+            },
+            "p12": {
+                "net_annual_hours": 1890,
+                "lessons": 0,
+                "teaching_hours": 0,
+                "class_teacher_hours": 0,
+                "additional_hours": 0,
+                "compensated_hours": 0,
+                "workload_percent": 0,
+                "municipal_percent": 0,
+                "other_percent": 0,
+                "total_percent": 0,
+                "teaching_share_percent": 0,
+                "flex_hours": 0,
+                "reserve_hours": 0,
+                "difference_hours": null,
+                "areas": {},
+                "findings": [],
+                "resources": {
+                    "ba": 0,
+                    "pool": 0,
+                    "kommunal": 0,
+                    "daz": 0,
+                    "assistenz": 0,
+                    "sl": 0,
+                    "betreuung": 0,
+                    "kommAnst": 0
+                },
+                "snapshot": {
+                    "lessons": 0,
+                    "hours": 0,
+                    "workload_percent": 0
+                }
+            },
+            "p13": {
+                "net_annual_hours": 1890,
+                "lessons": 0,
+                "teaching_hours": 0,
+                "class_teacher_hours": 0,
+                "additional_hours": 0,
+                "compensated_hours": 0,
+                "workload_percent": 0,
+                "municipal_percent": 0,
+                "other_percent": 60,
+                "total_percent": 60,
+                "teaching_share_percent": 0,
+                "flex_hours": 0,
+                "reserve_hours": 0,
+                "difference_hours": null,
+                "areas": {},
+                "findings": [],
+                "resources": {
+                    "ba": 0,
+                    "pool": 0,
+                    "kommunal": 0,
+                    "daz": 0,
+                    "assistenz": 0,
+                    "sl": 0,
+                    "betreuung": 60,
+                    "kommAnst": 0
+                },
+                "snapshot": {
+                    "lessons": 0,
+                    "hours": 1134,
+                    "workload_percent": 60
+                }
+            },
+            "p14": {
+                "net_annual_hours": 1890,
+                "lessons": 0,
+                "teaching_hours": 0,
+                "class_teacher_hours": 0,
+                "additional_hours": 0,
+                "compensated_hours": 0,
+                "workload_percent": 0,
+                "municipal_percent": 0,
+                "other_percent": 41.269841269841265,
+                "total_percent": 41.269841269841265,
+                "teaching_share_percent": 0,
+                "flex_hours": 0,
+                "reserve_hours": 0,
+                "difference_hours": null,
+                "areas": {},
+                "findings": [],
+                "resources": {
+                    "ba": 0,
+                    "pool": 0,
+                    "kommunal": 0,
+                    "daz": 0,
+                    "assistenz": 0,
+                    "sl": 0,
+                    "betreuung": 41.269841269841265,
+                    "kommAnst": 0
+                },
+                "snapshot": {
+                    "lessons": 0,
+                    "hours": 780,
+                    "workload_percent": 41.3
+                }
+            }
+        },
+        "resources": {
+            "ba": {
+                "budget": 208.29770616113746,
+                "required": 212.25862068965517,
+                "planned": 197
+            },
+            "pool": {
+                "budget": 5.832335772511849,
+                "required": 5.1034482758620685,
+                "planned": 5.1034482758620685
+            },
+            "kommunal": {
+                "budget": 6,
+                "required": 9.5,
+                "planned": 9.5
+            },
+            "daz": {
+                "budget": 8.5,
+                "required": 6,
+                "planned": 4
+            },
+            "assistenz": {
+                "budget": 20,
+                "required": 20,
+                "planned": 16
+            },
+            "sl": {
+                "budget": 51.68280568720379,
+                "required": 52,
+                "planned": 52
+            },
+            "betreuung": {
+                "budget": 120,
+                "required": 111.26984126984127,
+                "planned": 101.26984126984127
+            },
+            "kommAnst": {
+                "budget": 40,
+                "required": 40,
+                "planned": 10
+            }
+        },
+        "class_sizes": {
+            "1A": "ok",
+            "1B": "ok",
+            "2A": "ok",
+            "2B": "ok",
+            "3A": "warning",
+            "3B": "ok"
+        },
+        "care": {
+            "target_hours": 1101.75,
+            "target_percent": 55.0875,
+            "planned_percent": 95.69999999999999,
+            "staff": [3, 3, 3, 2, 2, 2, 2]
+        }
+    }
+}

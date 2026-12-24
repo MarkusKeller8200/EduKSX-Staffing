@@ -1,0 +1,750 @@
+{
+    "short": "LPG",
+    "title": "Lehrpersonalgesetz (LPG)",
+    "number": "412.31",
+    "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-412_31-1999_05_10-2000_10_01-118.html",
+    "as_of": "1.1.2022",
+    "sections": [
+        {
+            "title": "I. Allgemeine Bestimmungen",
+            "paragraphs": [
+                {
+                    "number": "1",
+                    "title": "Geltungsbereich",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Diesem Gesetz unterstehen die an der Volksschule tätigen Lehrpersonen, die im Lehrplan vorgesehene Fächer unterrichten. Sie werden von den Gemeinden gemäss kantonalem Recht beschäftigt."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Bestimmungen dieses Gesetzes gelten auch für die Schulleiterinnen und Schulleiter mit Ausnahme der §§ 3 Abs. 1–3, 6, 7 Abs. 3 und 4, 8 Abs. 3, 11 b, 18, 19, 21 Abs. 1, 23 Abs. 3, 25–27."
+                        },
+                        {
+                            "number": "3",
+                            "text": "§§ 24, 24 a, 24 b und 24 c gelten auch für weitere Lehrpersonen, die eine Lehrtätigkeit im Rahmen der Volksschulgesetzgebung ausüben."
+                        },
+                        {
+                            "number": "4",
+                            "text": "§§ 24 a, 24 b und 24 c gelten für alle Lehrpersonen mit einem Lehrdiplom, das zu einer Lehrtätigkeit im Rahmen der Volksschulgesetzgebung berechtigt."
+                        }
+                    ]
+                },
+                {
+                    "number": "1 a",
+                    "title": "Bearbeitung von Personendaten",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Die Gemeinden und die für das Bildungswesen zuständige Direktion bearbeiten Personendaten, einschliesslich besonderer Personendaten, soweit es für die Begründung, Durchführung und Beendigung eines Arbeitsverhältnisses gemäss §§ 1 und 25 notwendig ist."
+                        }
+                    ]
+                },
+                {
+                    "number": "2",
+                    "title": "Verhältnis zum Personalgesetz",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Enthält dieses Gesetz keine ausdrückliche Regelung, richtet sich das Arbeitsverhältnis der Lehrpersonen, einschliesslich der beruflichen Vorsorge, nach den für das übrige Staatspersonal anwendbaren Bestimmungen."
+                        }
+                    ]
+                },
+                {
+                    "number": "3",
+                    "title": "Zuteilung der Vollzeiteinheiten",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die für das Bildungswesen zuständige Direktion teilt den Gemeinden aufgrund der Schülerzahlen, eines pro Schulstufe festgelegten Basiswerts und des Sozialindexes die Anzahl der Lehrerstellen in Vollzeiteinheiten zu. Die Verteilung ist so vorzunehmen, dass der kantonale Schülerdurchschnitt pro Vollzeiteinheit auf der Kindergartenstufe höchstens 17,5 Schülerinnen und Schüler beträgt, auf der Primarstufe höchstens 15,7 Schülerinnen und Schüler und auf der Sekundarstufe höchstens 14,9 Schülerinnen und Schüler. Änderungen der 1 Strukturen der Volksschule und der Lektionentafel werden bei der Festlegung der Zahl der Vollzeiteinheiten berücksichtigt. Die Direktion kann besondere Verhältnisse einer Schulgemeinde berücksichtigen. Die Verordnung regelt die Zuteilungsberechnung."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Gemeinden legen in einem Stellenplan die Aufteilung der Vollzeiteinheiten auf die Abteilungen und Klassen fest."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Bei geänderten Verhältnissen kann die Anzahl der Vollzeiteinheiten während des Jahres auf Antrag oder nach Anhören der Gemeinde angepasst werden."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Die Direktion teilt den Gemeinden aufgrund der Anzahl der Lehrerstellen die zusätzlichen Vollzeiteinheiten für die Schulleitungen zu."
+                        }
+                    ]
+                },
+                {
+                    "number": "4",
+                    "title": "Verwendung der Vollzeiteinheiten",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Die Aufgaben der Lehrpersonen gemäss §§ 18–18 c sowie die Aufgaben der Schulleitungen gemäss § 44 des Volksschulgesetzes vom 7. Februar 2005 werden im Rahmen der zugewiesenen Vollzeiteinheiten erfüllt. Die Verordnung bezeichnet die Ausnahmen."
+                        }
+                    ]
+                },
+                {
+                    "number": "5",
+                    "title": "Anstellungsverhältnis",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Lehrpersonen werden grundsätzlich unbefristet angestellt."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Für die Stellvertretung von Lehrpersonen können Vikariate eingerichtet werden."
+                        }
+                    ]
+                },
+                {
+                    "number": "6",
+                    "title": "Beschäftigungsgrad und Unterrichtsverpflichtung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Der Beschäftigungsgrad einer Lehrperson beträgt in der Regel mindestens 35%."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Ihr Arbeitspensum besteht mindestens zu 60% aus Unterricht."
+                        }
+                    ]
+                },
+                {
+                    "number": "7",
+                    "title": "Anstellung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Gemeinde stellt die Lehrpersonen und die Schulleitung an."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Anstellung als Lehrperson setzt insbesondere die Zulassung zum Schuldienst gemäss den gesetzlichen Bestimmungen über die Lehrerbildung und jene als Schulleiterin oder als Schulleiter eine entsprechende Ausbildung voraus."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Die Schulleitung kann eine Lehrperson mit deren Einwilligung ausnahmsweise stufenfremd oder in Fächern einsetzen, für welche die Lehrperson keine Unterrichtsbefähigung erworben hat. Bei einem Einsatz von mehr als einem Jahr sorgt die Schulleitung dafür, dass die Lehrperson das entsprechende Stufendiplom oder die notwendige Unterrichtsbefähigung erwirbt."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Stellt die für das Bildungswesen zuständige Direktion fest, dass der Bedarf an Lehrpersonen nicht gedeckt werden kann, kann sie die Gemeinden ermächtigen, für längstens ein Jahr Lehrpersonen anzustellen, die nicht über die Zulassung zum Schuldienst verfügen."
+                        }
+                    ]
+                },
+                {
+                    "number": "7 a",
+                    "title": "Probezeit",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die ersten fünf Monate des Arbeitsverhältnisses der Lehrpersonen gelten als Probezeit. Während der Probezeit kann das Arbeitsverhältnis beidseitig unter Einhaltung einer Kündigungsfrist von sieben Tagen auf den letzten Schultag vor den Schulferien aufgelöst werden."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Probezeit der Schulleiterinnen und Schulleiter richtet sich nach § 14 des Personalgesetzes vom 27. September 1998."
+                        }
+                    ]
+                },
+                {
+                    "number": "8",
+                    "title": "Kündigung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Schulpflege ist für die Kündigung des Arbeitsverhältnisses zuständig."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Diese kann von der Schulpflege und der Lehrperson, der Schulleiterin oder dem Schulleiter unter Einhaltung einer Kündigungsfrist von vier Monaten erfolgen:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. für das Anstellungsverhältnis einer Lehrperson auf das Ende eines anstellungsrechtlichen Schuljahres,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. für das Anstellungsverhältnis einer Schulleiterin oder eines Schulleiters auf das Ende eines Monats."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Wenn Änderungen im Stellenplan es erfordern oder wenn eine beabsichtigte Kündigung infolge der Sperrfristen gemäss Art. 336 c OR nicht auf das Ende des Schuljahres ausgesprochen werden darf, kann die Schulpflege einer Lehrperson auf das Ende eines Monats kündigen. Es gilt die Kündigungsfrist gemäss Abs. 2."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Im ersten Anstellungsjahr an einem Schulort muss die Schulpflege keine Mahnung vornehmen."
+                        },
+                        {
+                            "number": "5",
+                            "text": "Der Anspruch auf eine Abfindung im Sinne von § 26 des Personalgesetzes entfällt, wenn die Lehrperson unter gleichen Bedingungen ohne zeitlichen Unterbruch wieder angestellt wird."
+                        }
+                    ]
+                },
+                {
+                    "number": "9",
+                    "title": "Stellenvermittlung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Gemeinden melden der für das Bildungswesen zuständigen Direktion die Besetzung und das Freiwerden von Stellen der Volksschule."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die für das Bildungswesen zuständige Direktion führt ein öffentlich zugängliches Verzeichnis der offenen Stellen."
+                        }
+                    ]
+                },
+                {
+                    "number": "10",
+                    "title": "Rechtsweg",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Gegen Anordnungen der Gemeinde, welche das Arbeitsverhältnis der Lehrperson betreffen, kann an die für das Bildungswesen zuständige Direktion rekurriert werden."
+                        },
+                        {
+                            "number": "2",
+                            "text": "..."
+                        }
+                    ]
+                },
+                {
+                    "number": "11",
+                    "title": "Aufsichtsrechtliches Einschreiten",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die für das Bildungswesen zuständige Direktion kann rechtswidrige Anordnungen der Gemeinde betreffend eine Lehrperson aufheben. Vorbehalten bleibt § 10 Abs. 1."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Sie ist befugt, anstelle der Gemeinden zu handeln, wenn diese ihre Pflichten beim Vollzug dieses Gesetzes nicht erfüllen."
+                        }
+                    ]
+                },
+                {
+                    "number": "11 a",
+                    "title": "Mitteilungspflichten",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Gemeinden, Strafverfolgungsbehörden und Gerichte melden der für das Bildungswesen zuständigen Direktion die Eröffnung und den Abschluss von Strafuntersuchungen, die Anordnung von Untersuchungshaft sowie Strafurteile betreffend Verbrechen oder Vergehen, wenn durch das der Lehrperson, der Schulleiterin oder dem Schulleiter vorgeworfene Verhalten eine Auswirkung auf die Schule, insbesondere auch auf die Vertrauenswürdigkeit der Lehrperson, der Schulleiterin oder des Schulleiters nicht ausgeschlossen werden kann."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Direktion informiert die für die Anstellung zuständige Gemeinde, wenn die Prüfung von personalrechtlichen Massnahmen angezeigt erscheint."
+                        }
+                    ]
+                },
+                {
+                    "number": "11 b",
+                    "title": "Verweis",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Wird einer Lehrperson ein Verweis gemäss § 30 des Personalgesetzes erteilt, ist innert Jahresfrist eine Mitarbeiterbeurteilung oder ein gleichwertiges Verfahren durchzuführen."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "II. Rechte und Pflichten",
+            "paragraphs": []
+        },
+        {
+            "title": "A. Rechte",
+            "paragraphs": [
+                {
+                    "number": "12",
+                    "title": "Weiterbildung und Beratung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Staat und Gemeinden sorgen für ein Weiterbildungs- und Beratungsangebot."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Sie können an die von Dritten angebotenen Weiterbildungen und Beratungen Beiträge ausrichten."
+                        }
+                    ]
+                },
+                {
+                    "number": "13",
+                    "title": "Lohn",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Verordnung regelt die Entlöhnung der Lehrpersonen und der Schulleitungen."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Der ortsübliche Mietwert einer von der Gemeinde zur Verfügung gestellten Dienstwohnung und andere Vergünstigungen durch die Gemeinde werden an die Entlöhnung angerechnet."
+                        }
+                    ]
+                },
+                {
+                    "number": "14",
+                    "title": "Einstufung bei der Anstellung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die für das Bildungswesen zuständige Direktion nimmt die Lohneinstufung der einzelnen Lehrpersonen und Schulleitungen vor."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Direktion kann den Vollzug der Einstufung an die Gemeinden delegieren."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Die Verordnung regelt die Grundsätze der Einstufung im Sinne möglichster Gleichbehandlung durch die Gemeinden."
+                        }
+                    ]
+                },
+                {
+                    "number": "15",
+                    "title": "Lohnauszahlung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Löhne und Zulagen werden vom Staat ausgerichtet."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Für die Lohnadministration leisten die Gemeinden eine jährliche Pauschale. Die Verordnung regelt deren Höhe."
+                        }
+                    ]
+                },
+                {
+                    "number": "16",
+                    "title": "Niederlassungsfreiheit",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Die Lehrpersonen können nicht verpflichtet werden, in der Gemeinde, in der sie unterrichten, Wohnsitz zu nehmen."
+                        }
+                    ]
+                },
+                {
+                    "number": "17",
+                    "title": "Mitsprache",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Die Mitspracherechte gemäss § 47 des Personalgesetzes stehen den Vereinigungen zu, die wesentliche Teile der Volksschullehrerschaft vertreten."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "B. Pflichten",
+            "paragraphs": [
+                {
+                    "number": "18",
+                    "title": "Berufsauftrag a. Unterricht",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Lehrperson unterrichtet und erzieht die Schülerinnen und Schüler im Sinne der Volksschulgesetzgebung. Sie beachtet dabei die im Lehrplan und dem Schulprogramm festgelegten Grundsätze. Sie achtet die Persönlichkeit der Kinder."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Sie bereitet den Unterricht gewissenhaft vor, gestaltet ihn und wertet ihn aus. Sie verwendet die obligatorischen Lehrmittel und Lernmaterialien und beachtet die Beschlüsse der Schulkonferenz. Im Übrigen gilt Methodenfreiheit."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Sie erledigt die administrativen Arbeiten, die im Zusammenhang mit ihrer Unterrichtstätigkeit anfallen."
+                        }
+                    ]
+                },
+                {
+                    "number": "18 a",
+                    "title": "b. Schule",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Lehrperson arbeitet als Mitglied der Schulkonferenz bei der Gestaltung der Schule mit."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Sie stellt sich in angemessenem Umfang für Aufgaben im Schulwesen zur Verfügung."
+                        }
+                    ]
+                },
+                {
+                    "number": "18 b",
+                    "title": "c. Zusammenarbeit",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Die Lehrperson arbeitet mit anderen Lehrpersonen, den Eltern, der Schulleitung, den Behörden und weiteren Personen im Umfeld der Schule zusammen."
+                        }
+                    ]
+                },
+                {
+                    "number": "18 c",
+                    "title": "d. Weiterbildung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Lehrperson bildet sich gemäss den gesetzlichen Bestimmungen über die Lehrerbildung für ihren Beruf regelmässig weiter."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Der Besuch von obligatorischen Weiterbildungsveranstaltungen ausserhalb der Unterrichtszeit im Umfang von bis zu vier Wochen pro Jahr führt zu keinen zusätzlichen Lohnansprüchen."
+                        }
+                    ]
+                },
+                {
+                    "number": "19",
+                    "title": "Arbeitszeit und Tätigkeitsbereiche a. Grundsatz",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Die Verordnung regelt die Arbeitszeit, deren Aufteilung auf die Tätigkeitsbereiche gemäss §§ 18–18 c und die Präsenzzeit der Lehrpersonen unter Berücksichtigung der Vorgaben gemäss §§ 19 a– 19 c."
+                        }
+                    ]
+                },
+                {
+                    "number": "19 a",
+                    "title": "b. Für den Unterricht",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Verordnung legt für den Unterricht gemäss § 18 fest, wie viele Stunden pro erteilter Lektion als Arbeitszeit angerechnet werden."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Schulleitung kann die angerechnete Arbeitszeit pro erteilter Lektion für einzelne Lehrpersonen erhöhen oder vermindern, wenn:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. die Lehrperson Lektionen in Klassen erteilt, deren Grösse vom Durchschnitt abweicht,"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. die Lehrperson nur wenige Fächer erteilt und dieselbe Lektion in verschiedenen Klassen erteilen kann,"
+                        },
+                        {
+                            "number": null,
+                            "text": "c. der Vor- und Nachbereitungsaufwand der Lehrperson für das Erteilen der Unterrichtslektion gering ist,"
+                        },
+                        {
+                            "number": null,
+                            "text": "d. bei der Lehrperson besondere Umstände vorliegen."
+                        }
+                    ]
+                },
+                {
+                    "number": "19 b",
+                    "title": "c. Für die Tätigkeitsbereiche gemäss §§ 18 a–18 c",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Verordnung legt für die Tätigkeitsbereiche gemäss §§ 18 a–18 c fest, wie viele Stunden als Arbeitszeit angerechnet werden."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Schulleitung kann für einzelne Lehrpersonen eine abweichende Stundenzahl festlegen."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Die Lehrperson erfasst ihren Zeitaufwand."
+                        }
+                    ]
+                },
+                {
+                    "number": "19 c",
+                    "title": "d. Für die Klassenlehrpersonen, die Berufseinführung und besondere Aufgaben",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Verordnung legt fest, wie viele Stunden für die Klassenlehrpersonen und für die Lehrpersonen in der Berufseinführungsphase als Arbeitszeit angerechnet werden."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Für besondere Aufgaben kann die Verordnung festlegen, wie viele Stunden an die Arbeitszeit angerechnet werden."
+                        }
+                    ]
+                },
+                {
+                    "number": "20",
+                    "title": "Periodische Beurteilung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die für das Bildungswesen zuständige Direktion schafft für die Gemeinden verbindliche und einheitliche Instrumente für die periodische Beurteilung der Lehrpersonen."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Beurteilung bezweckt insbesondere, die fachliche und soziale Kompetenz der Lehrpersonen zu fördern."
+                        }
+                    ]
+                },
+                {
+                    "number": "21",
+                    "title": "Aufsicht durch die Gemeinde a. Allgemeines",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Gemeinde übt die Aufsicht über die Erfüllung der Berufspflichten der Lehrpersonen aus."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Sie kann die Teilnahme an Anlässen, Konventen und Weiterbildungsveranstaltungen für obligatorisch erklären."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Entschädigungen durch die Gemeinde sind nur gestattet, soweit sie ein angemessenes Entgelt für ausserordentliche Aufwendungen darstellen. Dasselbe gilt für den Ersatz dienstlicher Auslagen."
+                        }
+                    ]
+                },
+                {
+                    "number": "22",
+                    "title": "b. Nebenbeschäftigungen und öffentliche Ämter",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Die Ausübung einer Nebenbeschäftigung oder eines öffentlichen Amtes kann von der Gemeinde untersagt werden, wenn die Ausübung sich nicht mit dem Lehramt vereinbaren lässt oder die Lehrperson übermässig in Anspruch nimmt."
+                        }
+                    ]
+                },
+                {
+                    "number": "23",
+                    "title": "c. Einhaltung des Stundenplans",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Gemeinden sorgen dafür, dass die Lehrpersonen den Unterricht gemäss Stundenplan erteilen. Die Einstellung des Unterrichts und die Änderung der Unterrichtszeiten sind nur im Ausnahmefall und mit Zustimmung der Gemeinde gestattet. Vorbehalten bleiben die gesetzlich vorgesehenen Unterrichtseinstellungen."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Ausgefallene Lektionen werden nicht nachgeholt."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Die Eltern oder andere Erziehungsberechtigte werden frühzeitig über die Einstellung des Unterrichts oder Änderungen der Unterrichtszeiten informiert."
+                        }
+                    ]
+                },
+                {
+                    "number": "24",
+                    "title": "Fachaufsicht und Freistellung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Gemeinden melden der für das Bildungswesen zuständigen Direktion schwerwiegende Mängel in der Erfüllung der Berufspflicht. Diese veranlasst die notwendigen Massnahmen, insbesondere eine Fachaufsicht."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Der Schlussbericht bei einer Fachaufsicht kann an die Stelle der Mitarbeiterbeurteilung gemäss § 19 Abs. 2 des Personalgesetzes treten."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Wenn das Wohl der Schule es verlangt, insbesondere wenn eine Gefährdung von Schülerinnen und Schülern zu befürchten ist, kann die für das Bildungswesen zuständige Direktion eine Lehrperson vom Schuldienst freistellen und ein Vikariat errichten."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Wird während der Freistellung die Besoldung ausgerichtet, kann sie nachträglich zurückgefordert werden, wenn die freigestellte Lehrperson ihre Berufspflichten wiederholt oder schwer verletzt hat oder wenn ihre Vertrauenswürdigkeit in anderer Weise schwer beeinträchtigt erscheint. Letzteres gilt insbesondere bei Verurteilungen zu einer Freiheitsstrafe infolge eines Verbrechens oder Vergehens gegen die sexuelle Integrität von Kindern oder Abhängigen."
+                        }
+                    ]
+                },
+                {
+                    "number": "24 a",
+                    "title": "Beschäftigungsverbot",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die für das Bildungswesen zuständige Direktion kann ein Beschäftigungsverbot für längstens drei Jahre aussprechen, wenn"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. eine Lehrperson ihre Berufspflichten wiederholt oder schwer verletzt hat oder"
+                        },
+                        {
+                            "number": null,
+                            "text": "b. es das Wohl der Schule verlangt, insbesondere wenn eine Gefährdung der Schülerinnen und Schüler zu befürchten ist."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Eine Wiederbeschäftigung kann befristet oder unbefristet erfolgen. Sie kann mit Auflagen wie Supervision, Therapie, Begutachtung oder Verhaltensanweisungen verbunden werden."
+                        }
+                    ]
+                },
+                {
+                    "number": "24 b",
+                    "title": "Entzug des Lehrdiploms",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die für das Bildungswesen zuständige Direktion kann ein im Kanton Zürich verliehenes Lehrdiplom entziehen, wenn eine Lehrperson ihre Berufspflichten wiederholt oder schwer verletzt hat oder wenn ihre Vertrauenswürdigkeit in anderer Weise schwer beeinträchtigt erscheint, insbesondere wegen Verurteilung zu einer Freiheitsoder Geldstrafe infolge eines Verbrechens oder Vergehens."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Bei einer Verurteilung infolge eines Verbrechens oder Vergehens gegen die sexuelle Integrität von Kindern oder Abhängigen erfolgt der Entzug des Lehrdiploms zwingend."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Einer Lehrperson mit ausserkantonalem oder ausländischem Lehrdiplom wird unter den Voraussetzungen von Abs. 1 und 2 die Zulassung zum Schuldienst im Kanton Zürich verweigert oder entzogen."
+                        },
+                        {
+                            "number": "4",
+                            "text": "Die Massnahmen gemäss Abs. 1–3 können befristet oder unbefristet angeordnet werden. Befristete Massnahmen können mit Auflagen wie Supervision, Therapie, Begutachtung oder Verhaltensanweisungen verbunden werden."
+                        },
+                        {
+                            "number": "5",
+                            "text": "Die Direktion meldet die Verweigerung oder den Entzug der Zulassung zum Schuldienst der Schweizerischen Konferenz der kantonalen Erziehungsdirektoren und jener Instanz, die das Lehrdiplom ausstellte. Den Entzug des Lehrdiploms meldet sie der Schweizerischen Konferenz der kantonalen Erziehungsdirektoren."
+                        },
+                        {
+                            "number": "6",
+                            "text": "..."
+                        }
+                    ]
+                },
+                {
+                    "number": "24 c",
+                    "title": "Massnahmen während einer Administrativuntersuchung",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Während einer Administrativuntersuchung trifft die für das Bildungswesen zuständige Direktion die im Interesse der Schule notwendigen vorsorglichen Massnahmen."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "III. Besondere Bestimmungen für Vikariate",
+            "paragraphs": [
+                {
+                    "number": "25",
+                    "title": "Anstellung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "In der Regel ordnet die für das Bildungswesen zuständige Direktion die Vikarinnen und Vikare ab."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Stellen werden nicht ausgeschrieben."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Es werden nach Möglichkeit Vikarinnen und Vikare eingesetzt, die gemäss den gesetzlichen Bestimmungen über die Lehrerbildung zum Schuldienst zugelassen sind."
+                        }
+                    ]
+                },
+                {
+                    "number": "26",
+                    "title": "Beendigung",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Bei Vikariaten endet das Arbeitsverhältnis in der Regel durch Ablauf der Anstellungsdauer oder Wegfall des Abordnungsgrundes."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die Vikarin oder der Vikar und die für das Bildungswesen zuständige Direktion können zudem das Arbeitsverhältnis unter Einhaltung einer Frist von drei Tagen kündigen. Eine Anhörung wird in der Regel nachträglich durchgeführt."
+                        },
+                        {
+                            "number": "3",
+                            "text": "§§ 19 und 20 des Personalgesetzes sind nicht anwendbar."
+                        }
+                    ]
+                },
+                {
+                    "number": "27",
+                    "title": "Lohn",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die Verordnung regelt die Entlöhnung der Vikarinnen und Vikare."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Die für das Bildungswesen zuständige Direktion kann die Kosten für ein Vikariat ausnahmsweise Dritten auferlegen."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "IV. Schlussbestimmungen",
+            "paragraphs": [
+                {
+                    "number": "28",
+                    "title": "Vollzug",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Der Regierungsrat erlässt eine Verordnung zum Vollzug des Gesetzes."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Bestimmungen in Ausführung von § 13 Abs. 1 und §§ 19 a–19 c bedürfen der Genehmigung durch den Kantonsrat."
+                        }
+                    ]
+                },
+                {
+                    "number": "29",
+                    "title": "Überführung ins Angestelltenverhältnis",
+                    "clauses": [
+                        {
+                            "number": "1",
+                            "text": "Die bei Inkrafttreten des Gesetzes gewählten Lehrpersonen behalten den Wahlstatus bis zum Ablauf der Amtsperiode."
+                        },
+                        {
+                            "number": "2",
+                            "text": "Ihr Dienstverhältnis wandelt sich in diesem Zeitpunkt in ein Anstellungsverhältnis im Sinne dieses Gesetzes um, sofern das Dienstverhältnis nicht bis zum 15. Februar 2000 gekündigt wird."
+                        },
+                        {
+                            "number": "3",
+                            "text": "Die Bestimmungen des Personalgesetzes über die Abfindung sind auf diese Kündigungen anwendbar."
+                        }
+                    ]
+                },
+                {
+                    "number": "30",
+                    "title": "Änderung bisherigen Rechts",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Die nachstehenden Gesetze werden wie folgt geändert:"
+                        },
+                        {
+                            "number": null,
+                            "text": "a. das Wahlgesetz vom 4. September 1983:..."
+                        },
+                        {
+                            "number": null,
+                            "text": "b. das Unterrichtsgesetz vom 23. Dezember 1859:..."
+                        },
+                        {
+                            "number": null,
+                            "text": "c. das Volksschulgesetz vom 11. Juni 1899:..."
+                        },
+                        {
+                            "number": null,
+                            "text": "d. das Schulleistungsgesetz vom 2. Februar 1919:..."
+                        },
+                        {
+                            "number": null,
+                            "text": "e. das Lehrerbildungsgesetz vom 24. September 1978:..."
+                        }
+                    ]
+                },
+                {
+                    "number": "31",
+                    "title": "Aufhebung bisherigen Rechts",
+                    "clauses": [
+                        {
+                            "number": null,
+                            "text": "Mit dem Inkrafttreten dieses Gesetzes wird das Lehrerbesoldungsgesetz vom 3. Juli 1949 aufgehoben."
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

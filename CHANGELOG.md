@@ -1,0 +1,28 @@
+# Changelog – EduKSX-Staffing
+
+Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versionen nach
+[Semantic Versioning](https://semver.org/lang/de/) (MAJOR.MINOR.PATCH). Neue Einträge kommen laufend unter
+**Unveröffentlicht**; `python3 .github/blueprint/release.py set X.Y.Z --commit` macht daraus eine Version.
+
+## [Unveröffentlicht]
+
+### Neu
+
+- Stellenplan: Vollzeiteinheiten aus Schülerzahl, Sozialindex und kantonalen Vorgaben, mit Rechnungsweg und Rechtsgrundlage.
+- Planung: Klassen mit Lektionentafel, Einsätze in vier Gruppen, Zuteilung an mehrere Personen, Matrix Klasse, Fach, Lehrperson,
+  Pensen, Berufsauftrag und Ressourcen mit Prüfregeln.
+- Freigabe je Person oder gesammelt mit eingefrorenem Stand, erkannte Änderungen, Vergleich und Anstellung durch die
+  Schulverwaltung.
+- Abläufe: Jahresablauf, Pensenumfrage, Stellvertretungen mit Rapport, Mutationen und Tagesstrukturen.
+- Gespräche und Personaldossier je Schule, mit Protokoll jeder Einsicht.
+- VZE-Tool des Volksschulamts im Browser befüllen, nur in den Eingabezellen. Export der Planung als Excel.
+- Mehrere Schulen und Schuljahre, Übernahme ins Folgejahr, Papierkorb.
+- Schnittstelle `/api/v1` mit OpenAPI 3.1, Darstellung unter `/api/docs` und Postman-Sammlung.
+- Hilfe mit Bildern, durchsuchbare Gesetze (LPG, LPVO, VVO), Datenschutz, Einsatz von KI, Impressum, Versionen und Sitemap.
+- Docker-Image und `scripts/deploy-lokal.sh` bzw. `.cmd`: Stand holen, zusammenführen, bauen und lokal als `eduksx-staffing`
+  starten. `docker/compose.yaml` für einen Server mit PostgreSQL 18.
+
+### Datenschutz
+
+- Täglicher Löschlauf nach Frist, Export der eigenen Daten, Ausfallgrund nur als Kategorie. Die Befunde der Prüfung vom 24.12.2026
+  stehen im [Register der Auflagen](docs/DATENSCHUTZ-AUFLAGEN.md).

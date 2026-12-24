@@ -1,0 +1,59 @@
+# Übergabe an einen neuen Chat – EduKSX-Staffing
+
+Stand: **2026-12-24** – Modul nach dem Konzept umgesetzt, erster Pull Request, noch kein Release.
+[PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
+`docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
+danach wird er geschlossen.
+
+## Start nächster Chat (Übergabe 2026-12-24)
+
+**Zuerst lesen:** CLAUDE.md → AGENTS.md → dieser Abschnitt → PROJEKTSTAND.md → [KONZEPT-STAFFING.md](KONZEPT-STAFFING.md) Kapitel 6.
+
+**Stand Code und CI**
+
+- Das ganze Modul liegt im ersten Pull Request (Branch `claude/project-thread-pgi91h`).
+- Noch kein Release. Das erste (0.1.0) nur auf ausdrückliche Freigabe.
+- Prüfen: `composer ci:check` und `npm test`, je etwa eine Minute.
+
+**Offene Issues und ihr Status**
+
+Siehe [PROJEKTSTAND.md](PROJEKTSTAND.md) › «Offen bzw. geplant». #3 bis #10 stehen auf `triage` (**nicht umgesetzt**, erst nach
+Freigabe).
+
+**Abgelegte Dateien aus Chats:** keine
+
+**Hinweise für die Arbeit**
+
+- Demo mit erfundenen Personen: `bash scripts/deploy-lokal.sh`, Zugänge in [DEPLOY.md](DEPLOY.md). Ein Einmalcode gilt nur einmal,
+  Skripte melden sich darum je Konto einmal an.
+- Kein VZE-Tool und keine andere Vorlage einchecken. Die Tests bauen eine eigene Arbeitsmappe (`tests/js/workbook.ts`).
+- `public/hilfe` darf nicht entstehen, der Ordner verdeckt die Seite `/hilfe`. Bilder liegen in `public/bilder/hilfe`.
+- Jede neue Seite gehört in die Sitemap, sonst schlägt `SitemapTest` fehl.
+- Nach Änderungen an `Definitions.php` `php artisan staffing:openapi` ausführen, nach Änderungen an Rechten
+  `php artisan eduksx:rollen-rechte`.
+
+**Arbeitsregeln** (siehe AGENTS.md)
+
+- Jedes Thema aus dem Chat → Issue mit Testliste; Status `_1 bereit` → `_2 in Arbeit` → `_3 Beta-Test`.
+- Verbesserungen aus dem Test nur als Issue anlegen; umsetzen erst nach Freigabe.
+- Releases nur nach ausdrücklicher Freigabe; `VERSION`, Tags und Releases nicht anfassen.
+- Löschen nur nach Rückfrage.
+
+## Sitzungen
+
+Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
+gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
+
+### Sitzung 2026-12-24 – Modul aufgebaut
+
+- Blueprint angewendet, Konzept umgesetzt, Docker und Skript fürs lokale Deployment.
+- Unabhängige Datenschutzprüfung: 17 Befunde, davon 4 blockierend und behoben, Nachprüfung offen (#5).
+- Offen: #3 bis #10.
+
+## Entscheide
+
+Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJJ-MM-TT: …»). Dauerhafte Regeln
+gehören zusätzlich in AGENTS.md.
+
+- Entscheid 2026-12-24 (Auftrag im Chat): Konzept als Modul umsetzen, inkl. Docker `eduksx-staffing`.
+- SF7 bis SF9: umgesetzt nach Empfehlung, Entscheid offen (#4).

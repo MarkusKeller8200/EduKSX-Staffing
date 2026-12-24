@@ -1,0 +1,50 @@
+# Register der Datenschutz-Auflagen – EduKSX-Staffing
+
+Hier stehen die Auflagen aus den Datenschutzprüfungen (anwendbares Recht: IDG (Kanton Zürich)). Das Register gilt ab
+Personendaten. Berührt eine Arbeit Personendaten, Anmeldung, Rechte, Protokolle, Exporte, Schnittstellen oder externe Dienste, prüft sie der
+Subagent `privacy-reviewer`: zuerst den Plan, dann die Umsetzung. Eine solche Arbeit gilt erst als fertig, wenn ihre
+Auflagen hier erfüllt sind. Das Register ist keine Rechtsauskunft und keine Aussage, dass das Projekt
+datenschutzkonform ist. Es enthält keine Personendaten.
+
+**Status je Auflage:** Offen, In Arbeit, Im Test, 🟢 Erledigt. Eine Auflage setzt erst die Nachprüfung bzw.
+Projektverantwortliche:r auf «Erledigt». Offene Auflagen werden nachgeführt, nie stillschweigend gestrichen.
+
+**Beta-Regel (ab «besonders schützenswert»):** Ein Pull Request darf als Beta gemergt werden, wenn nur Auflagen der Schwere «vor dem Echtbetrieb» offen sind; blockierende Auflagen sind vorher erfüllt. Vor dem Echtbetrieb werden alle Einwände, besonders die des Datenschutzes, in einer abschliessenden Prüfung erneut aufgenommen.
+
+## Prüfungen
+
+Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle, die geplant oder umgesetzt hat.
+
+| Prüfung | Datum | Gegenstand (Plan, Issue, PR) | Urteil | Auflagen |
+| ------- | ----- | ---------------------------- | ------ | -------- |
+| P1 | 2026-12-24 | Umsetzung des Konzepts (vor dem ersten Pull Request) | nicht freigeben, 4 blockierende Befunde; danach behoben | 1–17 |
+
+Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
+die Umsetzung.
+
+**Nicht geprüft:** Hosting und Verträge, Rechtsgrundlage und Fristen im Personalrecht, Vorabkontrolle, das Innere von `eduksx/core`,
+die Behebung der Befunde (Nachprüfung ausstehend). Die Prüfung las den Code, sie stellte die Fälle nicht nach.
+
+## Auflagen
+
+| Nr. | Prüfung | Schwere | Kurztext | Fundstelle bzw. Umsetzung | Status |
+| --- | ------- | ------- | -------- | ------------------------- | ------ |
+| 1 | P1 | blockierend | Schulleitung erschliesst fremde Dossiers, indem sie eine Person einer anderen Schule in die eigene Planung aufnimmt | `school_id` an Gespräch und Eintrag, `app/Support/SchoolAccess.php`, Tests in `DossierPrivacyTest` | Im Test |
+| 2 | P1 | blockierend | Arbeitet eine Person an zwei Schulen, sehen beide Schulleitungen alles | wie 1 | Im Test |
+| 3 | P1 | blockierend | Schulverwaltung schaltet sich über die Kategorie das Dossier frei oder löscht es mit einer kurzen Frist | «Betrifft die Anstellung» ist mit Einträgen fest, Frist mindestens 5 Jahre, nur noch `dossier.employment`; Umkategorisieren prüft den alten Stand | Im Test |
+| 4 | P1 | blockierend | Einsicht über Änderung, Wiederherstellung, Papierkorb und Gesprächsliste ohne Protokoll | `DossierLog` in allen Antworten, Papierkorb nennt nur die Person | Im Test |
+| 5 | P1 | vor dem Echtbetrieb | Schulleitung liest und ändert das eigene Dossier | eigene Person ausgeschlossen | Im Test |
+| 6 | P1 | vor dem Echtbetrieb | Texte des Dossiers in Fehlerprotokollen der Datenbank | `mask_bindings_in_exception_messages` in `config/database.php` | Im Test |
+| 7 | P1 | vor dem Echtbetrieb | Personen und gesperrte Konten werden nie gelöscht | `staffing:loeschfristen` | Im Test |
+| 8 | P1 | vor dem Echtbetrieb | Zurückgehaltene Zeilen im Papierkorb fallen nicht auf | frühere Freigaben gehen mit, die Ausgabe nennt «Zurückgestellt» | Im Test |
+| 9 | P1 | vor dem Echtbetrieb | Auskunft unvollständig | frühere Freigaben, Mutationen, Stellvertretungen, Schulen und Papierkorb ergänzt; Änderungsverlauf fehlt | In Arbeit |
+| 10 | P1 | vor dem Echtbetrieb | Begründung einer Mutation kann Gesundheitsangaben enthalten | als personenbezogen klassiert, Hinweis am Feld | Im Test |
+| 11 | P1 | vor dem Echtbetrieb | Datenschutzunterlagen nicht für dieses Modul ausgefüllt | `docs/DATENSCHUTZ*.md`, `docs/NACHWEIS-ISMS.md`; Angaben der Schule fehlen | In Arbeit |
+| 12 | P1 | Hinweis | Administration kann Konto und zweiten Faktor einer Schulleitung übernehmen; protokolliert, ohne Meldung | – | Offen |
+| 13 | P1 | Hinweis | Eingereichte Umfragen lassen sich löschen | gesperrt; Ändern bleibt mit Verlauf (ST-H4) | Im Test |
+| 14 | P1 | Hinweis | Gespräch einer anderen Person am Eintrag möglich | geprüft in `RecordWriter` | Im Test |
+| 15 | P1 | Hinweis | Datenschutzseite nennt Geburtsjahr statt Geburtsdatum | berichtigt | Im Test |
+| 16 | P1 | Hinweis | Schlüssel und Datenbanken könnten ins Image gelangen | `.dockerignore` | Im Test |
+| 17 | P1 | Hinweis | Der Löschlauf hinterlässt keinen Nachweis je gelöschter Zeile | – | Offen |
+
+Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

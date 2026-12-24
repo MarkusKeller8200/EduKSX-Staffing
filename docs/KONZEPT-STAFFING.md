@@ -45,9 +45,9 @@ Zentrale Formel (ST-Z1): VZE Berufsauftrag = Schülerzahl × Sozialindex × Korr
 | SF4 | Planungsdaten | Umfang nach ST-P1 bis P3, P5, P8 bis P10 | BESCHLOSSEN | Erledigt 🟢 |
 | SF5 | Ort | eigenes Repo EduKSX-Staffing, Schlüssel `staffing` (ersetzt den Entscheid vom gleichen Tag, Modul im Repo EduKSX-Planner) | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
 | SF6 | Stellvertretungen | gehören zu `staffing` | BESCHLOSSEN 26.11.2026 (Architektur #115) | Erledigt 🟢 |
-| SF7 | Personaldossier und Gespräche | hier oder in einem eigenen Modul mit strengeren Rechten | OFFEN | Offen |
-| SF8 | Anstellungen in % und Wochenstunden | gemeinsam mit dem Unterricht oder getrennt führen | OFFEN | Offen |
-| SF9 | Feinere Rechte | Teilrechte für Stufenleitungen, Rechte je Schule | OFFEN | Offen |
+| SF7 | Personaldossier und Gespräche | hier oder in einem eigenen Modul mit strengeren Rechten (umgesetzt nach Empfehlung: hier, mit eigenen strengen Rechten) | OFFEN | In Arbeit |
+| SF8 | Anstellungen in % und Wochenstunden | gemeinsam mit dem Unterricht oder getrennt führen (umgesetzt nach Empfehlung: gemeinsam mit dem Unterricht) | OFFEN | In Arbeit |
+| SF9 | Feinere Rechte | Teilrechte für Stufenleitungen, Rechte je Schule (umgesetzt nach Empfehlung: Rechte je Schule, ohne Teilrechte für Stufenleitungen) | OFFEN | In Arbeit |
 
 ## 4. Abgleich mit EduKSX-Architektur
 
@@ -67,44 +67,44 @@ Zentrale Formel (ST-Z1): VZE Berufsauftrag = Schülerzahl × Sozialindex × Korr
 
 | ID | Anforderung | Priorität | Herkunft (Prototyp / ANFORDERUNGEN-STAFFING.md) | Status |
 | --- | --- | --- | --- | --- |
-| STF-F-01 | Parameter je Kanton und Schuljahr pflegen (Faktor, Pauschalen, Basiswerte, Korrekturfaktor, Schulleitung, Pool, Höchstzahlen, Netto-Jahresarbeitszeit nach Alter) – mit Quelle und Gültigkeit. | MUSS | Parameter · ST-Z1–Z15, ST-B* | Offen |
-| STF-F-02 | Stellenplan berechnen: VZE Berufsauftrag, Schulleitung, Gestaltungspool, Koordination Sek, Therapie, DaZ – mit nachvollziehbarem Rechnungsweg und Rechtsgrundlage. | MUSS | Stellenplan und VZE · ST-Z1–Z8 | Offen |
-| STF-F-03 | Fächer und Lektionentafeln je Schuljahr (WL, Halbklassen, VZE je Klasse, kommunale Lektionen). | MUSS | Klassen · ST-Z12–Z13 | Offen |
-| STF-F-04 | Klassen mit Jahrgang, Abteilung, Lektionentafel, Schülerzahl, Vorjahresname; Prüfung der Höchstzahl mit Hinweis auf Massnahmen. | MUSS | Klassen · ST-Z14 | Offen |
-| STF-F-05 | Klassenlehrpersonen je Klasse mit frei aufteilbarem Stundenanteil (Standard 100 h, gleichmässig). | MUSS | Klassen | Offen |
-| STF-F-06 | Einsätze in vier Gruppen (Klassenlektionen, weitere Lektionen, Sonderpädagogik, Anstellungen) mit Einheit WL/%/WStd, Halbklassen, Semester, abweichendem Faktor, Ressource, Bemerkung. | MUSS | Unterricht und Einsätze | Offen |
-| STF-F-07 | Zuteilung eines Einsatzes an mehrere Personen; offene Lektionen sichtbar. | MUSS | Unterricht und Einsätze | Offen |
-| STF-F-08 | Matrix Klasse – Fach – Lehrperson mit Kennzeichnung der Klassenlehrpersonen und Differenz Soll/Ist je Klasse. | SOLL | Klasse – Fach – Lehrperson | Offen |
-| STF-F-09 | Personen der Planung (Art, kantonal/kommunal/weitere, vereinbarter BG, Vorjahrespensum, Berufseinführung, Fächer); Stammdaten aus `connect`. | MUSS | Personen und Pensen | Offen |
-| STF-F-10 | Pensum Soll/Ist je Person in % und Stunden mit Prüfregeln (Mindestpensum, Maximalpensum, Unterrichtsanteil, KLP-Mindestlektionen, Kustodie). | MUSS | Personen und Pensen · ST-P* | Offen |
-| STF-F-11 | Berufsauftrag: Gefässe je Tätigkeitsbereich (inkl. Flex), Regeln fix/linear mit Sockel, aus Pauschale oder zusätzlich, Ämter und Kustodien mit Soll, Teilnahme mit Abweichung. | MUSS | Berufsauftrag · ST-B* | Offen |
-| STF-F-12 | Ressourcen mit Budget (Eingabe oder berechnet), Bedarf, Verplant, Saldo und Posten; Sicht Schulleitung / Schulverwaltung / Vergleich. | MUSS | Ressourcen · ST-R* | Offen |
-| STF-F-13 | Budget-Sperre durch die Schulverwaltung; gesperrte Ressourcen nur noch mit Recht änderbar. | SOLL | Ressourcen | Offen |
-| STF-F-14 | Freigabe des Pensums je Person und als Sammelfreigabe; der Stand wird eingefroren, Änderungen danach werden erkannt und angezeigt (Vergleich). | MUSS | Freigaben · ST-F* | Offen |
-| STF-F-15 | Anstellung durch die Schulverwaltung als «erledigt» mit Rückmeldung; Verlauf aller Schritte. | MUSS | Freigaben | Offen |
-| STF-F-16 | Pensenumfrage: einladen, erinnern, ausfüllen (Weiterbeschäftigung, Wunschpensum, Stufen, Fächer, KLP, Wünsche, Sperrzeiten, freie Tage), einreichen, in die Planung übernehmen. | SOLL | Pensenumfrage | Offen |
-| STF-F-17 | Stellvertretungen: Ausfall mit Grund, Dauer, WL, Vertretung, Finanzierung, Status; Tagesrapport der gehaltenen Lektionen; Meldung an den Kanton. | SOLL | Stellvertretungen | Offen |
-| STF-F-18 | Mutationen während des Schuljahrs (Teamteaching, Teilung) mit Begründung und Finanzierung. | SOLL | Stellenplan | Offen |
-| STF-F-19 | Gespräche (Probezeit, MAB, Unterrichtsbesuch …) planen, Formular vorbereiten, dokumentieren, für die Person freigeben. | SOLL | Personaldossier | Offen |
-| STF-F-20 | Personaldossier mit Kategorien und Vorlagen; Dokumente in der Ablage, im Dossier nur Verweis. | SOLL | Personaldossier | Offen |
-| STF-F-21 | Tagesstrukturen: Angebote je Wochentag mit Zeiten und Anmeldungen, Bedarf nach Betreuungsschlüssel und Mindestbesetzung, Freigabe. | KANN | Tagesstrukturen · ST-K* | Offen |
-| STF-F-22 | Jahresablauf mit Fristen; Fristen erscheinen als Termine in `planner`, Abläufe laufen in `flow`. | SOLL | Abläufe | Offen |
-| STF-F-23 | Export der Planung (Excel) und Befüllen des VZE-Tools des Volksschulamts im Original (nur Eingabezellen). | MUSS | VZE-Tool (VSA) | Offen |
-| STF-F-24 | Hilfe mit LPG, LPVO, VVO; Verweise aus Regeln und Parametern führen zur Bestimmung (Quelle künftig EduKSX-Codex). | SOLL | Hilfe und Gesetze · ST-L11 | Offen |
-| STF-F-25 | Mehrere Schulen und Schuljahre je Mandant; Planung ins Folgejahr übernehmen (Klassen aufsteigen, Personen, Gefässe). | MUSS | Kopfzeile (Schule, Schuljahr) | Offen |
+| STF-F-01 | Parameter je Kanton und Schuljahr pflegen (Faktor, Pauschalen, Basiswerte, Korrekturfaktor, Schulleitung, Pool, Höchstzahlen, Netto-Jahresarbeitszeit nach Alter) – mit Quelle und Gültigkeit. | MUSS | Parameter · ST-Z1–Z15, ST-B* | Im Test |
+| STF-F-02 | Stellenplan berechnen: VZE Berufsauftrag, Schulleitung, Gestaltungspool, Koordination Sek, Therapie, DaZ – mit nachvollziehbarem Rechnungsweg und Rechtsgrundlage. | MUSS | Stellenplan und VZE · ST-Z1–Z8 | Im Test |
+| STF-F-03 | Fächer und Lektionentafeln je Schuljahr (WL, Halbklassen, VZE je Klasse, kommunale Lektionen). | MUSS | Klassen · ST-Z12–Z13 | Im Test |
+| STF-F-04 | Klassen mit Jahrgang, Abteilung, Lektionentafel, Schülerzahl, Vorjahresname; Prüfung der Höchstzahl mit Hinweis auf Massnahmen. | MUSS | Klassen · ST-Z14 | Im Test |
+| STF-F-05 | Klassenlehrpersonen je Klasse mit frei aufteilbarem Stundenanteil (Standard 100 h, gleichmässig). | MUSS | Klassen | Im Test |
+| STF-F-06 | Einsätze in vier Gruppen (Klassenlektionen, weitere Lektionen, Sonderpädagogik, Anstellungen) mit Einheit WL/%/WStd, Halbklassen, Semester, abweichendem Faktor, Ressource, Bemerkung. | MUSS | Unterricht und Einsätze | Im Test |
+| STF-F-07 | Zuteilung eines Einsatzes an mehrere Personen; offene Lektionen sichtbar. | MUSS | Unterricht und Einsätze | Im Test |
+| STF-F-08 | Matrix Klasse – Fach – Lehrperson mit Kennzeichnung der Klassenlehrpersonen und Differenz Soll/Ist je Klasse. | SOLL | Klasse – Fach – Lehrperson | Im Test |
+| STF-F-09 | Personen der Planung (Art, kantonal/kommunal/weitere, vereinbarter BG, Vorjahrespensum, Berufseinführung, Fächer); Stammdaten aus `connect`. | MUSS | Personen und Pensen | In Arbeit (`connect` fehlt) |
+| STF-F-10 | Pensum Soll/Ist je Person in % und Stunden mit Prüfregeln (Mindestpensum, Maximalpensum, Unterrichtsanteil, KLP-Mindestlektionen, Kustodie). | MUSS | Personen und Pensen · ST-P* | Im Test |
+| STF-F-11 | Berufsauftrag: Gefässe je Tätigkeitsbereich (inkl. Flex), Regeln fix/linear mit Sockel, aus Pauschale oder zusätzlich, Ämter und Kustodien mit Soll, Teilnahme mit Abweichung. | MUSS | Berufsauftrag · ST-B* | Im Test |
+| STF-F-12 | Ressourcen mit Budget (Eingabe oder berechnet), Bedarf, Verplant, Saldo und Posten; Sicht Schulleitung / Schulverwaltung / Vergleich. | MUSS | Ressourcen · ST-R* | Im Test |
+| STF-F-13 | Budget-Sperre durch die Schulverwaltung; gesperrte Ressourcen nur noch mit Recht änderbar. | SOLL | Ressourcen | Im Test |
+| STF-F-14 | Freigabe des Pensums je Person und als Sammelfreigabe; der Stand wird eingefroren, Änderungen danach werden erkannt und angezeigt (Vergleich). | MUSS | Freigaben · ST-F* | Im Test |
+| STF-F-15 | Anstellung durch die Schulverwaltung als «erledigt» mit Rückmeldung; Verlauf aller Schritte. | MUSS | Freigaben | Im Test |
+| STF-F-16 | Pensenumfrage: einladen, erinnern, ausfüllen (Weiterbeschäftigung, Wunschpensum, Stufen, Fächer, KLP, Wünsche, Sperrzeiten, freie Tage), einreichen, in die Planung übernehmen. | SOLL | Pensenumfrage | Im Test |
+| STF-F-17 | Stellvertretungen: Ausfall mit Grund, Dauer, WL, Vertretung, Finanzierung, Status; Tagesrapport der gehaltenen Lektionen; Meldung an den Kanton. | SOLL | Stellvertretungen | Im Test |
+| STF-F-18 | Mutationen während des Schuljahrs (Teamteaching, Teilung) mit Begründung und Finanzierung. | SOLL | Stellenplan | Im Test |
+| STF-F-19 | Gespräche (Probezeit, MAB, Unterrichtsbesuch …) planen, Formular vorbereiten, dokumentieren, für die Person freigeben. | SOLL | Personaldossier | Im Test |
+| STF-F-20 | Personaldossier mit Kategorien und Vorlagen; Dokumente in der Ablage, im Dossier nur Verweis. | SOLL | Personaldossier | Im Test |
+| STF-F-21 | Tagesstrukturen: Angebote je Wochentag mit Zeiten und Anmeldungen, Bedarf nach Betreuungsschlüssel und Mindestbesetzung, Freigabe. | KANN | Tagesstrukturen · ST-K* | Im Test |
+| STF-F-22 | Jahresablauf mit Fristen; Fristen erscheinen als Termine in `planner`, Abläufe laufen in `flow`. | SOLL | Abläufe | In Arbeit (`planner` und `flow` fehlen) |
+| STF-F-23 | Export der Planung (Excel) und Befüllen des VZE-Tools des Volksschulamts im Original (nur Eingabezellen). | MUSS | VZE-Tool (VSA) | Im Test |
+| STF-F-24 | Hilfe mit LPG, LPVO, VVO; Verweise aus Regeln und Parametern führen zur Bestimmung (Quelle künftig EduKSX-Codex). | SOLL | Hilfe und Gesetze · ST-L11 | Im Test (eigene Kopie bis `codex`) |
+| STF-F-25 | Mehrere Schulen und Schuljahre je Mandant; Planung ins Folgejahr übernehmen (Klassen aufsteigen, Personen, Gefässe). | MUSS | Kopfzeile (Schule, Schuljahr) | Im Test |
 
 ### 5.2 Nicht fachlich
 
 | ID | Anforderung | Priorität | Status |
 | --- | --- | --- | --- |
-| STF-NF-01 | Rollen Schulleitung, Schulverwaltung, Leitung Tagesstrukturen, Mitarbeitende (eigene Umfrage, eigenes Pensum), Administration; Rechte als Matrix (Abschnitt 6). | MUSS | Offen |
-| STF-NF-02 | Anmeldung nach KONZEPT-ANMELDUNG: Passkey für Erwachsene, vor dem Echtbetrieb OIDC mit dem Mandanten der Schule. | MUSS | Offen |
-| STF-NF-03 | Änderungsprotokoll auf Feldebene; Einsichtsprotokoll für Personaldossier und Gespräche. | MUSS | Offen |
-| STF-NF-04 | Gleichzeitiges Arbeiten mit Konflikterkennung (ETag/If-Match, `version`). | MUSS | Offen |
-| STF-NF-05 | Berechnungen (VZE, Pensum, Saldo) serverseitig und deterministisch; gleiche Eingaben → gleiche Ergebnisse wie im Prototyp (Referenztests). | MUSS | Offen |
-| STF-NF-06 | Antwortzeit Übersichten < 1 s bei 100 Personen / 30 Klassen; Berechnung Stellenplan < 300 ms. | SOLL | Offen |
-| STF-NF-07 | Barrierefreiheit WCAG 2.1 AA; CI MarKusSXCH; hell/dunkel. | MUSS | Offen |
-| STF-NF-08 | Datenhaltung in der Schweiz; Mandantentrennung technisch durchgesetzt (Row-Level-Security). | MUSS | Offen |
+| STF-NF-01 | Rollen Schulleitung, Schulverwaltung, Leitung Tagesstrukturen, Mitarbeitende (eigene Umfrage, eigenes Pensum), Administration; Rechte als Matrix (Abschnitt 6). | MUSS | Im Test |
+| STF-NF-02 | Anmeldung nach KONZEPT-ANMELDUNG: Passkey für Erwachsene, vor dem Echtbetrieb OIDC mit dem Mandanten der Schule. | MUSS | In Arbeit (Passwort und zweiter Faktor; Passkey und OIDC fehlen) |
+| STF-NF-03 | Änderungsprotokoll auf Feldebene; Einsichtsprotokoll für Personaldossier und Gespräche. | MUSS | Im Test |
+| STF-NF-04 | Gleichzeitiges Arbeiten mit Konflikterkennung (ETag/If-Match, `version`). | MUSS | Im Test |
+| STF-NF-05 | Berechnungen (VZE, Pensum, Saldo) serverseitig und deterministisch; gleiche Eingaben → gleiche Ergebnisse wie im Prototyp (Referenztests). | MUSS | Im Test |
+| STF-NF-06 | Antwortzeit Übersichten < 1 s bei 100 Personen / 30 Klassen; Berechnung Stellenplan < 300 ms. | SOLL | Im Test (105 Personen, 30 Klassen: Seiten 0.1 bis 0.5 s, Stellenplan 0.15 s) |
+| STF-NF-07 | Barrierefreiheit WCAG 2.1 AA; CI MarKusSXCH; hell/dunkel. | MUSS | Im Test |
+| STF-NF-08 | Datenhaltung in der Schweiz; Mandantentrennung technisch durchgesetzt (Row-Level-Security). | MUSS | In Arbeit (Row-Level-Security fehlt) |
 | STF-NF-09 | Begriffe über EduKSX-Glossary (feste Version mit Prüfsumme). | SOLL | Offen |
 
 ## 6. Umsetzung
@@ -116,6 +116,15 @@ Zentrale Formel (ST-Z1): VZE Berufsauftrag = Schülerzahl × Sozialindex × Korr
 - **Berechnungsregeln:** Semesterfächer zählen halb, Halbklassen verdoppeln die Lektionen der Lehrpersonen, ein Faktor am Einsatz
   geht dem Standard vor.
 - **Folgejahr:** Klassen steigen auf, Personen und Gefässe werden übernommen, Zuteilungen auf Wunsch.
+
+### Stand der Umsetzung (2026-12-24)
+
+- Eine Planung ist eine Zeile in `staffing_plans`: eine Schule in einem Schuljahr. Klassen, Einsätze und Personen hängen daran.
+- Die Ansichten im Abschnitt «Daten» sind Funktionen in `app/Planning/`, nicht Ansichten der Datenbank: eine Quelle für Seiten,
+  API, Freigaben und Tests.
+- Gespräche und Dossiereinträge tragen eine Schule (`school_id`). Nur deren Schulleitung sieht sie, auch wenn die Person an zwei
+  Schulen arbeitet. Das eigene Dossier führt niemand selbst.
+- Das VZE-Tool wird im Browser befüllt. Die Datei verlässt den Rechner nicht.
 
 ### Daten
 
@@ -179,12 +188,12 @@ Ausfallgrund nur als Kategorie. Folgenabschätzung bzw. Vorabkontrolle ist ein f
 | Nr. | Prüfpunkt | Bereich | Status |
 | --- | --- | --- | --- |
 | STF-P-01 | Alle kantonalen Parameter des ersten Schuljahrs mit Originaldokument (Weisung VZE, LPVO, VSV) abgeglichen und mit Quelle hinterlegt. | Fachlich | Offen |
-| STF-P-02 | Referenztests: Stellenplan, Pensen, Ressourcen und Prüfregeln liefern für die Testdaten des Prototyps dieselben Werte. | Tests | Offen |
-| STF-P-03 | VZE-Tool des VSA (aktuelle Version) per Rundreise geprüft: einlesen, leeren, befüllen, neu berechnen, vergleichen. | Fachlich | Offen |
-| STF-P-04 | Freigabe friert den Stand ein; jede Änderung danach wird erkannt und der Schulverwaltung gemeldet. | Tests | Offen |
-| STF-P-05 | Rechte-Matrix getestet: Mitarbeitende sehen nur eigene Daten; Dossier nur mit `staffing:dossier`; Einsichtsprotokoll schreibt jeden Zugriff. | Sicherheit | Offen |
-| STF-P-06 | Aufbewahrungs- und Löschfristen für Personaldossier, Gespräche, Umfragen und Ausfälle festgelegt (Archivgesetz, Personalrecht) und umgesetzt. | Datenschutz | Offen |
-| STF-P-07 | Gesundheitsangaben (Ausfallgrund Krankheit/Unfall) nur als Kategorie, keine Diagnosen; Zugriff eingeschränkt. | Datenschutz | Offen |
+| STF-P-02 | Referenztests: Stellenplan, Pensen, Ressourcen und Prüfregeln liefern für die Testdaten des Prototyps dieselben Werte. | Tests | Im Test |
+| STF-P-03 | VZE-Tool des VSA (aktuelle Version) per Rundreise geprüft: einlesen, leeren, befüllen, neu berechnen, vergleichen. | Fachlich | In Arbeit (Rundreise mit dem Muster geprüft, Original der Schule offen) |
+| STF-P-04 | Freigabe friert den Stand ein; jede Änderung danach wird erkannt und der Schulverwaltung gemeldet. | Tests | Im Test |
+| STF-P-05 | Rechte-Matrix getestet: Mitarbeitende sehen nur eigene Daten; Dossier nur mit `staffing:dossier`; Einsichtsprotokoll schreibt jeden Zugriff. | Sicherheit | Im Test |
+| STF-P-06 | Aufbewahrungs- und Löschfristen für Personaldossier, Gespräche, Umfragen und Ausfälle festgelegt (Archivgesetz, Personalrecht) und umgesetzt. | Datenschutz | In Arbeit (Löschlauf umgesetzt, Fristen ZU PRÜFEN) |
+| STF-P-07 | Gesundheitsangaben (Ausfallgrund Krankheit/Unfall) nur als Kategorie, keine Diagnosen; Zugriff eingeschränkt. | Datenschutz | Im Test |
 | STF-P-08 | Folgejahr-Übernahme mit einer Pilotschule durchgespielt. | Fachlich | Offen |
 | STF-P-09 | Ereignis der Freigabe von `flow` und `time` empfangen und verarbeitet. | Schnittstellen | Offen |
 | STF-P-10 | Pilot mit mindestens einer Sekundarschule über eine vollständige Planungsrunde (Umfrage bis Anstellung). | Abnahme | Offen |
@@ -196,15 +205,15 @@ Gemeinsame Prüfpunkte aller Module:
 | G-01 | Datenschutz-Folgenabschätzung bzw. Vorabkontrolle nach IDG Kanton Zürich geprüft; Verzeichnis der Bearbeitungstätigkeiten nachgeführt. | Datenschutz | Offen |
 | G-02 | ISDS-Konzept (Schutzbedarf, Massnahmen) erstellt; Personendaten nur so viele wie nötig (Datenminimierung). | Datenschutz | Offen |
 | G-03 | Datenhaltung und Sicherungen in der Schweiz; Auftragsbearbeitungsvertrag mit dem Betreiber. | Datenschutz | Offen |
-| G-04 | Aufbewahrungs- und Löschfristen je Tabelle festgelegt (Archivgesetz, Personalrecht), Löschung bzw. Anonymisierung automatisiert. | Datenschutz | Offen |
-| G-05 | Anmeldung nach KONZEPT-ANMELDUNG umgesetzt: Passkey für Erwachsene (AN13), vor dem Echtbetrieb OIDC mit dem Mandanten der Schule (AN12), Ident als weiterer Anbieter; zwei Notfallkonten. | Sicherheit | Offen |
+| G-04 | Aufbewahrungs- und Löschfristen je Tabelle festgelegt (Archivgesetz, Personalrecht), Löschung bzw. Anonymisierung automatisiert. | Datenschutz | In Arbeit |
+| G-05 | Anmeldung nach KONZEPT-ANMELDUNG umgesetzt: Passkey für Erwachsene (AN13), vor dem Echtbetrieb OIDC mit dem Mandanten der Schule (AN12), Ident als weiterer Anbieter; zwei Notfallkonten. | Sicherheit | In Arbeit |
 | G-06 | Mandantentrennung technisch durchgesetzt (Row-Level-Security o. ä.) und mit Tests über zwei Mandanten belegt. | Sicherheit | Offen |
-| G-07 | Rechte-Matrix umgesetzt und je Rolle automatisiert getestet (positiv und negativ). | Sicherheit | Offen |
-| G-08 | Änderungsprotokoll (wer, wann, alt/neu) für alle fachlichen Tabellen; Protokolle manipulationssicher und mit Frist. | Sicherheit | Offen |
+| G-07 | Rechte-Matrix umgesetzt und je Rolle automatisiert getestet (positiv und negativ). | Sicherheit | Im Test |
+| G-08 | Änderungsprotokoll (wer, wann, alt/neu) für alle fachlichen Tabellen; Protokolle manipulationssicher und mit Frist. | Sicherheit | Im Test |
 | G-09 | Sicherheitsprüfung (OWASP ASVS Stufe 2, Penetrationstest) ohne offene hohe Befunde; CodeQL und Abhängigkeitsprüfung grün. | Sicherheit | Offen |
-| G-10 | OpenAPI-Beschreibung vollständig, Konformitätstests gegen die laufende API grün (Fehlerformat, ETag/If-Match, Seiten). | Schnittstellen | Offen |
-| G-11 | Ereignisse an andere Module beschrieben, mit Wiederholung bei Ausfall und Idempotenz. | Schnittstellen | Offen |
-| G-12 | Barrierefreiheit WCAG 2.1 AA geprüft (Tastatur, Screenreader, Kontrast, Status nicht nur über Farbe). | Bedienung | Offen |
+| G-10 | OpenAPI-Beschreibung vollständig, Konformitätstests gegen die laufende API grün (Fehlerformat, ETag/If-Match, Seiten). | Schnittstellen | Im Test |
+| G-11 | Ereignisse an andere Module beschrieben, mit Wiederholung bei Ausfall und Idempotenz. | Schnittstellen | In Arbeit |
+| G-12 | Barrierefreiheit WCAG 2.1 AA geprüft (Tastatur, Screenreader, Kontrast, Status nicht nur über Farbe). | Bedienung | In Arbeit (axe ohne Befund, Screenreader offen) |
 | G-13 | Auftritt nach CI MarKusSXCH; keine Fremd-/Herstellernamen; Begriffe über EduKSX-Glossary. | Bedienung | Offen |
 | G-14 | Sicherung und Wiederherstellung getestet; RTO/RPO dokumentiert und eingehalten. | Betrieb | Offen |
 | G-15 | Überwachung (Verfügbarkeit, Fehler, Laufzeiten) ohne Personendaten in Protokollen; Betriebshandbuch vorhanden. | Betrieb | Offen |
@@ -242,5 +251,6 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 
 ## 10. Verlauf
 
+- 2026-12-24: Modul umgesetzt (Auftrag im Chat), Status je Anforderung nachgeführt. SF7 bis SF9 warten auf den Entscheid.
 - 2026-12-24: Aus EduKSX-Planner in dieses eigene Repository verschoben (Entscheid von Markus); SF5 ersetzt.
 - 2026-12-24: Konzeptentwurf aus Prototyp 0.2.3, Pflichtenheft, Anforderungen und Chats zusammengeführt; SF5 per Kachel entschieden.

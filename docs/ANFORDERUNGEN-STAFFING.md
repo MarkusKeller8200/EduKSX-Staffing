@@ -5,7 +5,8 @@ Stand: 2026-12-24 · Modul `staffing`, Repo EduKSX-Staffing · Status: **ENTWURF
 Gehört zu [KONZEPT-STAFFING.md](KONZEPT-STAFFING.md) und stammt aus dem Prototyp (Fassung vom 16.11.2026,
 [Original](https://github.com/MarkusKeller8200/EduKSX-Prototyp/blob/68d93d22215ca56be4c53d2a5ce634650fb8dbab/prototypen/einsatzplanung/ANFORDERUNGEN.md)). Angepasst sind nur Anmeldung und Herkunft der Stammdaten nach
 EduKSX-Architektur sowie die Nummern der Abschnitte 2.1 bis 2.4. Die Spalte «Prototyp» zeigt, ob der Punkt im Klickprototyp zu
-sehen ist (✓ bedienbar, ◐ angedeutet, – nicht enthalten). Umsetzung im Modul: alle Punkte **Offen**. Die kantonalen Werte sind
+sehen ist (✓ bedienbar, ◐ angedeutet, – nicht enthalten). Umsetzung im Modul: **Im Test**, ausser den Punkten in
+Abschnitt 19 (**Offen**). Die kantonalen Werte sind
 vor dem Einsatz mit den Originaldokumenten zu prüfen.
 
 ## 1. Grundprinzip
@@ -286,3 +287,21 @@ Farbcodes oder Symbolleisten.
 | ST-P8 | **Übersicht Klasse – Fach – Lehrperson:** Matrix aller Klassen und Fächer mit Kürzeln, Kennzeichnung Klassenlehrperson dieser bzw. einer anderen Klasse (Symbol und Fläche, nicht nur Farbe), Lektionendifferenz je Klasse; weitere Lektionen nach Kategorie; CSV-Export. | BESCHLOSSEN |
 | ST-P9 | **Ressourcen in VZE:** Gesamtsumme, kantonale und kommunale Anstellungen sowie jede Ressource mit Soll, Ist und Differenz in VZE; Abweichung des Beschäftigungsgrads gegenüber dem WL-Richtwert. | BESCHLOSSEN |
 | ST-P10 | **Betreuung und Klassenassistenz** als Anstellungen in % oder WStd; die Planung Tagesstrukturen zeigt Soll aus den Angeboten und Ist aus diesen Anstellungen. | BESCHLOSSEN |
+
+## 19. Noch nicht umgesetzt
+
+| Punkte | Was fehlt | Status |
+|---|---|---|
+| ST-Z2, ST-Z3, ST-Z13, ST-P4 | Werte mit den Originaldokumenten abgleichen; in der Anwendung als «ungeprüft» markiert | Offen |
+| ST-Z10 | Kredit bei Zunahme der Schülerzahl, Stellenpool-Gesuch | Offen |
+| ST-Z26 | weitere Blätter des VZE-Tools, Import daraus; Klassen von Kindergarten und Primarstufe im VZE-Tool | Offen |
+| ST-E6 | Mehrferien als Ressource | Offen |
+| ST-F7, ST-G3 | Ablauf in EduKSX-Flow, Soll für EduKSX-Time | Offen |
+| ST-G2 | Pensenübersicht als PDF, Präsenzlisten; Excel mit sechs Blättern ist da | Offen |
+| ST-H5, ST-H6 | eigene Fragen je Schule, Sperrzeiten an den Stundenplan | Offen |
+| ST-I4, ST-J4 | Formulare und Unterschrift über EduKSX-Sign | Offen |
+| ST-J6, ST-J7 | Vorschläge für Stellvertretungen, Meldung über EduKSX-Connectors | Offen |
+| ST-K6 | Berechnung mit Betreuungsleitungen abstimmen | Offen |
+| ST-L2 | Rechte je Schule anpassen (SF9) | Offen |
+| ST-L3, ST-L7, ST-L8 | Passkey und OIDC, Hosting, Sicherung mit RTO und RPO | Offen |
+| ST-L10 | Abkürzungen über EduKSX-Glossary | Offen |
