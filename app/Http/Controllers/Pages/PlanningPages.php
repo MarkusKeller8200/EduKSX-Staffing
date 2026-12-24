@@ -51,7 +51,7 @@ class PlanningPages extends PageController
 
     public function vzeTool(): Response
     {
-        return $this->planPage('planung/vze-tool', [], fn (PlanContext $context): array => ['vze' => VzeTool::data($this->view($context))]);
+        return $this->planPage('planung/vze-tool', [], fn (PlanContext $context): array => ['vze' => VzeTool::data($this->view($context)), 'classes' => $context->rows('classes')]);
     }
 
     public function classes(): Response

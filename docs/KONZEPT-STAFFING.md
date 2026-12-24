@@ -88,7 +88,7 @@ Zentrale Formel (ST-Z1): VZE Berufsauftrag = Schülerzahl × Sozialindex × Korr
 | STF-F-19 | Gespräche (Probezeit, MAB, Unterrichtsbesuch …) planen, Formular vorbereiten, dokumentieren, für die Person freigeben. | SOLL | Personaldossier | Im Test |
 | STF-F-20 | Personaldossier mit Kategorien und Vorlagen; Dokumente in der Ablage, im Dossier nur Verweis. | SOLL | Personaldossier | Im Test |
 | STF-F-21 | Tagesstrukturen: Angebote je Wochentag mit Zeiten und Anmeldungen, Bedarf nach Betreuungsschlüssel und Mindestbesetzung, Freigabe. | KANN | Tagesstrukturen · ST-K* | Im Test |
-| STF-F-22 | Jahresablauf mit Fristen; Fristen erscheinen als Termine in `planner`, Abläufe laufen in `flow`. | SOLL | Abläufe | In Arbeit (`planner` und `flow` fehlen) |
+| STF-F-22 | Jahresablauf mit Fristen; Fristen erscheinen als Termine in `planner`, Abläufe laufen in `flow`. | SOLL | Abläufe | In Arbeit (`planner` im Test, `flow` fehlt) |
 | STF-F-23 | Export der Planung (Excel) und Befüllen des VZE-Tools des Volksschulamts im Original (nur Eingabezellen). | MUSS | VZE-Tool (VSA) | Im Test |
 | STF-F-24 | Hilfe mit LPG, LPVO, VVO; Verweise aus Regeln und Parametern führen zur Bestimmung (Quelle künftig EduKSX-Codex). | SOLL | Hilfe und Gesetze · ST-L11 | Im Test (eigene Kopie bis `codex`) |
 | STF-F-25 | Mehrere Schulen und Schuljahre je Mandant; Planung ins Folgejahr übernehmen (Klassen aufsteigen, Personen, Gefässe). | MUSS | Kopfzeile (Schule, Schuljahr) | Im Test |
@@ -135,7 +135,7 @@ Zentrale Formel (ST-Z1): VZE Berufsauftrag = Schülerzahl × Sozialindex × Korr
 | Unterricht | `classes`, `class_teachers`, `assignments`, `assignment_allocations`, `resources` | ein Einsatz = ein Gefäss der Planung |
 | Berufsauftrag | `job_duties`, `job_duty_participants` | Stunden je Person berechnet |
 | Freigaben | `releases` (Stand als JSON eingefroren), `planning_events` | Vergleich Stand ↔ aktuell |
-| Umfrage, Stellvertretung | `workload_surveys`, `absences`, `absence_reports`, `mid_year_changes` | |
+| Umfrage, Stellvertretung | `workload_surveys`, `survey_questions`, `workload_survey_answers`, `absences`, `absence_reports`, `mid_year_changes` | |
 | Dossier | `staff_reviews`, `dossier_categories`, `dossier_templates`, `dossier_entries` | besonders schützenswert, Einsichtsprotokoll |
 | Tagesstrukturen | `care_offerings` | |
 | Ansichten | `staff_member_totals`, `resource_usages`, `assignment_open_amounts` | Grundlage für Übersichten |
@@ -250,6 +250,9 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 
 ## 10. Verlauf
 
+- 2026-12-24: Offene Issues umgesetzt (Auftrag im Chat): Kredit bei Zunahme (ST-Z10), eigene Fragen (ST-H5), Vorschläge für
+  Stellvertretungen (ST-J6), VZE-Tool für Kindergarten und Primarstufe mit Übernahme (ST-Z26 teilweise), Fristen an `planner`,
+  Soll-Arbeitszeit in der API (ST-G3).
 - 2026-12-24: SF7 bis SF9 per Kachel entschieden, wie umgesetzt.
 - 2026-12-24: Modul umgesetzt (Auftrag im Chat), Status je Anforderung nachgeführt.
 - 2026-12-24: Aus EduKSX-Planner in dieses eigene Repository verschoben (Entscheid von Markus); SF5 ersetzt.

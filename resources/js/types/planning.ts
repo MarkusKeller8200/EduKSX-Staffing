@@ -15,6 +15,14 @@ export type Staffing = Record<
     number
 >;
 
+/** Veränderung der Schülerzahl nach dem Stichtag (ST-Z10). */
+export type Growth = {
+    students: number;
+    fte: number;
+    lessons: number;
+    is_credit: boolean;
+};
+
 export type ResourceUsage = {
     resource_id: string;
     code: string;

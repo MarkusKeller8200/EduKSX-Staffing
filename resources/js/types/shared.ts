@@ -40,6 +40,7 @@ export type PlanRecord = Row & {
     school_id: string;
     school_year_id: string;
     student_count: number;
+    updated_student_count: number | null;
     social_index: number;
     gsl_first_year_count: number;
     gsl_following_year_count: number;

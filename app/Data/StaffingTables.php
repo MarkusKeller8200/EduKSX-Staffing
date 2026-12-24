@@ -152,6 +152,7 @@ final class StaffingTables
                 'school_id' => [self::I, 'Schule'],
                 'school_year_id' => [self::I, 'Schuljahr'],
                 'student_count' => [self::I, 'Schülerzahl', 'Stichtag 15. September'],
+                'updated_student_count' => [self::I, 'Neue Schülerzahl', 'nach dem Stichtag; leer = unverändert'],
                 'social_index' => [self::I, 'Sozialindex', 'Mittel der drei Vorjahre'],
                 'gsl_first_year_count' => [self::I, 'DaZ 1. Jahr', 'Anzahl Schüler:innen'],
                 'gsl_following_year_count' => [self::I, 'DaZ Folgejahre', 'Anzahl Schüler:innen'],
@@ -160,7 +161,7 @@ final class StaffingTables
                 'is_budget_locked' => [self::I, 'Budget gesperrt', 'Sperre der Schulverwaltung'],
                 'is_care_released' => [self::I, 'Betreuung freigegeben', 'Freigabe der Tagesstrukturen'],
             ]],
-            'deadlines' => ['kind' => TableKind::Organization, 'table' => ['Frist', 'Termine im Jahresablauf der Planung', 'als Termine für EduKSX-Planner vorgesehen'], 'columns' => [
+            'deadlines' => ['kind' => TableKind::Organization, 'table' => ['Frist', 'Termine im Jahresablauf der Planung', 'als Termine in EduKSX-Planner, sofern angebunden'], 'columns' => [
                 'school_year_id' => [self::I, 'Schuljahr', 'Planung für dieses Schuljahr'],
                 'due_on' => [self::I, 'Datum', 'Frist'],
                 'title' => [self::I, 'Titel'],
@@ -319,6 +320,17 @@ final class StaffingTables
                 'reminded_at' => [self::I, 'Erinnert am'],
                 'submitted_at' => [self::I, 'Eingereicht am'],
             ]],
+            'survey_questions' => ['kind' => TableKind::Organization, 'table' => ['Eigene Frage', 'Frage der Schule in der Pensenumfrage', 'keine Fragen zu Gesundheit, Familie, Religion oder Politik'], 'columns' => [
+                'staffing_plan_id' => [self::I, 'Planung', 'Schule und Schuljahr'],
+                'question' => [self::I, 'Frage', 'keine Fragen zu Gesundheit, Familie, Religion oder Politik'],
+                'sort_order' => [self::I, 'Reihenfolge'],
+                'is_active' => [self::I, 'Aktiv', 'erscheint in der Umfrage'],
+            ]],
+            'workload_survey_answers' => ['kind' => TableKind::Organization, 'table' => ['Antwort', 'Antwort auf eine eigene Frage der Schule', 'ausgefüllt von der Person'], 'columns' => [
+                'workload_survey_id' => [self::I, 'Umfrage', 'Verweis'],
+                'survey_question_id' => [self::I, 'Frage', 'Verweis'],
+                'answer' => [self::P, 'Antwort'],
+            ]],
             'absences' => ['kind' => TableKind::Organization, 'table' => ['Ausfall', 'Abwesenheit mit Stellvertretung', 'Grund nur als Kategorie'], 'columns' => [
                 'staff_member_id' => [self::P, 'Person', 'abwesend'],
                 'reason' => [self::S, 'Grund', 'nur Kategorie, keine Diagnose', AbsenceReason::class],
@@ -440,7 +452,7 @@ final class StaffingTables
         return [
             'planning' => ['purpose' => 'Stellen, Klassen und Einsätze planen, Pensum und Berufsauftrag berechnen', 'basis' => $law, 'scope' => 'Mitarbeitende der Schulen; Klassen ohne Namen', 'subjects' => 'Mitarbeitende', 'recipients' => 'Schulleitung der Schule, Schulverwaltung, eigene Person', 'retention' => $years, 'tables' => ['schools', 'school_years', 'planning_parameters', 'planning_parameter_age_bands', 'subjects', 'lesson_tables', 'lesson_table_subjects', 'staffing_plans', 'staffing_plan_coordinations', 'deadlines', 'staff_members', 'staff_member_subjects', 'classes', 'class_teachers', 'resources', 'assignments', 'assignment_allocations', 'job_duties', 'job_duty_participants', 'mid_year_changes', 'care_offerings'], 'operations' => ['erfassen', 'berechnen', 'exportieren', 'löschen']],
             'release' => ['purpose' => 'Pensen freigeben und anstellen', 'basis' => $law, 'scope' => 'Mitarbeitende mit freigegebenem Pensum', 'subjects' => 'Mitarbeitende', 'recipients' => 'Schulleitung, Schulverwaltung', 'retention' => $years, 'tables' => ['releases', 'planning_events'], 'operations' => ['freigeben', 'vergleichen', 'anstellen', 'löschen']],
-            'survey' => ['purpose' => 'Wünsche zum Pensum erheben', 'basis' => $law, 'scope' => 'eingeladene Mitarbeitende', 'subjects' => 'Mitarbeitende', 'recipients' => 'eigene Person, Schulleitung', 'retention' => config('staffing.retention.survey_years').' Jahre nach Ende des Schuljahrs (ZU PRÜFEN)', 'tables' => ['workload_surveys'], 'operations' => ['befragen', 'übernehmen', 'löschen']],
+            'survey' => ['purpose' => 'Wünsche zum Pensum erheben', 'basis' => $law, 'scope' => 'eingeladene Mitarbeitende', 'subjects' => 'Mitarbeitende', 'recipients' => 'eigene Person, Schulleitung', 'retention' => config('staffing.retention.survey_years').' Jahre nach Ende des Schuljahrs (ZU PRÜFEN)', 'tables' => ['workload_surveys', 'workload_survey_answers', 'survey_questions'], 'operations' => ['befragen', 'übernehmen', 'löschen']],
             'substitution' => ['purpose' => 'Ausfälle vertreten und dem Kanton melden', 'basis' => $law, 'scope' => 'Ausfälle mit Kategorie, nie eine Diagnose', 'subjects' => 'Mitarbeitende', 'recipients' => 'Schulleitung, Schulverwaltung', 'retention' => config('staffing.retention.absence_years').' Jahre nach Ende des Ausfalls (ZU PRÜFEN)', 'tables' => ['absences', 'absence_reports'], 'operations' => ['erfassen', 'melden', 'löschen']],
             'dossier' => ['purpose' => 'Personalführung: Gespräche und Personaldossier', 'basis' => $law, 'scope' => 'Angaben zu Dokumenten und Gesprächen', 'subjects' => 'Mitarbeitende', 'recipients' => 'Schulleitung der Schule; Schulverwaltung nur Anstellung und Freigegebenes; eigene Person nur Freigegebenes', 'retention' => 'je Kategorie, sonst '.config('staffing.retention.dossier_years').' Jahre (ZU PRÜFEN)', 'tables' => ['staff_reviews', 'dossier_categories', 'dossier_templates', 'dossier_entries'], 'operations' => ['erfassen', 'einsehen mit Protokoll', 'freigeben', 'löschen']],
             'access' => ['purpose' => 'Anmelden und Rechte', 'basis' => 'Informationssicherheit nach IDG', 'scope' => 'alle Konten', 'subjects' => 'Mitarbeitende', 'recipients' => 'Administration', 'retention' => config('staffing.retention.trash_days').' Tage nach der Sperre, sobald Planung und Dossier gelöscht sind', 'tables' => ['organizations', 'users', 'school_assignments', 'auth_passkeys'], 'operations' => ['anmelden', 'berechtigen', 'sperren']],

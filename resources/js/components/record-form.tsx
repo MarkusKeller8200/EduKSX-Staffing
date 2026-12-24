@@ -39,6 +39,7 @@ const LISTS: Record<string, { title: string; add: string }> = {
     allocations: { title: 'Zuteilung', add: 'Person' },
     participants: { title: 'Teilnahme', add: 'Person' },
     reports: { title: 'Gehaltene Lektionen', add: 'Tag' },
+    answers: { title: 'Antworten auf eigene Fragen', add: 'Antwort' },
 };
 
 export function useForm(resource: string): FormSpec | null {

@@ -22,6 +22,7 @@ class OwnPages extends PageController
         return Inertia::render('meine/umfrage', [
             'survey' => $survey !== null ? $definition->present($survey) : null,
             'for' => $survey !== null ? ['school' => $survey->staffMember->staffingPlan->school->name, 'school_year' => $survey->staffMember->staffingPlan->schoolYear->name] : null,
+            'questions' => $survey !== null ? Surveys::questions($survey) : [],
             'fields' => array_intersect_key($definition->form(), array_flip(Surveys::OWN_FIELDS)),
         ]);
     }

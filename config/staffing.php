@@ -26,6 +26,12 @@ return [
         'outbox_days' => 30,
     ],
 
+    // Fristen als Termine in EduKSX-Planner (STF-F-22): Adresse und Token eines Servicekontos mit «planner:deadlines.write»
+    'planner' => [
+        'url' => env('PLANNER_URL'),
+        'token' => env('PLANNER_TOKEN'),
+    ],
+
     /*
     | Abkürzungen aus EduKSX-Glossary (ST-L10, STF-NF-09): feste Version mit Prüfsumme (SRI). Das Script sucht nur im
     | Browser und nur in Erklärungen (data-glossary), nie in Tabellen und Eingaben; es sendet keine Inhalte und setzt keine

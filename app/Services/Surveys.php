@@ -5,9 +5,11 @@ namespace App\Services;
 use App\Enums\SurveyStatus;
 use App\Models\StaffingPlan;
 use App\Models\StaffMember;
+use App\Models\SurveyQuestion;
 use App\Models\WorkloadSurvey;
 use EduKSX\Core\Problem\ProblemException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 /** Pensenumfrage (STF-F-16): einladen, erinnern, einreichen, übernehmen. */
 final class Surveys
@@ -47,7 +49,57 @@ final class Surveys
     public static function save(WorkloadSurvey $survey, array $answers): void
     {
         self::requireOpen($survey);
-        $survey->update([...array_intersect_key($answers, array_flip(self::OWN_FIELDS)), 'status' => SurveyStatus::InProgress]);
+        DB::transaction(function () use ($survey, $answers): void {
+            $survey->update([...array_intersect_key($answers, array_flip(self::OWN_FIELDS)), 'status' => SurveyStatus::InProgress]);
+            if (self::saveAnswers($survey, $answers['answers'] ?? []) && ! $survey->wasChanged()) {
+                // Geänderte Antworten sind ein neuer Stand der Umfrage (ETag)
+                $survey->forceFill(['lock_version' => $survey->lock_version + 1])->saveQuietly();
+            }
+            $survey->load('answers');
+        });
+    }
+
+    /**
+     * Fragen der Schule zu dieser Umfrage (ST-H5): alle aktiven, dazu abgeschaltete mit einer Antwort.
+     *
+     * @return list<array{id: string, question: string, is_active: bool}>
+     */
+    public static function questions(WorkloadSurvey $survey): array
+    {
+        $answered = $survey->answers->pluck('survey_question_id')->all();
+
+        return array_values(SurveyQuestion::query()->where('staffing_plan_id', $survey->staffMember->staffing_plan_id)->orderBy('sort_order')->orderBy('created_at')->orderBy('id')->get()
+            ->filter(fn (SurveyQuestion $question): bool => $question->is_active || in_array($question->id, $answered, true))
+            ->map(fn (SurveyQuestion $question): array => $question->only(['id', 'question', 'is_active']))->all());
+    }
+
+    /**
+     * Eigene Antworten ersetzen; eine leere Antwort entfernt die bisherige.
+     *
+     * @param  list<array{survey_question_id: string, answer: string|null}>  $answers
+     */
+    private static function saveAnswers(WorkloadSurvey $survey, array $answers): bool
+    {
+        $allowed = array_column(array_filter(self::questions($survey), fn (array $question): bool => $question['is_active']), 'id');
+        $hasChanged = false;
+        foreach ($answers as $i => $row) {
+            if (! in_array($row['survey_question_id'], $allowed, true)) {
+                throw ValidationException::withMessages(["answers.{$i}.survey_question_id" => 'Diese Frage gibt es in Ihrer Umfrage nicht.']);
+            }
+            $current = $survey->answers->firstWhere('survey_question_id', $row['survey_question_id']);
+            $text = trim((string) $row['answer']);
+            if ($text === '') {
+                $hasChanged = $current?->delete() === true || $hasChanged;
+            } elseif ($current === null) {
+                $survey->answers()->create(['survey_question_id' => $row['survey_question_id'], 'answer' => $text]);
+                $hasChanged = true;
+            } else {
+                $current->fill(['answer' => $text])->save();
+                $hasChanged = $current->wasChanged() || $hasChanged;
+            }
+        }
+
+        return $hasChanged;
     }
 
     public static function submit(WorkloadSurvey $survey): void

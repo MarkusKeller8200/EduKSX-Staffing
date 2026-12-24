@@ -18,6 +18,7 @@ use App\Models\SchoolYear;
 use App\Models\StaffingPlan;
 use App\Models\StaffMember;
 use App\Models\StaffReview;
+use App\Models\SurveyQuestion;
 use App\Models\User;
 use App\Models\WorkloadSurvey;
 use EduKSX\Core\Auth\Passkeys;
@@ -136,7 +137,7 @@ class PruneExpired extends Command
                 $this->purge(WorkloadSurvey::query()->whereIn('staff_member_id', $members));
                 $this->purge(Absence::withTrashed()->where(fn ($query) => $query->whereIn('staff_member_id', $members)->orWhereIn('substitute_id', $members)));
                 $this->purge(Release::query()->whereIn('staff_member_id', $members));
-                foreach ([MidYearChange::withTrashed(), Assignment::withTrashed(), JobDuty::withTrashed(), SchoolClass::withTrashed(), PlanResource::query(), CareOffering::query()] as $query) {
+                foreach ([MidYearChange::withTrashed(), Assignment::withTrashed(), JobDuty::withTrashed(), SchoolClass::withTrashed(), PlanResource::query(), CareOffering::query(), SurveyQuestion::query()] as $query) {
                     $this->purge($query->where('staffing_plan_id', $plan->id));
                 }
                 $plan->coordinations()->delete();

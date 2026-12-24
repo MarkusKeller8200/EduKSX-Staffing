@@ -150,6 +150,7 @@ final class PlanContext
         }
         $label = match ($slug) {
             'classes' => 'code',
+            'survey-questions' => 'question',
             default => 'name',
         };
 

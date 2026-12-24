@@ -59,6 +59,10 @@ docker compose exec app php artisan staffing:admin-anlegen
 Der letzte Befehl gibt einen Link aus, unter dem die Administration ihr Passwort setzt. Weitere Konten entstehen in der
 Anwendung unter «Konten». `docker/.env` und `docker/secrets/` sind von Git und vom Image ausgeschlossen.
 
+Fristen erscheinen als Termine in EduKSX-Planner, wenn `PLANNER_URL` und `PLANNER_TOKEN` gesetzt sind. Das Token gehört zu einem
+Servicekonto in EduKSX-Planner mit dem Recht «Fristen eines anderen Moduls melden» (`planner:deadlines.write`). Gemeldet wird bei jeder
+Änderung und einmal täglich, von Hand mit `php artisan staffing:fristen-melden`.
+
 Passkeys gelten für den Host von `APP_URL`. Ändert er sich, richten alle ihre Passkeys neu ein; Passwort und Code gelten weiter.
 
 **Aktualisieren:** neuen Stand holen, sichern, `docker compose up -d --build`. Die Migrationen laufen beim Start.

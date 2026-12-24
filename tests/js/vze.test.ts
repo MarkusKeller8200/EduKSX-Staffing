@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { analyse, fill, plan } from '../../resources/js/vze/vze-tool.ts';
+import {
+    analyse,
+    fill,
+    matchClasses,
+    plan,
+    readClasses,
+} from '../../resources/js/vze/vze-tool.ts';
 import type { VzeData } from '../../resources/js/vze/vze-tool.ts';
 import { XlsxTemplate } from '../../resources/js/vze/xlsx-template.ts';
 import { workbook, zip } from './workbook.ts';
@@ -162,5 +168,78 @@ void test('andere Dateien werden mit klarem Grund abgelehnt', async () => {
     await assert.rejects(
         analyse(await XlsxTemplate.open(workbook({ Tabelle1: {} }))),
         /kein VZE-Tool/,
+    );
+});
+
+void test('Kindergarten und Primarstufe: Schülerzahl je Jahrgang, Korrektur von Hand', () => {
+    const unit = { index: 1, name: 'Prim', label: UNIT, sheet: UNIT };
+    const row = { ...DATA.classes[0], track: null };
+    const at = (level: VzeData['school_level'], grade: number) =>
+        plan('VSA 2.19', unit, {
+            ...DATA,
+            school_level: level,
+            classes: [{ ...row, code: 'X', grade }],
+        });
+    for (const [level, grade, ref] of [
+        ['kindergarten', 1, 'F27'],
+        ['kindergarten', 2, 'G27'],
+        ['primary', 1, 'H27'],
+        ['primary', 6, 'M27'],
+    ] as const) {
+        const { cells, notes } = at(level, grade);
+        assert.deepEqual(
+            cells.filter((x) => x.value === 22).map((x) => x.ref),
+            [ref],
+        );
+        assert.equal(
+            cells.some((x) => x.ref === 'Y27'),
+            false,
+        );
+        assert.match(notes[0], /noch nicht mit dem Original/);
+        assert.match(notes[1], /von Hand/);
+    }
+    assert.match(at('primary', 7).notes.join(' '), /keine Spalte/);
+});
+
+void test('ausgefülltes VZE-Tool: Klassen lesen und zuordnen', async () => {
+    const book = await XlsxTemplate.open(
+        template({
+            D27: { open: true, value: 'Lea & Jonas <Muster>' },
+            N27: { open: true, value: 24 },
+            D28: { open: true, value: 'Unbekannt' },
+            Q28: { open: true, value: 19 },
+            D29: { open: true, value: 'Doppelt' },
+            T29: { open: true, value: 10 },
+            U29: { open: true, value: 8 },
+            D30: { open: true, value: 'ohne Zahl' },
+        }),
+    );
+    const { version, units } = await analyse(book);
+    const found = await readClasses(book, version, units[0]);
+    assert.deepEqual(
+        found.map((x) => [x.row, x.grades.map((g) => g.key), x.student_count]),
+        [
+            [27, ['1A'], 24],
+            [28, ['2A'], 19],
+            [29, ['3A', '3B'], 18],
+        ],
+    );
+    const row = DATA.classes[0];
+    const classes = [
+        row,
+        { ...row, code: '2A', grade: 2, teachers: 'Anna' },
+        { ...row, code: '3A', grade: 3, teachers: 'Ben' },
+    ];
+    // gemischte Klasse und mehrdeutige Jahrgänge ordnet die Person selbst zu
+    assert.deepEqual(matchClasses(found, { ...DATA, classes }), {
+        27: '1A',
+        28: '2A',
+    });
+    assert.deepEqual(
+        matchClasses(found, {
+            ...DATA,
+            classes: [...classes, { ...classes[1], code: '2Ab' }],
+        }),
+        { 27: '1A' },
     );
 });
