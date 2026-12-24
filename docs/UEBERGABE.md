@@ -12,8 +12,9 @@ danach wird er geschlossen.
 **Stand Code und CI**
 
 - `main` enthält das ganze Modul (#11).
-- Das Secret `BLUEPRINT_ADMIN_TOKEN` fehlt noch: Labels, Schutz von `main`, Umgebungen und GitHub Pages sind darum nicht
-  eingerichtet, «pages» schlägt fehl (#12).
+- Blueprint 0.17.0-beta.1 ist angewendet, samt Labels und Meilensteinen (Admin-Issue #17).
+- Das Secret `BLUEPRINT_ADMIN_TOKEN` fehlt noch: Themen, Schutz von `main`, Umgebungen, Merge-Regeln und GitHub Pages
+  sind darum nicht eingerichtet, «pages» schlägt fehl (#12).
 - Noch kein Release. Das erste (0.1.0) nur auf ausdrückliche Freigabe.
 - Prüfen: `composer ci:check` und `npm test`, je etwa eine Minute.
 
