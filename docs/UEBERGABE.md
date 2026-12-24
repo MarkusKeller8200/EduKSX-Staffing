@@ -21,7 +21,7 @@ danach wird er geschlossen.
 
 **Offene Issues und ihr Status**
 
-Siehe [PROJEKTSTAND.md](PROJEKTSTAND.md) › «Offen bzw. geplant». #3 bis #10 stehen auf `triage` (**nicht umgesetzt**, erst nach
+Siehe [PROJEKTSTAND.md](PROJEKTSTAND.md) › «Offen bzw. geplant». #3, #5 bis #10 und #19 stehen auf `triage` (**nicht umgesetzt**, erst nach
 Freigabe).
 
 **Abgelegte Dateien aus Chats:** keine
@@ -52,7 +52,7 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
 - Blueprint angewendet, Konzept umgesetzt, Docker und Skript fürs lokale Deployment.
 - Unabhängige Datenschutzprüfung: 17 Befunde, davon 4 blockierend und behoben; Nachprüfung mit 4 weiteren, 3 behoben (#5).
-- Offen: #3 bis #10.
+- Offen: #3, #5 bis #10, #19 (Dependabot #13 und #15 schlagen fehl).
 
 ## Entscheide
 
