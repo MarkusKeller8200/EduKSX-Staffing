@@ -39,9 +39,10 @@ Kantons Zürich, für die Anmeldung die Informationssicherheit nach IDG (beides 
 | Empfänger | Zweck | Daten | Grundlage | Status |
 |---|---|---|---|---|
 | Volksschulamt | VZE-Tool, durch die Schule selbst eingereicht | Klassen, Stellen, Namen der Klassenlehrpersonen soweit das Tool sie verlangt | LPVO (ZU PRÜFEN) | Im Test |
+| EduKSX-Glossary, nur wenn eingeschaltet | Abkürzungen erklären | IP-Adresse und Herkunft, keine Inhalte | ZU PRÜFEN | Offen |
 | Betreiber des Servers | Betrieb, Sicherung | alle, verschlüsselt übertragen | Vertrag | Offen |
 
-Weitere Empfänger gibt es nicht. Die Anwendung lädt nichts von fremden Servern.
+Weitere Empfänger gibt es nicht.
 
 ## 4. Massnahmen
 

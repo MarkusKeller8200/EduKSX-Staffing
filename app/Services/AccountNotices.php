@@ -9,11 +9,11 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Meldung an die Person, wenn jemand anderes ihr Konto geändert hat (Auflage 12). Das Modul versendet keine Mails, darum
- * steht sie 30 Tage auf der Übersicht und unter «Konto» und lässt sich nicht wegklicken.
+ * steht sie 90 Tage (auch über die Sommerferien) auf der Übersicht und unter «Konto» und lässt sich nicht wegklicken.
  */
 final class AccountNotices
 {
-    private const DAYS = 30;
+    private const DAYS = 90;
 
     private const TEXTS = [
         'account.email_changed' => 'Die E-Mail für die Anmeldung wurde geändert.',

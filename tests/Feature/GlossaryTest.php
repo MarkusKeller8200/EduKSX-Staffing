@@ -20,6 +20,14 @@ final class GlossaryTest extends TestCase
         $this->assertStringNotContainsString('glossary.eduksx.ch', (string) $this->get('/anmelden')->assertOk()->getContent());
     }
 
+    public function test_wechsel_zur_anmeldung_laedt_neu(): void
+    {
+        config(['staffing.glossary.enabled' => true]);
+        $this->withoutVite()->withHeaders(['X-Inertia' => 'true']);
+        $this->get('/anmelden', ['Referer' => url('/hilfe')])->assertStatus(409)->assertHeader('X-Inertia-Location', url('/anmelden'));
+        $this->assertStringNotContainsString('glossary.eduksx.ch', (string) $this->withHeaders(['X-Inertia' => ''])->get('/anmelden')->assertOk()->getContent());
+    }
+
     public function test_abschaltbar(): void
     {
         config(['staffing.glossary.enabled' => false]);

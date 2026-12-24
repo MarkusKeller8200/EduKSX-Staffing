@@ -19,12 +19,13 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | ------- | ----- | ---------------------------- | ------ | -------- |
 | P1 | 2026-12-24 | Umsetzung des Konzepts (vor dem ersten Pull Request) | nicht freigeben, 4 blockierende Befunde; danach behoben | 1–17 |
 | P2 | 2026-12-24 | Nachprüfung der Behebung (Pull Request #11) | unbedenklich mit Auflagen; 1, 2 und 4 erfüllt, 3 teilweise, danach ergänzt | 18–21 |
+| P3 | 2026-12-24 | Passkeys, Hinweis am Konto, Auskunft, Löschnachweis, Listen, Glossar | unbedenklich mit Auflagen; keine blockierend | 22–26 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
 
 **Nicht geprüft:** Hosting und Verträge, Rechtsgrundlage und Fristen im Personalrecht, Vorabkontrolle, das Innere von `eduksx/core`,
-die Behebung der Befunde aus P2. Die Prüfung las den Code, sie stellte die Fälle nicht nach.
+die Behebung der Befunde aus P2 und P3, das Script des Glossary. Die Prüfung las den Code, sie stellte die Fälle nicht nach.
 
 ## Auflagen
 
@@ -38,18 +39,23 @@ die Behebung der Befunde aus P2. Die Prüfung las den Code, sie stellte die Fäl
 | 6 | P1 | vor dem Echtbetrieb | Texte des Dossiers in Fehlerprotokollen der Datenbank | `mask_bindings_in_exception_messages` in `config/database.php` | Im Test |
 | 7 | P1 | vor dem Echtbetrieb | Personen und gesperrte Konten werden nie gelöscht | `staffing:loeschfristen` | Im Test |
 | 8 | P1 | vor dem Echtbetrieb | Zurückgehaltene Zeilen im Papierkorb fallen nicht auf | frühere Freigaben gehen mit, Ausgabe und Protokoll nennen «Zurückgestellt» | Im Test |
-| 9 | P1 | vor dem Echtbetrieb | Auskunft unvollständig | frühere Freigaben, Mutationen, Stellvertretungen, Schulen, Papierkorb und Änderungsverlauf in `OwnData`; Verlauf nennt Zeitpunkt, Felder und ob es die Person selbst war | Im Test |
+| 9 | P1 | vor dem Echtbetrieb | Auskunft unvollständig | frühere Freigaben, Mutationen, Stellvertretungen, Schulen, Papierkorb und Änderungsverlauf in `OwnData`; Verlauf nennt Zeitpunkt, Felder und ob es die Person selbst war, auch zu entzogenen Schulen. Zuteilungen des Entwurfs fehlen bewusst, sie stehen in der Freigabe | Im Test |
 | 10 | P1 | vor dem Echtbetrieb | Begründung einer Mutation kann Gesundheitsangaben enthalten | als personenbezogen klassiert, Hinweis am Feld | Im Test |
 | 11 | P1 | vor dem Echtbetrieb | Datenschutzunterlagen nicht für dieses Modul ausgefüllt | `docs/DATENSCHUTZ*.md`, `docs/NACHWEIS-ISMS.md`; Angaben der Schule fehlen | In Arbeit |
-| 12 | P1 | Hinweis | Administration kann Konto und zweiten Faktor einer Schulleitung übernehmen; protokolliert, ohne Meldung | `AccountNotices`: Hinweis auf der Übersicht und unter «Konto», 30 Tage, nicht wegklickbar; Änderung der E-Mail wird neu protokolliert | Im Test |
+| 12 | P1 | Hinweis | Administration kann Konto und zweiten Faktor einer Schulleitung übernehmen; protokolliert, ohne Meldung | `AccountNotices`: Hinweis auf der Übersicht und unter «Konto», 90 Tage, nicht wegklickbar; Änderung der E-Mail wird neu protokolliert. Eine ausgesperrte Person erreicht er nicht: Dafür braucht es einen zweiten Weg (E-Mail), das Modul versendet noch keine | In Arbeit |
 | 13 | P1 | Hinweis | Eingereichte Umfragen lassen sich löschen | gesperrt; Ändern bleibt mit Verlauf (ST-H4). Mit einer gelöschten Person geht die Umfrage nach der Frist des Papierkorbs mit | Im Test |
 | 14 | P1 | Hinweis | Gespräch einer anderen Person am Eintrag möglich | geprüft in `RecordWriter` | Im Test |
 | 15 | P1 | Hinweis | Datenschutzseite nennt Geburtsjahr statt Geburtsdatum | berichtigt | Im Test |
 | 16 | P1 | Hinweis | Schlüssel und Datenbanken könnten ins Image gelangen | `.dockerignore` | Im Test |
-| 17 | P1 | Hinweis | Der Löschlauf hinterlässt keinen Nachweis je gelöschter Zeile | `PruneExpired::purge`: je Zeile ein Eintrag «gelöscht» im Änderungsverlauf mit Tabelle und Kennung, ohne Inhalt | Im Test |
+| 17 | P1 | Hinweis | Der Löschlauf hinterlässt keinen Nachweis je gelöschter Zeile | `PruneExpired::purge`: je Zeile ein Eintrag «gelöscht» im Änderungsverlauf mit Tabelle und Kennung, ohne Inhalt. Unterlisten und das Protokoll der Planung gehen mit ihrer Planung bzw. Zeile, ohne eigenen Eintrag | Im Test |
 | 18 | P2 | vor dem Echtbetrieb | Über die API liess sich die Person eines Planungseintrags austauschen, deren Umfrage und Ausfälle gingen an die neue | `user_id` nach dem Anlegen fest | Im Test |
 | 19 | P2 | vor dem Echtbetrieb | Löschlauf entfernte frühere Freigaben von Personen, die er danach behielt | beides in derselben Transaktion | Im Test |
 | 20 | P2 | vor dem Echtbetrieb | Schulverwaltung konnte Dossiereinträge an eine andere Schule verschieben | `school_id` fest, beim Anlegen nur Schulen, an denen die Person geplant ist | Im Test |
 | 21 | P2 | Hinweis | Löschlauf löst Verweise auf gelöschte Gespräche ohne Eintrag im Änderungsverlauf | gelöster Verweis steht als Änderung am Eintrag im Verlauf | Im Test |
+| 22 | P3 | vor dem Echtbetrieb | Script des Glossary blieb beim Wechsel auf Seiten der Anmeldung aktiv | `ReloadForLogin` lädt diese Seiten ganz neu | Im Test |
+| 23 | P3 | vor dem Echtbetrieb | Unterlagen nannten das Glossary nicht als Empfänger | `DATENSCHUTZ.md`, `DATENSCHUTZ-VERZEICHNIS.md`, Datenschutzseite | Im Test |
+| 24 | P3 | Hinweis | Passkeys überlebten das Zurücksetzen des Passworts über den Link | der Link entfernt sie | Im Test |
+| 25 | P3 | Hinweis | Auskunft nannte Feldnamen zu Gesprächen vor der Freigabe | ohne Feldnamen | Im Test |
+| 26 | P3 | Hinweis | Ereignisse zu Passkeys stehen ohne Organisation im Sicherheitsprotokoll | im EduKSX-Core zu lösen | Offen |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

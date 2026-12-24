@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Auth\SetupLink;
 use App\Enums\Role;
 use App\Models\User;
 use EduKSX\Core\Auth\Passkeys;
@@ -74,6 +75,22 @@ final class PasskeyTest extends StaffingTestCase
         $this->assertSame(0, Passkeys::count($former->id));
     }
 
+    public function test_neues_passwort_ueber_den_link_entfernt_passkeys(): void
+    {
+        $user = $this->person();
+        $this->passkey($user);
+        $this->post(SetupLink::for($user), ['password' => 'Ein-langes-Muster-Passwort-27', 'password_confirmation' => 'Ein-langes-Muster-Passwort-27'])->assertRedirect('/anmelden');
+        $this->assertSame(0, Passkeys::count($user->id));
+    }
+
+    public function test_auskunft_nennt_auch_entzogene_schulen(): void
+    {
+        $principal = $this->person(Role::Principal);
+        $principal->schoolAssignments()->get()->each->delete();
+        $actions = collect($this->signIn($principal)->getJson('/api/v1/me/export')->assertOk()->json('changes'))->where('subject', 'Zuständigkeit für eine Schule')->pluck('action');
+        $this->assertEqualsCanonicalizing(['created', 'deleted'], $actions->all());
+    }
+
     public function test_meldung_wenn_jemand_anderes_das_konto_aendert(): void
     {
         $principal = $this->person(Role::Principal);
@@ -87,7 +104,7 @@ final class PasskeyTest extends StaffingTestCase
 
         $this->assertCount(3, $texts($principal));
         $this->assertSame([], $texts($this->person(Role::Principal)));
-        $this->travel(31)->days();
+        $this->travel(91)->days();
         $this->assertSame([], $texts($principal));
     }
 }

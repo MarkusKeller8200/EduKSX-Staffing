@@ -57,9 +57,10 @@ export default function Privacy({ imprint, retention, glossary }: Props) {
                     </li>
                     <li>
                         Passkeys, wenn Sie welche einrichten: Bezeichnung,
-                        öffentlicher Schlüssel, Tag der Einrichtung und der
-                        letzten Verwendung. Fingerabdruck, Gesicht und PIN
-                        bleiben auf Ihrem Gerät.
+                        Kennung und öffentlicher Schlüssel, Zähler, Art der
+                        Verbindung, ob er auf mehreren Geräten gilt, Tag der
+                        Einrichtung und der letzten Verwendung. Fingerabdruck,
+                        Gesicht und PIN bleiben auf Ihrem Gerät.
                     </li>
                     <li>Pensenumfrage: Ihre Wünsche und Bemerkungen.</li>
                     <li>

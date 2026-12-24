@@ -76,7 +76,8 @@ final class OwnData
 
     /**
      * Änderungsverlauf zu den eigenen Daten (Auflage 9): wann, was und ob es die Person selbst war. Wer sonst gehandelt
-     * hat, steht nicht da; darüber gibt die Schule Auskunft. Zu nicht Freigegebenem nennt der Export nur Anzahlen.
+     * hat, steht nicht da; darüber gibt die Schule Auskunft. Gespräche und Einträge erscheinen erst, wenn sie freigegeben
+     * sind, und ohne Feldnamen. Zuteilungen des Entwurfs fehlen, sie stehen in der Freigabe.
      *
      * @param  array<array-key, mixed>  $memberIds
      * @return list<array{occurred_at: string, subject: string, action: string, fields: list<string>, by_self: bool}>
@@ -85,7 +86,8 @@ final class OwnData
     {
         $subjects = [
             'users' => [$user->id],
-            'school_assignments' => SchoolAssignment::query()->where('user_id', $user->id)->pluck('id')->all(),
+            // auch entzogene Schulen: Die Zeile ist weg, ihr Verlauf nicht
+            'school_assignments' => DB::table(DataChanges::table())->where('subject_type', 'school_assignments')->where('changes->user_id->new', $user->id)->pluck('subject_id')->all(),
             'staff_members' => $memberIds,
             'workload_surveys' => self::surveys($user)->pluck('id')->all(),
             'releases' => Release::query()->whereIn('staff_member_id', $memberIds)->pluck('id')->all(),
@@ -103,7 +105,7 @@ final class OwnData
                         'occurred_at' => CarbonImmutable::parse($change->occurred_at, 'UTC')->format('Y-m-d\TH:i:s\Z'),
                         'subject' => $catalogue[$table]['table'][0],
                         'action' => (string) $change->action,
-                        'fields' => array_map(fn (string $column): string => $catalogue[$table]['columns'][$column][1] ?? $column, array_map(strval(...), array_keys((array) json_decode((string) $change->changes, true)))),
+                        'fields' => in_array($table, ['staff_reviews', 'dossier_entries'], true) ? [] : array_map(fn (string $column): string => $catalogue[$table]['columns'][$column][1] ?? $column, array_map(strval(...), array_keys((array) json_decode((string) $change->changes, true)))),
                         'by_self' => $change->actor_id === $user->id,
                     ];
                 }

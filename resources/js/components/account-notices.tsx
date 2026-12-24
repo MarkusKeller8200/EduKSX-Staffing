@@ -3,7 +3,7 @@ import { day, localDate } from '@/lib/format';
 
 export type AccountNotice = { id: string; occurred_at: string; text: string };
 
-/** Jemand anderes hat das eigene Konto geändert. Der Hinweis bleibt 30 Tage und lässt sich nicht wegklicken. */
+/** Jemand anderes hat das eigene Konto geändert. Der Hinweis bleibt 90 Tage und lässt sich nicht wegklicken. */
 export default function AccountNotices({
     notices,
 }: {

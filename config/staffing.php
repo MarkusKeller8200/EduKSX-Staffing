@@ -37,7 +37,7 @@ return [
         $origin = in_array(env('GLOSSARY_EMBED_ORIGIN'), $allowed, true) ? (string) env('GLOSSARY_EMBED_ORIGIN') : $allowed[0];
 
         return [
-            'enabled' => (bool) env('GLOSSARY_EMBED_ENABLED', ! in_array(env('APP_ENV'), ['production', 'prod'], true)),
+            'enabled' => (bool) env('GLOSSARY_EMBED_ENABLED', ! in_array(env('APP_ENV', 'production'), ['production', 'prod'], true)),
             'src' => $origin.'/embed/v1.2.0/glossary.js',
             'integrity' => 'sha384-+BFraXYpissGXjzERt00dEHzNCvbIooq/fAAEK7I9ayr1AAlz/VlDM2qRN3XG+lJ',
         ];
@@ -58,5 +58,5 @@ return [
     ],
 
     // Erfundene Testdaten und Hinweis auf jeder Seite; in Produktion immer aus
-    'demo' => (bool) env('STAFFING_DEMO', false) && ! in_array(env('APP_ENV'), ['production', 'prod'], true),
+    'demo' => (bool) env('STAFFING_DEMO', false) && ! in_array(env('APP_ENV', 'production'), ['production', 'prod'], true),
 ];
