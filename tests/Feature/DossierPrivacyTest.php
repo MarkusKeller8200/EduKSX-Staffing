@@ -6,6 +6,7 @@ use App\Enums\Role;
 use App\Enums\SchoolLevel;
 use App\Models\DossierCategory;
 use App\Models\DossierEntry;
+use App\Models\Release;
 use App\Models\School;
 use App\Models\StaffingPlan;
 use App\Models\StaffMember;
@@ -14,7 +15,7 @@ use App\Models\User;
 use App\Models\WorkloadSurvey;
 use Illuminate\Support\Facades\DB;
 
-/** Auflagen aus der Datenschutzprüfung P1 (docs/DATENSCHUTZ-AUFLAGEN.md). */
+/** Auflagen aus der Datenschutzprüfung P1 und P2 (docs/DATENSCHUTZ-AUFLAGEN.md). */
 class DossierPrivacyTest extends StaffingTestCase
 {
     private function otherPlan(): StaffingPlan
@@ -69,12 +70,42 @@ class DossierPrivacyTest extends StaffingTestCase
         $this->signIn($this->named('Sven Verwaltung'));
         $this->change('PATCH', "/api/v1/org/dossier-categories/{$appraisal->id}", $appraisal, ['is_employment' => true])->assertConflict();
         $this->change('PATCH', "/api/v1/org/dossier-categories/{$appraisal->id}", $appraisal, ['retention_years' => 1])->assertUnprocessable();
-        $this->change('PATCH', "/api/v1/org/dossier-categories/{$appraisal->id}", $appraisal, ['retention_years' => 12])->assertOk();
+        $this->change('PATCH', "/api/v1/org/dossier-categories/{$appraisal->id}", $appraisal, ['retention_years' => 12])->assertConflict();
+        $appraisal->update(['retention_years' => 12]);
+        $this->change('PATCH', "/api/v1/org/dossier-categories/{$appraisal->id}", $appraisal, ['retention_years' => 11])->assertConflict();
+        $this->change('PATCH', "/api/v1/org/dossier-categories/{$appraisal->id}", $appraisal, ['retention_years' => 15])->assertOk();
         // freigegeben heisst lesen, nicht umkategorisieren
         $this->change('PATCH', "/api/v1/org/dossier-entries/{$entry->id}", $entry, ['dossier_category_id' => $this->entry($noah)['dossier_category_id']])->assertForbidden();
 
         $this->signIn($this->person(Role::Admin));
         $this->change('PATCH', "/api/v1/org/dossier-categories/{$appraisal->id}", $appraisal, ['retention_years' => 20])->assertForbidden();
+    }
+
+    public function test_person_und_schule_bleiben_fest(): void
+    {
+        $noah = $this->named('Noah Probe');
+        $entry = DossierEntry::query()->create($this->entry($noah));
+        $plan = $this->otherPlan();
+        $this->signIn($this->named('Sven Verwaltung'));
+        $this->change('PATCH', "/api/v1/org/dossier-entries/{$entry->id}", $entry, ['school_id' => $plan->school_id])->assertUnprocessable();
+        // auch beim Anlegen nur an einer Schule, an der die Person geplant ist
+        $this->postJson('/api/v1/org/dossier-entries', [...$this->entry($noah), 'school_id' => $plan->school_id])->assertUnprocessable();
+
+        $this->signIn($this->named('Petra Leitwerk'));
+        $member = $this->member('Noah Probe');
+        $this->change('PATCH', "/api/v1/org/staff-members/{$member->id}", $member, ['user_id' => $this->named('Lea Muster')->id])->assertUnprocessable();
+        $this->change('PATCH', "/api/v1/org/staff-members/{$member->id}", $member, ['remark' => 'neu'])->assertOk();
+    }
+
+    public function test_loeschlauf_behaelt_freigaben_von_personen_die_bleiben(): void
+    {
+        $member = $this->member('Lea Muster');
+        Release::query()->create(['staff_member_id' => $member->id, 'status' => 'withdrawn', 'snapshot' => [], 'released_at' => now(), 'released_by_id' => $this->named('Petra Leitwerk')->id]);
+        $member->delete();   // noch Klassen und Einsätzen zugeteilt
+        $this->travel(100)->days();
+        $this->artisan('staffing:loeschfristen --ausfuehren')->assertSuccessful();
+        $this->assertDatabaseHas('staff_members', ['id' => $member->id]);
+        $this->assertDatabaseHas('releases', ['staff_member_id' => $member->id]);
     }
 
     public function test_jede_antwort_mit_inhalt_steht_im_protokoll(): void

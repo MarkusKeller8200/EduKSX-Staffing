@@ -118,7 +118,7 @@ final class PlanContext
         foreach ($fields as $field) {
             if (isset($field['fields'])) {
                 array_push($found, ...$this->references($field['fields']));
-            } elseif (isset($field['reference']) && $field['reference'] !== 'staffing-plans') {
+            } elseif (isset($field['reference']) && ! in_array($field['reference'], ['staffing-plans', 'staff-reviews'], true)) {
                 $found[] = $field['reference'];
             }
         }
@@ -150,7 +150,6 @@ final class PlanContext
         }
         $label = match ($slug) {
             'classes' => 'code',
-            'staff-reviews' => 'held_on',
             default => 'name',
         };
 

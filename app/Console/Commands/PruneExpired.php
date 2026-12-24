@@ -28,6 +28,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 
 /** Fristen durchsetzen (STF-P-06, G-04): Papierkorb, Umfragen, Ausfälle, Dossier, ganze Planungen, Verlauf und Ereignisse. */
 class PruneExpired extends Command
@@ -55,6 +56,9 @@ class PruneExpired extends Command
         });
         $this->components->twoColumnDetail('Zurückgestellt, weil noch verwendet', (string) $this->postponed);
         $this->components->twoColumnDetail('Sicherungen vor dem Start', (string) $this->backups($isRun));
+        if ($this->postponed > 0) {
+            Log::warning('staffing.retention.postponed', ['count' => $this->postponed]);
+        }
         if ($isRun) {
             Cache::forever(self::LAST_RUN, now()->toIso8601ZuluString());   // Seite «System» warnt, wenn der Lauf ausbleibt
         }
@@ -152,10 +156,6 @@ class PruneExpired extends Command
         $count = 0;
         foreach (['absences', 'mid-year-changes', 'dossier-entries', 'staff-reviews', 'assignments', 'job-duties', 'classes', 'staff-members'] as $slug) {
             foreach (Definitions::get($slug)->model::query()->withoutGlobalScope(SoftDeletingScope::class)->whereNotNull('deleted_at')->where('deleted_at', '<', $limit)->get() as $row) {
-                if ($isRun && $row instanceof StaffMember) {
-                    // Gelöscht wird nur ohne gültige Freigabe (RecordWriter::refuseInUse); frühere hielten sie sonst zurück
-                    Release::query()->where('staff_member_id', $row->id)->delete();
-                }
                 $count += $isRun ? $this->deleteUnlessUsed($row) : 1;
             }
         }
@@ -186,7 +186,13 @@ class PruneExpired extends Command
     private function deleteUnlessUsed(Model $row): int
     {
         try {
-            DB::transaction(fn () => $row->forceDelete());
+            DB::transaction(function () use ($row): void {
+                if ($row instanceof StaffMember) {
+                    // Gelöscht wird nur ohne gültige Freigabe (RecordWriter::refuseInUse); frühere hielten sie sonst zurück
+                    Release::query()->where('staff_member_id', $row->id)->delete();
+                }
+                $row->forceDelete();
+            });
 
             return 1;
         } catch (QueryException) {

@@ -18,7 +18,6 @@ use App\Models\DossierEntry;
 use App\Models\JobDutyParticipant;
 use App\Models\PlanningModel;
 use App\Models\PlanResource;
-use App\Models\School;
 use App\Models\SchoolClass;
 use App\Models\StaffingPlan;
 use App\Models\StaffingPlanCoordination;
@@ -70,9 +69,10 @@ final readonly class RecordWriter
     /** @param  array<string, mixed>  $input  nur geänderte Felder */
     public function update(PlanningModel $row, array $input): PlanningModel
     {
-        $parent = $this->definition->parentField();
-        if ($parent !== null && array_key_exists($parent, $input) && $input[$parent] !== $row->getAttribute($parent)) {
-            throw ValidationException::withMessages([$parent => 'Diese Zuordnung lässt sich nicht ändern.']);
+        foreach ($this->definition->fixedFields() as $name) {
+            if (array_key_exists($name, $input) && $input[$name] !== $row->getAttribute($name)) {
+                throw ValidationException::withMessages([$name => 'Diese Zuordnung lässt sich nicht ändern.']);
+            }
         }
 
         return $this->transaction(function () use ($row, $input): PlanningModel {
@@ -256,7 +256,9 @@ final readonly class RecordWriter
                 $isValid = ($this->definition->scope === Scope::Person && $name === 'user_id' ? SchoolAccess::people($this->user)->whereKeyNot($this->user->id) : User::query()->inOrganization())->whereKey($id)->exists();
             } elseif ($slug === 'schools' && $this->definition->scope === Scope::Person) {
                 $schools = SchoolAccess::schoolIds($this->user);
-                $isValid = $schools === null ? School::query()->whereKey($id)->exists() : in_array($id, $schools, true);
+                $plans = StaffingPlan::query()->where('school_id', $id)->select('id');
+                $isValid = ($schools === null || in_array($id, $schools, true))
+                    && StaffMember::withTrashed()->where('user_id', $values['user_id'])->whereIn('staffing_plan_id', $plans)->exists();
             } elseif ($slug === 'staff-reviews') {
                 $isValid = SchoolAccess::query(Definitions::get($slug), $this->user)->whereKey($id)->where('user_id', $values['user_id'])->exists();
             } else {
@@ -302,6 +304,10 @@ final readonly class RecordWriter
         }
         if ($row instanceof DossierCategory && $row->exists && $row->isDirty('is_employment') && DossierEntry::withTrashed()->where('dossier_category_id', $row->id)->exists()) {
             throw new ProblemException(409, 'in_use', '«Betrifft die Anstellung» lässt sich nicht mehr ändern, sobald es Einträge gibt: Sie würden für die Schulverwaltung sichtbar oder unsichtbar.');
+        }
+        if ($row instanceof DossierCategory && $row->exists && ! $row->is_employment && $row->retention_years !== null && $row->isDirty('retention_years')
+            && ($row->getOriginal('retention_years') ?? PHP_INT_MAX) > $row->retention_years && DossierEntry::withTrashed()->where('dossier_category_id', $row->id)->exists()) {
+            throw new ProblemException(409, 'in_use', 'Die Frist lässt sich nur verlängern, sobald es Einträge gibt: Der nächste Löschlauf würde sonst Einträge entfernen, die nur die Schulleitung sieht.');
         }
         if (($row instanceof DossierEntry || $row instanceof StaffReview) && $gate->denies('dossier.write')) {
             // Alter und neuer Stand: Umkategorisieren öffnet keinen Eintrag, der nur zum Lesen freigegeben ist

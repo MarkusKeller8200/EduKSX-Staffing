@@ -18,12 +18,13 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | Prüfung | Datum | Gegenstand (Plan, Issue, PR) | Urteil | Auflagen |
 | ------- | ----- | ---------------------------- | ------ | -------- |
 | P1 | 2026-12-24 | Umsetzung des Konzepts (vor dem ersten Pull Request) | nicht freigeben, 4 blockierende Befunde; danach behoben | 1–17 |
+| P2 | 2026-12-24 | Nachprüfung der Behebung (Pull Request #11) | unbedenklich mit Auflagen; 1, 2 und 4 erfüllt, 3 teilweise, danach ergänzt | 18–21 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
 
 **Nicht geprüft:** Hosting und Verträge, Rechtsgrundlage und Fristen im Personalrecht, Vorabkontrolle, das Innere von `eduksx/core`,
-die Behebung der Befunde (Nachprüfung ausstehend). Die Prüfung las den Code, sie stellte die Fälle nicht nach.
+die Behebung der Befunde aus P2. Die Prüfung las den Code, sie stellte die Fälle nicht nach.
 
 ## Auflagen
 
@@ -31,20 +32,24 @@ die Behebung der Befunde (Nachprüfung ausstehend). Die Prüfung las den Code, s
 | --- | ------- | ------- | -------- | ------------------------- | ------ |
 | 1 | P1 | blockierend | Schulleitung erschliesst fremde Dossiers, indem sie eine Person einer anderen Schule in die eigene Planung aufnimmt | `school_id` an Gespräch und Eintrag, `app/Support/SchoolAccess.php`, Tests in `DossierPrivacyTest` | Im Test |
 | 2 | P1 | blockierend | Arbeitet eine Person an zwei Schulen, sehen beide Schulleitungen alles | wie 1 | Im Test |
-| 3 | P1 | blockierend | Schulverwaltung schaltet sich über die Kategorie das Dossier frei oder löscht es mit einer kurzen Frist | «Betrifft die Anstellung» ist mit Einträgen fest, Frist mindestens 5 Jahre, nur noch `dossier.employment`; Umkategorisieren prüft den alten Stand | Im Test |
+| 3 | P1 | blockierend | Schulverwaltung schaltet sich über die Kategorie das Dossier frei oder löscht es mit einer kurzen Frist | «Betrifft die Anstellung» ist mit Einträgen fest, Frist mindestens 5 Jahre und mit Einträgen nur verlängerbar, nur noch `dossier.employment`; Umkategorisieren prüft den alten Stand | Im Test |
 | 4 | P1 | blockierend | Einsicht über Änderung, Wiederherstellung, Papierkorb und Gesprächsliste ohne Protokoll | `DossierLog` in allen Antworten, Papierkorb nennt nur die Person | Im Test |
 | 5 | P1 | vor dem Echtbetrieb | Schulleitung liest und ändert das eigene Dossier | eigene Person ausgeschlossen | Im Test |
 | 6 | P1 | vor dem Echtbetrieb | Texte des Dossiers in Fehlerprotokollen der Datenbank | `mask_bindings_in_exception_messages` in `config/database.php` | Im Test |
 | 7 | P1 | vor dem Echtbetrieb | Personen und gesperrte Konten werden nie gelöscht | `staffing:loeschfristen` | Im Test |
-| 8 | P1 | vor dem Echtbetrieb | Zurückgehaltene Zeilen im Papierkorb fallen nicht auf | frühere Freigaben gehen mit, die Ausgabe nennt «Zurückgestellt» | Im Test |
+| 8 | P1 | vor dem Echtbetrieb | Zurückgehaltene Zeilen im Papierkorb fallen nicht auf | frühere Freigaben gehen mit, Ausgabe und Protokoll nennen «Zurückgestellt» | Im Test |
 | 9 | P1 | vor dem Echtbetrieb | Auskunft unvollständig | frühere Freigaben, Mutationen, Stellvertretungen, Schulen und Papierkorb ergänzt; Änderungsverlauf fehlt | In Arbeit |
 | 10 | P1 | vor dem Echtbetrieb | Begründung einer Mutation kann Gesundheitsangaben enthalten | als personenbezogen klassiert, Hinweis am Feld | Im Test |
 | 11 | P1 | vor dem Echtbetrieb | Datenschutzunterlagen nicht für dieses Modul ausgefüllt | `docs/DATENSCHUTZ*.md`, `docs/NACHWEIS-ISMS.md`; Angaben der Schule fehlen | In Arbeit |
 | 12 | P1 | Hinweis | Administration kann Konto und zweiten Faktor einer Schulleitung übernehmen; protokolliert, ohne Meldung | – | Offen |
-| 13 | P1 | Hinweis | Eingereichte Umfragen lassen sich löschen | gesperrt; Ändern bleibt mit Verlauf (ST-H4) | Im Test |
+| 13 | P1 | Hinweis | Eingereichte Umfragen lassen sich löschen | gesperrt; Ändern bleibt mit Verlauf (ST-H4). Mit einer gelöschten Person geht die Umfrage nach der Frist des Papierkorbs mit | Im Test |
 | 14 | P1 | Hinweis | Gespräch einer anderen Person am Eintrag möglich | geprüft in `RecordWriter` | Im Test |
 | 15 | P1 | Hinweis | Datenschutzseite nennt Geburtsjahr statt Geburtsdatum | berichtigt | Im Test |
 | 16 | P1 | Hinweis | Schlüssel und Datenbanken könnten ins Image gelangen | `.dockerignore` | Im Test |
 | 17 | P1 | Hinweis | Der Löschlauf hinterlässt keinen Nachweis je gelöschter Zeile | – | Offen |
+| 18 | P2 | vor dem Echtbetrieb | Über die API liess sich die Person eines Planungseintrags austauschen, deren Umfrage und Ausfälle gingen an die neue | `user_id` nach dem Anlegen fest | Im Test |
+| 19 | P2 | vor dem Echtbetrieb | Löschlauf entfernte frühere Freigaben von Personen, die er danach behielt | beides in derselben Transaktion | Im Test |
+| 20 | P2 | vor dem Echtbetrieb | Schulverwaltung konnte Dossiereinträge an eine andere Schule verschieben | `school_id` fest, beim Anlegen nur Schulen, an denen die Person geplant ist | Im Test |
+| 21 | P2 | Hinweis | Löschlauf löst Verweise auf gelöschte Gespräche ohne Eintrag im Änderungsverlauf | – | Offen |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

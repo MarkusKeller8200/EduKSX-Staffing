@@ -144,7 +144,7 @@ function PersonFile({
                                     <RecordButton
                                         resource="staff-reviews"
                                         record={review}
-                                        hidden={['user_id']}
+                                        hidden={['user_id', 'school_id']}
                                         ariaLabel={`Gespräch vom ${day(review.held_on)} ändern`}
                                     />
                                     <DeleteRecordButton
@@ -204,7 +204,11 @@ function PersonFile({
                                     <RecordButton
                                         resource="dossier-entries"
                                         record={entry}
-                                        hidden={['user_id', 'staff_review_id']}
+                                        hidden={[
+                                            'user_id',
+                                            'school_id',
+                                            'staff_review_id',
+                                        ]}
                                         ariaLabel={`${entry.title} ändern`}
                                     />
                                     <DeleteRecordButton

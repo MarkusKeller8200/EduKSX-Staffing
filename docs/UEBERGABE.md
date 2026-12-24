@@ -47,7 +47,7 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 ### Sitzung 2026-12-24 – Modul aufgebaut
 
 - Blueprint angewendet, Konzept umgesetzt, Docker und Skript fürs lokale Deployment.
-- Unabhängige Datenschutzprüfung: 17 Befunde, davon 4 blockierend und behoben, Nachprüfung offen (#5).
+- Unabhängige Datenschutzprüfung: 17 Befunde, davon 4 blockierend und behoben; Nachprüfung mit 4 weiteren, 3 behoben (#5).
 - Offen: #3 bis #10.
 
 ## Entscheide

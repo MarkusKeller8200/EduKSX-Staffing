@@ -4,6 +4,7 @@ namespace App\Api;
 
 use App\Data\StaffingTables;
 use App\Models\PlanningModel;
+use App\Models\StaffMember;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -64,6 +65,24 @@ final readonly class Definition
             Scope::Person => 'user_id',
             Scope::Organization => null,
         };
+    }
+
+    /**
+     * Nach dem Anlegen fest: Ein Wechsel der Person oder der Schule gäbe Umfrage, Ausfälle oder Dossier an andere weiter.
+     *
+     * @return list<string>
+     */
+    public function fixedFields(): array
+    {
+        $fields = array_filter([$this->parentField()]);
+        if ($this->scope === Scope::Person) {
+            $fields[] = 'school_id';
+        }
+        if ($this->model === StaffMember::class) {
+            $fields[] = 'user_id';
+        }
+
+        return $fields;
     }
 
     /** @return array<string, Field> */
