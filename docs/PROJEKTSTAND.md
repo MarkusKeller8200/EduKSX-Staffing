@@ -1,7 +1,7 @@
 # EduKSX-Staffing – Projektstand
 
-> Stand 2026-12-24: Das Konzept ist umgesetzt und im Test, noch ohne Release. Als Nächstes kommen der Test durch Markus Keller und
-> die Entscheide SF7 bis SF9. Für den Echtbetrieb fehlen die Prüfpunkte in Kapitel 7 des Konzepts, vor allem der Abgleich der
+> Stand 2026-12-24: Das Konzept ist umgesetzt und im Test, noch ohne Release. Als Nächstes kommt der Test durch Markus Keller.
+> Für den Echtbetrieb fehlen die Prüfpunkte in Kapitel 7 des Konzepts, vor allem der Abgleich der
 > kantonalen Werte mit den Originalen.
 
 ## Umgesetzt
@@ -24,7 +24,7 @@
 | Meilenstein | Issues | Status |
 | --- | --- | --- |
 | 0.1.0 – Grundgerüst und Planung | #2: Test durch Markus Keller | Im Test |
-| 0.1.0 – Grundgerüst und Planung | #3 kantonale Werte, #4 Entscheide SF7 bis SF9, #5 Datenschutz | Offen |
+| 0.1.0 – Grundgerüst und Planung | #3 kantonale Werte, #5 Datenschutz | Offen |
 | 0.2.0 – Anmeldung und Anbindung | #6 Passkeys und OIDC, #7 Anbindung, #8 Mandantentrennung, #9 VZE-Tool, #10 kleinere Fachpunkte | Offen |
 
 ## Technik

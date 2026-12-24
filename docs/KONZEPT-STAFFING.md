@@ -45,9 +45,9 @@ Zentrale Formel (ST-Z1): VZE Berufsauftrag = Schülerzahl × Sozialindex × Korr
 | SF4 | Planungsdaten | Umfang nach ST-P1 bis P3, P5, P8 bis P10 | BESCHLOSSEN | Erledigt 🟢 |
 | SF5 | Ort | eigenes Repo EduKSX-Staffing, Schlüssel `staffing` (ersetzt den Entscheid vom gleichen Tag, Modul im Repo EduKSX-Planner) | BESCHLOSSEN 24.12.2026 | Erledigt 🟢 |
 | SF6 | Stellvertretungen | gehören zu `staffing` | BESCHLOSSEN 26.11.2026 (Architektur #115) | Erledigt 🟢 |
-| SF7 | Personaldossier und Gespräche | hier oder in einem eigenen Modul mit strengeren Rechten (umgesetzt nach Empfehlung: hier, mit eigenen strengen Rechten) | OFFEN | In Arbeit |
-| SF8 | Anstellungen in % und Wochenstunden | gemeinsam mit dem Unterricht oder getrennt führen (umgesetzt nach Empfehlung: gemeinsam mit dem Unterricht) | OFFEN | In Arbeit |
-| SF9 | Feinere Rechte | Teilrechte für Stufenleitungen, Rechte je Schule (umgesetzt nach Empfehlung: Rechte je Schule, ohne Teilrechte für Stufenleitungen) | OFFEN | In Arbeit |
+| SF7 | Personaldossier und Gespräche | in diesem Modul, mit eigenen strengen Rechten | BESCHLOSSEN 24.12.2026 (Kachel) | Erledigt 🟢 |
+| SF8 | Anstellungen in % und Wochenstunden | gemeinsam mit dem Unterricht | BESCHLOSSEN 24.12.2026 (Kachel) | Erledigt 🟢 |
+| SF9 | Feinere Rechte | Rechte je Schule, ohne Teilrechte für Stufenleitungen | BESCHLOSSEN 24.12.2026 (Kachel) | Erledigt 🟢 |
 
 ## 4. Abgleich mit EduKSX-Architektur
 
@@ -231,7 +231,6 @@ Gemeinsame Prüfpunkte aller Module:
 | Lineare Gefässe: «Sockel bis» und «Gesamte Zeit ab» in Lektionen oder Beschäftigungsgrad? | ZU PRÜFEN | Offen |
 | Berechnung der Tagesstrukturen mit Betreuungsleitungen abstimmen (ST-K6) | OFFEN | Offen |
 | Welche Daten gehen elektronisch an den Kanton, in welchem Format? | ZU PRÜFEN | Offen |
-| SF7 bis SF9 | OFFEN | Offen |
 
 ## 9. Quellen
 
@@ -251,6 +250,7 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 
 ## 10. Verlauf
 
-- 2026-12-24: Modul umgesetzt (Auftrag im Chat), Status je Anforderung nachgeführt. SF7 bis SF9 warten auf den Entscheid.
+- 2026-12-24: SF7 bis SF9 per Kachel entschieden, wie umgesetzt.
+- 2026-12-24: Modul umgesetzt (Auftrag im Chat), Status je Anforderung nachgeführt.
 - 2026-12-24: Aus EduKSX-Planner in dieses eigene Repository verschoben (Entscheid von Markus); SF5 ersetzt.
 - 2026-12-24: Konzeptentwurf aus Prototyp 0.2.3, Pflichtenheft, Anforderungen und Chats zusammengeführt; SF5 per Kachel entschieden.
