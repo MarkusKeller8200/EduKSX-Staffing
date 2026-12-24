@@ -423,7 +423,7 @@ oidc_claims = []                  # leer = Standard-Subject; z. B. ["repo", "con
 # öffentlich ist. Workflow pages.yml veröffentlicht den Ordner; fehlt dort index.html, legt apply.py eine einfache
 # Projektseite an. Achtung: auch die Seite eines privaten Repositorys ist öffentlich. Bewusst ohne Seite: aktiv = true
 # und [konformitaet] abweichungen { "pages.aktiv" = "Begründung" } (#221).
-aktiv = false                     # GitHub Pages über Workflow pages.yml
+aktiv = true                      # GitHub Pages über Workflow pages.yml
 ordner = "site"                   # nie «docs» oder Wurzel: Übergabe, Projektstand, Datenschutz (apply.py verweigert es)
 # Unterseite «Repository-Einstellungen» (einstellungen.html, #169): Einstellungen nach den Blueprint-Vorgaben, bewusste
 # Ausnahmen und offene Abweichungen; pages.yml erzeugt sie bei jedem Deploy, nach Änderungen an dieser Datei bzw. einem

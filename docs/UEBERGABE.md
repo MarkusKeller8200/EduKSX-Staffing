@@ -15,7 +15,7 @@ danach wird er geschlossen.
 - Blueprint 0.17.0-beta.1 ist angewendet, samt Labels und Meilensteinen (Admin-Issue #17).
 - Die Einstellungen von Hand sind gesetzt (24.12.2026). Das Token hinter `BLUEPRINT_ADMIN_TOKEN` braucht noch Zugriff auf
   dieses Repository («Repository access»): Themen, Schutz von `main`, Umgebungen und Merge-Regeln sind darum offen (#12).
-- «pages» schlägt fehl: GitHub Pages ist nicht eingeschaltet (`[pages] aktiv = false`), der Workflow liegt trotzdem da.
+- Entscheid 2026-12-24 (Kachel): öffentliche Projektseite (GitHub Pages, Ordner `site/`) ist eingeschaltet.
 - Noch kein Release. Das erste (0.1.0) nur auf ausdrückliche Freigabe.
 - Prüfen: `composer ci:check` und `npm test`, je etwa eine Minute.
 
