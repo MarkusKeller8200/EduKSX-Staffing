@@ -24,7 +24,7 @@
 | Meilenstein | Issues | Status |
 | --- | --- | --- |
 | 0.1.0 – Grundgerüst und Planung | #2: Test durch Markus Keller | Im Test |
-| 0.1.0 – Grundgerüst und Planung | #3 kantonale Werte, #5 Datenschutz | Offen |
+| 0.1.0 – Grundgerüst und Planung | #3 kantonale Werte, #5 Datenschutz, #19 Dependabot-Updates | Offen |
 | 0.2.0 – Anmeldung und Anbindung | #6 Passkeys und OIDC, #7 Anbindung, #8 Mandantentrennung, #9 VZE-Tool, #10 kleinere Fachpunkte | Offen |
 
 ## Technik
