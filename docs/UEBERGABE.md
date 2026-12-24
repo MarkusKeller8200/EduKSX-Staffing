@@ -1,6 +1,6 @@
 # Übergabe an einen neuen Chat – EduKSX-Staffing
 
-Stand: **2026-12-24** – Modul nach dem Konzept umgesetzt, erster Pull Request, noch kein Release.
+Stand: **2026-12-24** – Modul nach dem Konzept umgesetzt, auf `main`, noch kein Release.
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
@@ -11,7 +11,9 @@ danach wird er geschlossen.
 
 **Stand Code und CI**
 
-- Das ganze Modul liegt im ersten Pull Request (Branch `claude/project-thread-pgi91h`).
+- `main` enthält das ganze Modul (#11).
+- Das Secret `BLUEPRINT_ADMIN_TOKEN` fehlt noch: Labels, Schutz von `main`, Umgebungen und GitHub Pages sind darum nicht
+  eingerichtet, «pages» schlägt fehl (#12).
 - Noch kein Release. Das erste (0.1.0) nur auf ausdrückliche Freigabe.
 - Prüfen: `composer ci:check` und `npm test`, je etwa eine Minute.
 
@@ -56,4 +58,4 @@ Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJ
 gehören zusätzlich in AGENTS.md.
 
 - Entscheid 2026-12-24 (Auftrag im Chat): Konzept als Modul umsetzen, inkl. Docker `eduksx-staffing`.
-- SF7 bis SF9: umgesetzt nach Empfehlung, Entscheid offen (#4).
+- Entscheid 2026-12-24 (Kachel): SF7 bis SF9 wie umgesetzt, siehe Konzept (#4).

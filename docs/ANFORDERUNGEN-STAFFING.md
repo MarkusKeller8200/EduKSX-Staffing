@@ -262,8 +262,8 @@ Diese Punkte folgen den Standards der EduKSX-Plattform (EduKSX-Core) und sind be
 
 1. Wer pflegt die kantonalen Parameter je Schuljahr (Abschnitt 2), und wie werden sie gegen die Originaldokumente
    geprüft? Lektionentafel 3. Sek im Original nachtragen.
-2. Wie fein sollen Rollen und Rechte sein (z. B. Stufenleitung mit Teilrechten)?
-3. Gehören Personaldossier/Gespräche in EduKSX-Staffing oder in ein eigenes Modul mit strengeren Rechten?
+2. Rollen und Rechte: je Schule, ohne Teilrechte für Stufenleitungen (SF9, entschieden 24.12.2026, Erledigt 🟢).
+3. Personaldossier und Gespräche bleiben in EduKSX-Staffing, mit eigenen strengen Rechten (SF7, entschieden 24.12.2026, Erledigt 🟢).
 4. Welche Signaturstufe genügt für Stellvertretungs- und Gesprächsdokumente?
 5. Welche Lohn- bzw. Personalsysteme und kantonalen Meldestellen sollen angebunden werden?
 6. Berechnungslogik der Tagesstrukturen (siehe ST-K6).
@@ -302,6 +302,5 @@ Farbcodes oder Symbolleisten.
 | ST-I4, ST-J4 | Formulare und Unterschrift über EduKSX-Sign | Offen |
 | ST-J6, ST-J7 | Vorschläge für Stellvertretungen, Meldung über EduKSX-Connectors | Offen |
 | ST-K6 | Berechnung mit Betreuungsleitungen abstimmen | Offen |
-| ST-L2 | Rechte je Schule anpassen (SF9) | Offen |
 | ST-L3, ST-L7, ST-L8 | Passkey und OIDC, Hosting, Sicherung mit RTO und RPO | Offen |
 | ST-L10 | Abkürzungen über EduKSX-Glossary | Offen |
