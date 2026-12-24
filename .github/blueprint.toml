@@ -348,10 +348,10 @@ label = "blueprint"
 # BLUEPRINT_ADMIN_TOKEN mit Zugriff auf den Blueprint; private Repositorys melden ohne Namen.
 melden = true
 # «Include in the home page» (Releases, Packages, Deployments) hat keine API: von Hand prüfen, dann true setzen
-startseite_geprueft = false
+startseite_geprueft = true
 # Erledigte Einstellungen «von Hand» (Kennungen aus .github/blueprint/von_hand.py, z. B. ["release_immutability",
 # "push_limit"]). Auch durch einen KI-Agenten im eingebauten Browser – nur mit Zustimmung der verantwortlichen Person.
-von_hand_erledigt = []
+von_hand_erledigt = ["release_immutability", "push_limit", "auto_close_issues", "code_review_limits", "sponsorships", "archive_program"]   # geprüft 24.12.2026
 # Bewusste Abweichungen mit Begründung (#169): Kennung aus von_hand.py oder Einstellung «abschnitt.schluessel» →
 # Begründung. Erscheinen auf der Seite «Repository-Einstellungen» als bewusste Ausnahme; ein Schalter «von Hand» gilt
 # dann nicht mehr als offen. Z. B. { release_immutability = "Beta-Installer werden ersetzt", "actions.sha_pinning" = "…" }
@@ -404,7 +404,7 @@ pakete = []
 # Meilensteine per Kommentar /milestone … auf einem Admin-Issue verwalten
 milestone_admin = true
 # Nummer des Admin-Issues – wird beim Anwenden automatisch eingetragen (0 = noch nicht angelegt)
-admin_issue = 0
+admin_issue = 17
 # Wer darf Befehle geben? Die Eigentümerin bzw. der Eigentümer (bei Organisationen: deren Owner) immer; zusätzlich
 # diese Konten, sofern Mitglied bzw. Mitwirkende:r, z. B. ["anna-muster"]
 milestone_admins = []
@@ -423,7 +423,7 @@ oidc_claims = []                  # leer = Standard-Subject; z. B. ["repo", "con
 # öffentlich ist. Workflow pages.yml veröffentlicht den Ordner; fehlt dort index.html, legt apply.py eine einfache
 # Projektseite an. Achtung: auch die Seite eines privaten Repositorys ist öffentlich. Bewusst ohne Seite: aktiv = true
 # und [konformitaet] abweichungen { "pages.aktiv" = "Begründung" } (#221).
-aktiv = false                     # GitHub Pages über Workflow pages.yml
+aktiv = true                      # GitHub Pages über Workflow pages.yml
 ordner = "site"                   # nie «docs» oder Wurzel: Übergabe, Projektstand, Datenschutz (apply.py verweigert es)
 # Unterseite «Repository-Einstellungen» (einstellungen.html, #169): Einstellungen nach den Blueprint-Vorgaben, bewusste
 # Ausnahmen und offene Abweichungen; pages.yml erzeugt sie bei jedem Deploy, nach Änderungen an dieser Datei bzw. einem
