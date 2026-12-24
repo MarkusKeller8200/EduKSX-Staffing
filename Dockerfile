@@ -29,7 +29,7 @@ RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/fra
     && rm -rf node_modules .npmrc
 
 # ---------- Laufzeit ----------
-FROM php:8.5-apache@sha256:482f5e761acf3dae9115046094165205ec33f6492de9d0f1fc714a634f2b2d5e AS app
+FROM php:8.6-apache@sha256:2d32fba858407e43fb6693f2c90054dede2f4277c74380910c4482f4091491ac AS app
 
 # PostgreSQL; SQLite ist in PHP schon enthalten
 RUN apt-get update \
