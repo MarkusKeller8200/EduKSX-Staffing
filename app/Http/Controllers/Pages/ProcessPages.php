@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Pages;
 
 use App\Http\PlanContext;
 use App\Models\PlanResource;
+use App\Services\PlannerDeadlines;
 use App\Services\PlanView;
 use Inertia\Response;
 
@@ -13,13 +14,14 @@ class ProcessPages extends PageController
     public function deadlines(): Response
     {
         return $this->planPage('ablaeufe/jahresablauf', ['deadlines'], fn (PlanContext $context): array => [
+            'is_sent_to_planner' => PlannerDeadlines::isEnabled(),
             'deadlines' => array_values(array_filter($context->rows('deadlines'), fn (array $row): bool => $row['school_year_id'] === $context->plan?->school_year_id)),
         ]);
     }
 
     public function survey(): Response
     {
-        return $this->planPage('ablaeufe/umfrage', ['workload-surveys'], fn (PlanContext $context): array => ['surveys' => $context->rows('workload-surveys'), 'workloads' => $context->view()?->workloads()]);
+        return $this->planPage('ablaeufe/umfrage', ['workload-surveys', 'survey-questions'], fn (PlanContext $context): array => ['surveys' => $context->rows('workload-surveys'), 'questions' => $context->rows('survey-questions'), 'workloads' => $context->view()?->workloads()]);
     }
 
     public function absences(): Response

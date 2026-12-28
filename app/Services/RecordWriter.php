@@ -122,7 +122,7 @@ final readonly class RecordWriter
             return DB::transaction(function () use ($work): PlanningModel {
                 $row = $work();
                 $planId = $row instanceof StaffingPlan ? $row->id : $row->getAttribute('staffing_plan_id');
-                if (is_string($planId) && ! in_array($this->definition->table(), ['care_offerings', 'mid_year_changes'], true)) {
+                if (is_string($planId) && ! in_array($this->definition->table(), ['care_offerings', 'mid_year_changes', 'survey_questions'], true)) {
                     Releases::detectChanges(StaffingPlan::query()->findOrFail($planId));
                 }
 
@@ -245,7 +245,8 @@ final readonly class RecordWriter
     private function checkReferences(array $values, array $fields, string $prefix, ?PlanningModel $parent = null): void
     {
         $planId = $values['staffing_plan_id'] ?? $parent?->getAttribute('staffing_plan_id') ?? ($parent instanceof StaffingPlan ? $parent->id : null);
-        $planId ??= isset($values['staff_member_id']) ? StaffMember::query()->whereKey($values['staff_member_id'])->value('staffing_plan_id') : null;
+        $memberId = $values['staff_member_id'] ?? $parent?->getAttribute('staff_member_id');
+        $planId ??= $memberId !== null ? StaffMember::query()->whereKey($memberId)->value('staffing_plan_id') : null;
         foreach ($fields as $name => $field) {
             $slug = $field->reference();
             $id = $values[$name] ?? null;

@@ -12,6 +12,7 @@ use App\Models\SchoolClass;
 use App\Models\SchoolYear;
 use App\Models\StaffingPlan;
 use App\Models\StaffMember;
+use App\Models\SurveyQuestion;
 use App\Planning\Defaults;
 use App\Planning\PlanLoader;
 use EduKSX\Core\Problem\ProblemException;
@@ -33,7 +34,7 @@ final class Rollover
 
         return DB::transaction(function () use ($source, $year, $withAllocations): StaffingPlan {
             self::yearData($source, $year);
-            $plan = StaffingPlan::query()->create([...$source->only(['school_id', 'student_count', 'social_index', 'gsl_first_year_count', 'gsl_following_year_count', 'therapy_fte']), 'school_year_id' => $year->id, 'status' => 'planning']);
+            $plan = StaffingPlan::query()->create([...$source->only(['school_id', 'social_index', 'gsl_first_year_count', 'gsl_following_year_count', 'therapy_fte']), 'student_count' => $source->updated_student_count ?? $source->student_count, 'school_year_id' => $year->id, 'status' => 'planning']);
             $people = self::people($source, $plan, $year);
             $resources = [];
             foreach (PlanResource::query()->where('staffing_plan_id', $source->id)->get() as $resource) {
@@ -51,6 +52,9 @@ final class Rollover
             }
             foreach (CareOffering::query()->where('staffing_plan_id', $source->id)->get() as $offering) {
                 self::copy($offering, ['staffing_plan_id' => $plan->id]);
+            }
+            foreach (SurveyQuestion::query()->where('staffing_plan_id', $source->id)->where('is_active', true)->get() as $question) {
+                self::copy($question, ['staffing_plan_id' => $plan->id]);
             }
             PlanningLog::add($plan->id, 'plan.created', "Planung aus {$source->schoolYear->name} übernommen");
 

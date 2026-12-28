@@ -30,7 +30,12 @@ class MeController extends Controller
         $survey = $this->current();
         ETag::requireMatch($request, $survey);
         $fields = array_intersect_key($this->definition()->fields, array_flip(Surveys::OWN_FIELDS));
-        Surveys::save($survey, $request->validate(array_map(fn (Field $field): array => ['sometimes', ...$field->rules()], $fields)));
+        Surveys::save($survey, $request->validate([
+            ...array_map(fn (Field $field): array => ['sometimes', ...$field->rules()], $fields),
+            'answers' => ['sometimes', 'array', 'list', 'max:100'],
+            'answers.*.survey_question_id' => ['required', 'uuid', 'distinct'],
+            'answers.*.answer' => ['present', 'nullable', 'string', 'max:1000'],
+        ], attributes: ['answers.*.answer' => '«Antwort»']));
 
         return $this->json($this->definition()->present($survey), 200, $survey);
     }

@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $school_id
  * @property string $school_year_id
  * @property int $student_count
+ * @property int|null $updated_student_count
  * @property string $social_index
  * @property int $gsl_first_year_count
  * @property int $gsl_following_year_count
@@ -30,6 +31,7 @@ class StaffingPlan extends PlanningModel
     {
         return [
             'student_count' => 'integer',
+            'updated_student_count' => 'integer',
             'social_index' => 'decimal:2',
             'gsl_first_year_count' => 'integer',
             'gsl_following_year_count' => 'integer',

@@ -3,14 +3,23 @@ import { Badge, Button, Dialog } from '@eduksx/ui';
 import type { BadgeVariant } from '@eduksx/ui';
 import { useState } from 'react';
 import DataList from '@/components/data-list';
-import { ConfirmButton, Figures } from '@/components/kit';
-import { RecordButton, useForm } from '@/components/record-form';
+import { ConfirmButton, Figures, Section } from '@/components/kit';
+import {
+    DeleteRecordButton,
+    RecordButton,
+    useForm,
+} from '@/components/record-form';
 import AppLayout from '@/layouts/app-layout';
 import { etagOf } from '@/lib/api';
 import { day, num, percent } from '@/lib/format';
 import { labelOf } from '@/lib/record';
 import type { FormField, PageProps, Row } from '@/types/shared';
 import type { WorkloadSummary } from '@/types/planning';
+
+export type Question = { id: string; question: string; is_active: boolean };
+export type Answer = { survey_question_id: string; answer: string };
+
+type QuestionRow = Row & Question & { sort_order: number };
 
 type Survey = Row & {
     staff_member_id: string;
@@ -20,6 +29,7 @@ type Survey = Row & {
     invited_at: string | null;
     reminded_at: string | null;
     submitted_at: string | null;
+    answers: Answer[];
 };
 
 const STATUS: Record<string, { text: string; variant: BadgeVariant }> = {
@@ -32,9 +42,11 @@ const STATUS: Record<string, { text: string; variant: BadgeVariant }> = {
 /** Pensenumfrage durchführen (STF-F-16): einladen, erinnern, lesen, übernehmen. */
 export default function SurveyPage({
     surveys,
+    questions,
     workloads,
 }: {
     surveys: Survey[];
+    questions: QuestionRow[];
     workloads: WorkloadSummary[];
 }) {
     const { planning } = usePage<PageProps>().props;
@@ -214,6 +226,7 @@ export default function SurveyPage({
                     ) : null
                 }
             />
+            <Questions questions={questions} />
             <Dialog
                 open={opened !== undefined}
                 onOpenChange={() => setOpenId(null)}
@@ -221,19 +234,82 @@ export default function SurveyPage({
                 size="lg"
             >
                 {opened?.survey && spec ? (
-                    <Answers survey={opened.survey} fields={spec.fields} />
+                    <Answers
+                        survey={opened.survey}
+                        fields={spec.fields}
+                        questions={questions}
+                    />
                 ) : null}
             </Dialog>
         </AppLayout>
     );
 }
 
+/** Eigene Fragen der Schule (ST-H5); beantwortete lassen sich nur noch abschalten. */
+function Questions({ questions }: { questions: QuestionRow[] }) {
+    return (
+        <Section
+            title="Eigene Fragen"
+            description="Sie erscheinen in der Umfrage nach den festen Angaben. Bitte keine Fragen zu Gesundheit, Familie, Religion oder Politik stellen."
+            action={
+                <RecordButton
+                    resource="survey-questions"
+                    label="Frage erfassen"
+                    variant="outline"
+                    defaults={{ sort_order: questions.length + 1 }}
+                />
+            }
+        >
+            <DataList
+                label="Eigene Fragen"
+                rows={questions.toSorted((a, b) => a.sort_order - b.sort_order)}
+                empty="Keine eigenen Fragen."
+                columns={[
+                    {
+                        key: 'question',
+                        title: 'Frage',
+                        render: (row) => row.question,
+                    },
+                    {
+                        key: 'active',
+                        title: 'Stand',
+                        render: (row) => (
+                            <Badge
+                                variant={row.is_active ? 'success' : 'outline'}
+                            >
+                                {row.is_active ? 'Aktiv' : 'Abgeschaltet'}
+                            </Badge>
+                        ),
+                    },
+                ]}
+                actions={(row) => (
+                    <>
+                        <RecordButton
+                            resource="survey-questions"
+                            record={row}
+                            ariaLabel={`Frage «${row.question}» ändern`}
+                        />
+                        <DeleteRecordButton
+                            resource="survey-questions"
+                            record={row}
+                            name={`Frage «${row.question}»`}
+                            description="Das geht nur, solange niemand geantwortet hat. Sonst schalten Sie die Frage unter «Ändern» ab."
+                        />
+                    </>
+                )}
+            />
+        </Section>
+    );
+}
+
 export function Answers({
     survey,
     fields,
+    questions,
 }: {
-    survey: Row;
+    survey: Row & { answers: Answer[] };
     fields: Record<string, FormField>;
+    questions: Question[];
 }) {
     const show = (field: FormField, value: unknown): string => {
         if (value === null || value === undefined || value === '') {
@@ -253,7 +329,10 @@ export function Answers({
     return (
         <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {Object.entries(fields)
-                .filter(([name]) => name !== 'staff_member_id')
+                .filter(
+                    ([name, field]) =>
+                        name !== 'staff_member_id' && field.type !== 'list',
+                )
                 .map(([name, field]) => (
                     <div key={name}>
                         <dt className="text-sm text-muted-foreground">
@@ -263,6 +342,23 @@ export function Answers({
                         <dd className="whitespace-pre-line">
                             {show(field, survey[name])}
                         </dd>
+                    </div>
+                ))}
+            {questions
+                .map(({ id, question }) => ({
+                    id,
+                    question,
+                    answer: survey.answers.find(
+                        (x) => x.survey_question_id === id,
+                    )?.answer,
+                }))
+                .filter(({ answer }) => answer !== undefined)
+                .map(({ id, question, answer }) => (
+                    <div key={id} className="sm:col-span-2">
+                        <dt className="text-sm text-muted-foreground">
+                            {question}
+                        </dt>
+                        <dd className="whitespace-pre-line">{answer}</dd>
                     </div>
                 ))}
         </dl>

@@ -14,8 +14,9 @@
 | Ressourcen, Budget-Sperre, Freigabe, Vergleich, Anstellung | Im Test | STF-F-12 bis 15 |
 | Pensenumfrage, Stellvertretungen, Mutationen, Tagesstrukturen | Im Test | STF-F-16 bis 18, 21 |
 | Gespräche und Personaldossier mit Einsichtsprotokoll | Im Test | STF-F-19, 20 |
-| Jahresablauf | In Arbeit (Anbindung an `planner` und `flow` fehlt) | STF-F-22 |
-| Excel-Export, VZE-Tool | Im Test (Klassen der Sekundarstufe) | STF-F-23 |
+| Jahresablauf, Fristen an `planner` | In Arbeit (`flow` fehlt) | STF-F-22 |
+| Kredit bei Zunahme, eigene Fragen, Vorschläge für Stellvertretungen | Im Test | ST-Z10, ST-H5, ST-J6 |
+| Excel-Export, VZE-Tool | Im Test (Kindergarten und Primarstufe noch mit dem Original vergleichen) | STF-F-23 |
 | Hilfe und Gesetze, mehrere Schulen, Folgejahr | Im Test | STF-F-24, 25 |
 | Passkeys, Hinweis bei Änderungen am Konto, Nachweis der Löschung | Im Test | STF-NF-02, Auflagen 9, 12, 17, 21 |
 | Listen zum Drucken, Abkürzungen aus EduKSX-Glossary | Im Test | ST-G2, STF-NF-09 |
@@ -27,7 +28,7 @@
 | --- | --- | --- |
 | 0.1.0 – Grundgerüst und Planung | #2: Blueprint und Grundgerüst | Erledigt 🟢 |
 | 0.1.0 – Grundgerüst und Planung | #3 kantonale Werte, #5 Datenschutz, #19 Dependabot-Updates | Offen |
-| 0.2.0 – Anmeldung und Anbindung | #6 OIDC (Passkeys im Test), #7 Anbindung, #8 Row-Level-Security (wartet auf Entscheid DB-E5), #9 VZE-Tool, #10 kleinere Fachpunkte | Offen |
+| 0.2.0 – Anmeldung und Anbindung | #6 OIDC (Passkeys im Test), #7 `connect`, `flow`, `sign`, #8 Row-Level-Security (wartet auf Entscheid DB-E5), #9 weitere Blätter des VZE-Tools, #10 ST-E6, ST-H6, ST-K6 | Offen |
 
 ## Technik
 

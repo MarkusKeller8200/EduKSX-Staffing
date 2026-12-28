@@ -100,17 +100,32 @@ const LAYOUTS = {
             students: columns('F', 'V'),
             subjects: columns('AJ', 'AV'),
         },
+        /**
+         * Je Stufe: Jahrgang, auf der Sekundarstufe mit Abteilung. Kindergarten und Primarstufe sind aus der Lage der
+         * übrigen Stufenspalten (F, H, N) abgeleitet und noch nicht mit dem Original verglichen (ST-Z26).
+         */
         studentColumn: {
-            '1A': 'N',
-            '1B': 'O',
-            '1C': 'P',
-            '2A': 'Q',
-            '2B': 'R',
-            '2C': 'S',
-            '3A': 'T',
-            '3B': 'U',
-            '3C': 'V',
-        } as Record<string, string>,
+            kindergarten: { '1': 'F', '2': 'G' },
+            primary: {
+                '1': 'H',
+                '2': 'I',
+                '3': 'J',
+                '4': 'K',
+                '5': 'L',
+                '6': 'M',
+            },
+            secondary: {
+                '1A': 'N',
+                '1B': 'O',
+                '1C': 'P',
+                '2A': 'Q',
+                '2B': 'R',
+                '2C': 'S',
+                '3A': 'T',
+                '3B': 'U',
+                '3C': 'V',
+            },
+        } as Record<Level, Record<string, string>>,
         standardLessons: {
             '1A': 38,
             '1B': 38,
@@ -121,7 +136,7 @@ const LAYOUTS = {
             '3A': 20,
             '3B': 21,
             '3C': 21,
-        } as Record<string, number>,
+        } as Record<string, number | undefined>,
         specialNeeds: { lessons: 78, pool: 80 },
         levelColumn: { kindergarten: 'F', primary: 'H', secondary: 'N' },
         increases: { from: 90, to: 92, name: 'B' },
@@ -245,11 +260,21 @@ export function plan(
         'Zuteilung an die Schule (VZE)',
     );
     const { classes } = layout;
+    if (level !== 'secondary' && data.classes.length > 0) {
+        notes.push(
+            'Kindergarten und Primarstufe: Die Spalten der Jahrgänge sind noch nicht mit dem Original verglichen. Bitte in Excel prüfen, ob jede Schülerzahl beim richtigen Jahrgang steht.',
+            `Kindergarten und Primarstufe: Die Spalte ${classes.correction} (Korrektur in WL) bitte von Hand ausfüllen, die Standardlektionen des VZE-Tools sind nicht hinterlegt.`,
+        );
+    }
     let poolLessons = 0;
     fit(data.classes, classes.from, classes.to, 'Klassen').forEach((row, i) => {
         const at = classes.from + i;
-        const key = `${row.grade}${row.track ?? ''}`;
-        const column = layout.studentColumn[key];
+        const key =
+            level === 'secondary'
+                ? `${row.grade}${row.track ?? ''}`
+                : String(row.grade);
+        const column = layout.studentColumn[level][key];
+        const standard = layout.standardLessons[key];
         const area = 'Klassenbildung';
         const label = `Klasse ${row.code}`;
         if (!column) {
@@ -259,10 +284,6 @@ export function plan(
 
             return;
         }
-        const correction = round(
-            (row.lessons || layout.standardLessons[key]) -
-                layout.standardLessons[key],
-        );
         put(
             unit.sheet,
             classes.building + at,
@@ -284,13 +305,15 @@ export function plan(
             area,
             `${label}: Schülerzahl`,
         );
-        put(
-            unit.sheet,
-            classes.correction + at,
-            correction,
-            area,
-            `${label}: Korrektur in WL (${round(row.lessons)} geplant, Standard ${layout.standardLessons[key]})`,
-        );
+        if (level === 'secondary' && standard !== undefined) {
+            put(
+                unit.sheet,
+                classes.correction + at,
+                round((row.lessons || standard) - standard),
+                area,
+                `${label}: Korrektur in WL (${round(row.lessons)} geplant, Standard ${standard})`,
+            );
+        }
         put(
             unit.sheet,
             classes.pool + at,
@@ -442,6 +465,105 @@ export function plan(
     }
 
     return { cells, notes };
+}
+
+export type FoundClass = {
+    row: number;
+    /** Klassenlehrperson oder Klasse, wie im VZE-Tool eingetragen */
+    name: string;
+    /** «1A» auf der Sekundarstufe, sonst Jahrgang; mehrere bei gemischten Klassen */
+    grades: { level: Level; key: string }[];
+    student_count: number;
+};
+
+/** Klassen einer Schuleinheit aus einem ausgefüllten VZE-Tool lesen (ST-Z26). */
+export async function readClasses(
+    book: XlsxTemplate,
+    version: string,
+    unit: Unit,
+): Promise<FoundClass[]> {
+    const { classes, studentColumn } = LAYOUTS[version as Version];
+    const columnOf = (Object.keys(studentColumn) as Level[]).flatMap((level) =>
+        Object.entries(studentColumn[level]).map(([key, column]) => ({
+            level,
+            key,
+            column,
+        })),
+    );
+    const found: FoundClass[] = [];
+    for (const row of range(classes.from, classes.to)) {
+        const grades: FoundClass['grades'] = [];
+        let count = 0;
+        for (const { level, key, column } of columnOf) {
+            const value = Number(
+                (await book.get(unit.sheet, column + row)) ?? 0,
+            );
+            if (value > 0) {
+                grades.push({ level, key });
+                count += value;
+            }
+        }
+        if (count > 0) {
+            found.push({
+                row,
+                name: text(await book.get(unit.sheet, classes.name + row)),
+                grades,
+                student_count: count,
+            });
+        }
+    }
+
+    return found;
+}
+
+/**
+ * Zeilen des VZE-Tools den Klassen der Planung zuordnen: über den Namen, sonst über den Jahrgang, wenn er auf beiden
+ * Seiten nur einmal offen ist. Alles andere wählt die Person selbst.
+ */
+export function matchClasses(
+    found: FoundClass[],
+    data: VzeData,
+): Record<number, string> {
+    const result: Record<number, string> = {};
+    const open = new Set(data.classes.map((x) => x.code));
+    const take = (row: FoundClass, code: string): void => {
+        result[row.row] = code;
+        open.delete(code);
+    };
+    const keyOf = (x: VzeData['classes'][number]): string =>
+        data.school_level === 'secondary'
+            ? `${x.grade}${x.track ?? ''}`
+            : String(x.grade);
+    const gradeOf = (x: FoundClass): string | null =>
+        x.grades.length === 1 && x.grades[0].level === data.school_level
+            ? x.grades[0].key
+            : null;
+    for (const row of found) {
+        const same = data.classes.filter(
+            (x) =>
+                open.has(x.code) &&
+                row.name !== '' &&
+                [x.teachers, x.code, `Klasse ${x.code}`].includes(row.name),
+        );
+        if (same.length === 1) {
+            take(row, same[0].code);
+        }
+    }
+    const left = found.filter((x) => !(x.row in result));
+    const candidates = data.classes.filter((x) => open.has(x.code));
+    for (const row of left) {
+        const key = gradeOf(row);
+        const same = candidates.filter((x) => keyOf(x) === key);
+        if (
+            key !== null &&
+            same.length === 1 &&
+            left.filter((x) => gradeOf(x) === key).length === 1
+        ) {
+            take(row, same[0].code);
+        }
+    }
+
+    return result;
 }
 
 /** Alle Eingabezellen der Schuleinheit, die `plan` beschreiben kann; sie werden vor dem Ausfüllen geleert. */

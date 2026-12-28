@@ -1,5 +1,6 @@
-import { Field, Input } from '@eduksx/ui';
+import { Alert, Badge, Button, Dialog, Field, Input } from '@eduksx/ui';
 import { useState } from 'react';
+import { ActionError, useAction } from '@/components/action-provider';
 import DataList from '@/components/data-list';
 import { FormDialog } from '@/components/kit';
 import {
@@ -8,8 +9,8 @@ import {
     useForm,
 } from '@/components/record-form';
 import AppLayout from '@/layouts/app-layout';
-import { etagOf } from '@/lib/api';
-import { day, num, today } from '@/lib/format';
+import { api, etagOf } from '@/lib/api';
+import { day, num, percent, today } from '@/lib/format';
 import { labelOf } from '@/lib/record';
 import type { Names, Row } from '@/types/shared';
 
@@ -128,6 +129,10 @@ export default function Absences({
                     spec?.can_write
                         ? (row) => (
                               <>
+                                  <SuggestionsButton
+                                      absence={row}
+                                      name={people[row.staff_member_id]}
+                                  />
                                   <ReportButton
                                       absence={row}
                                       name={people[row.staff_member_id]}
@@ -148,6 +153,146 @@ export default function Absences({
                 }
             />
         </AppLayout>
+    );
+}
+
+type Suggestion = {
+    staff_member_id: string;
+    name: string;
+    is_pool: boolean;
+    subjects: string[];
+    total_percent: number;
+    free_lessons: number;
+    blocked_times: string | null;
+};
+
+/** Vorschläge aus der eigenen Planung (ST-J6); entscheiden muss die Schulleitung. */
+function SuggestionsButton({
+    absence,
+    name,
+}: {
+    absence: Absence;
+    name: string;
+}) {
+    const [isOpen, setIsOpen] = useState(false);
+    const [error, setError] = useState('');
+    const [found, setFound] = useState<{
+        subjects: string[];
+        data: Suggestion[];
+    } | null>(null);
+    const action = useAction();
+    const open = async (): Promise<void> => {
+        setIsOpen(true);
+        setFound(null);
+        setError('');
+        action.reset();
+        const result = await api<{ subjects: string[]; data: Suggestion[] }>(
+            'GET',
+            `org/absences/${absence.id}/substitutes`,
+        );
+        setFound(result.data);
+        setError(result.detail);
+    };
+
+    return (
+        <>
+            <Button
+                size="sm"
+                variant="ghost"
+                aria-label={`Vorschläge für die Vertretung von ${name}`}
+                onClick={() => void open()}
+            >
+                Vorschläge
+            </Button>
+            <Dialog
+                open={isOpen}
+                onOpenChange={setIsOpen}
+                title={`Vertretung für ${name}`}
+                description={`${num(absence.weekly_lessons)} WL, ${day(absence.valid_from)} bis ${day(absence.valid_until)}${found && found.subjects.length > 0 ? `. Fächer: ${found.subjects.join(', ')}` : ''}. Vorgeschlagen werden Personen dieser Planung, die in der Zeit nicht selbst fehlen oder vertreten.`}
+                size="lg"
+            >
+                <ActionError action={action} />
+                {error ? (
+                    <Alert variant="destructive" announce>
+                        {error}
+                    </Alert>
+                ) : found === null ? (
+                    <p role="status" className="text-muted-foreground">
+                        Vorschläge werden gesucht …
+                    </p>
+                ) : found.data.length === 0 ? (
+                    <p className="text-muted-foreground">
+                        Niemand in dieser Planung passt.
+                    </p>
+                ) : (
+                    <ul className="flex flex-col divide-y divide-border">
+                        {found.data.map((x) => (
+                            <li
+                                key={x.staff_member_id}
+                                className="flex flex-wrap items-center justify-between gap-2 py-3"
+                            >
+                                <div className="min-w-0">
+                                    <span className="font-medium">
+                                        {x.name}
+                                    </span>{' '}
+                                    {x.is_pool ? (
+                                        <Badge variant="info">Pool</Badge>
+                                    ) : null}
+                                    <span className="block text-sm text-muted-foreground">
+                                        {[
+                                            x.subjects.length > 0
+                                                ? `Fächer: ${x.subjects.join(', ')}`
+                                                : 'keine gemeinsamen Fächer',
+                                            `Pensum ${percent(x.total_percent)}`,
+                                            `noch ${num(x.free_lessons)} WL möglich`,
+                                        ].join(' · ')}
+                                    </span>
+                                    {x.blocked_times ? (
+                                        <span className="block text-sm">
+                                            Sperrzeiten: {x.blocked_times}
+                                        </span>
+                                    ) : null}
+                                </div>
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    disabled={
+                                        action.isBusy ||
+                                        x.staff_member_id ===
+                                            absence.substitute_id
+                                    }
+                                    aria-label={`${x.name} einsetzen`}
+                                    onClick={() =>
+                                        void action
+                                            .run(
+                                                'PATCH',
+                                                `org/absences/${absence.id}`,
+                                                {
+                                                    body: {
+                                                        substitute_id:
+                                                            x.staff_member_id,
+                                                    },
+                                                    etag: etagOf(absence),
+                                                    done: `${x.name} eingesetzt`,
+                                                },
+                                            )
+                                            .then((saved) =>
+                                                saved
+                                                    ? setIsOpen(false)
+                                                    : undefined,
+                                            )
+                                    }
+                                >
+                                    {x.staff_member_id === absence.substitute_id
+                                        ? 'Eingesetzt'
+                                        : 'Einsetzen'}
+                                </Button>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </Dialog>
+        </>
     );
 }
 

@@ -18,6 +18,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - VZE-Tool des Volksschulamts im Browser befüllen, nur in den Eingabezellen. Export der Planung als Excel.
 - Anmelden und Bestätigen mit Passkey, zusätzlich zur Authenticator-App.
 - Pensenübersicht und Präsenzliste zum Drucken, als PDF und im Excel.
+- Stellenplan: neue Schülerzahl nach dem Stichtag mit möglichem Kredit aus dem Stellenpool.
+- Pensenumfrage mit eigenen Fragen der Schule.
+- Vorschläge für Stellvertretungen nach Pool, Fächern und freiem Pensum.
+- VZE-Tool: Klassen von Kindergarten und Primarstufe; Schülerzahlen aus einer ausgefüllten Datei übernehmen.
+- Fristen als Termine in EduKSX-Planner (`PLANNER_URL`, `PLANNER_TOKEN`), Soll-Arbeitszeit aus freigegebenen Pensen in der API.
 - Abkürzungen in Erklärungen, Hilfe und Gesetzen aus EduKSX-Glossary, in Produktion ab Werk aus.
 - Mehrere Schulen und Schuljahre, Übernahme ins Folgejahr, Papierkorb.
 - Schnittstelle `/api/v1` mit OpenAPI 3.1, Darstellung unter `/api/docs` und Postman-Sammlung.

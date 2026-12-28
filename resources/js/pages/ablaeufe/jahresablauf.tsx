@@ -21,7 +21,13 @@ type Deadline = Row & {
 };
 
 /** Fristen der Planung (STF-F-22). */
-export default function Deadlines({ deadlines }: { deadlines: Deadline[] }) {
+export default function Deadlines({
+    deadlines,
+    is_sent_to_planner,
+}: {
+    deadlines: Deadline[];
+    is_sent_to_planner: boolean;
+}) {
     const { planning } = usePage<PageProps>().props;
     const canWrite = useForm('deadlines')?.can_write;
     const now = today();
@@ -30,7 +36,7 @@ export default function Deadlines({ deadlines }: { deadlines: Deadline[] }) {
     return (
         <AppLayout
             title="Jahresablauf"
-            lead={`Fristen der Planung für das Schuljahr ${planning?.school_year}.`}
+            lead={`Fristen der Planung für das Schuljahr ${planning?.school_year}.${is_sent_to_planner ? ' Sie erscheinen auch als Termine in EduKSX-Planner.' : ''}`}
             actions={
                 <RecordButton
                     resource="deadlines"

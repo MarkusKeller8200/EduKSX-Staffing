@@ -42,7 +42,7 @@ Lehrpersonalverordnung (LPVO), Volksschulverordnung (VSV).
 | ST-Z7 | IF-Mindestangebot KG 0.4, Primar 0.5 VZE je 100 SuS, Sek nach Gemeinde; Therapien höchstens KG 0.6, Primar 0.4, Sek 0.1 VZE je 100 SuS; nicht genutzte Therapie-VZE mit Bewilligung in IF umlagerbar (gleiche Stufe). | EMPFOHLEN | ◐ |
 | ST-Z8 | DaZ-Aufnahmeunterricht ausserhalb der VZE: KG 0.5–0.75 WL, Primar/Sek 1. Jahr 2 WL, 2./3. Jahr 0.5–0.75 WL je Schüler/in. | EMPFOHLEN | ✓ |
 | ST-Z9 | Ressourcen ausserhalb des Berufsauftrags getrennt führen (z. B. Vikariate, DaZ-Aufnahmeunterricht, Therapien, Klassen- und Schulassistenzen, Aufgabenstunde, Tagesstrukturen, Schulsozialarbeit, Schulverwaltung). | EMPFOHLEN | ✓ |
-| ST-Z10 | Kredit bei Zunahme um ≥ 5 Schüler/innen (zusätzliche SuS × Sozialindex / 100 / Basiswert) und Stellenpool-Gesuch; Rückforderung bei Rückgang. | OFFEN | – |
+| ST-Z10 | Kredit bei Zunahme um ≥ 5 Schüler/innen (zusätzliche SuS × Sozialindex / 100 / Basiswert) und Stellenpool-Gesuch; Rückforderung bei Rückgang. | OFFEN | ✓ |
 | ST-Z11 | Weitere Zusatzressourcen (ISR, QUIMS bis 75 % des Staatsbeitrags, PICTS) als eigene Ressourcentypen. | OFFEN | – |
 
 ### 2.2 Klassenbildung und Lektionentafel
@@ -72,7 +72,7 @@ Lehrpersonalverordnung (LPVO), Volksschulverordnung (VSV).
 | ST-Z22 | Jahresablauf mit Fristen: Stichtag Schülerzahlen 15.9.; Beschäftigungsgrad vor Weihnachten klären; Stellenplan, Zusammenstellung VZE und VZE-Tool bis 15.2.; Korrekturen Schülerzahlen/Kredit/Umlagerung bis 30.6.; Klassenbildung vor den Sommerferien; Vakanzen bis 30.9. | EMPFOHLEN | ✓ |
 | ST-Z23 | Export im Format der kantonalen Unterlagen («Zusammenstellung VZE», «VZE Mutationen»); Stellen erst besetzen, wenn die VZE innerhalb der zugeteilten liegen. | EMPFOHLEN | ◐ |
 | ST-Z25 | **VZE-Tool des VSA exakt befüllen:** Die Schulgemeinde lädt das jährlich vom VSA gelieferte Excel-Tool; EduKSX-Staffing schreibt die Planung (Klassenbildung je Schuleinheit, Gestaltungspool, IF, Erhöhung Beschäftigungsgrad, Vikariate aus dem Gestaltungspool, Blatt Schulleitung, Kontrolle Sonderpädagogik) nur in die Eingabezellen. Formatierung, Formeln, Kommentare, Blattschutz und ausgeblendete Blätter bleiben unverändert; Excel rechnet beim Öffnen neu. Zellbelegung je Tool-Version (ab VSA 2.19). Datei wird nur lokal verarbeitet. | BESCHLOSSEN | ✓ |
-| ST-Z26 | Weitere Blätter des VZE-Tools befüllen (Abteilungen und Anforderungsstufen, kommunale Erweiterung, Zus. ISR, Antrag zusätzliche VZE) und Eingaben aus einem bestehenden VZE-Tool übernehmen (Import). | OFFEN | – |
+| ST-Z26 | Weitere Blätter des VZE-Tools befüllen (Abteilungen und Anforderungsstufen, kommunale Erweiterung, Zus. ISR, Antrag zusätzliche VZE) und Eingaben aus einem bestehenden VZE-Tool übernehmen (Import). | OFFEN | ◐ |
 | ST-Z24 | Mutationen während des Schuljahres: was, warum, Lektionen, Quelle (Gestaltungspool/Stellenpool), Person, Startdatum (Montag); erst nach Bewilligung ins Personalsystem. | EMPFOHLEN | ✓ |
 
 **Quellen (Kanton Zürich, Bildungsdirektion, Volksschulamt):**
@@ -170,7 +170,7 @@ Schuljahr gepflegt**.
 |---|---|---|---|
 | ST-G1 | Jede Liste als interaktive Ansicht und als Tabelle; Filter nach Anstellung, Status, Klasse, Ressource. | EMPFOHLEN | ◐ |
 | ST-G2 | Exporte: Personalliste (je Person bzw. je Anstellung), Ressourcen, Berufsauftrag, Präsenzlisten (CSV/XLSX), Pensenübersicht (PDF). | EMPFOHLEN | ◐ |
-| ST-G3 | Vorlage für die Arbeitszeiterfassung; die Erfassung selbst gehört zu **EduKSX-Time**. | EMPFOHLEN | – |
+| ST-G3 | Vorlage für die Arbeitszeiterfassung; die Erfassung selbst gehört zu **EduKSX-Time**. | EMPFOHLEN | ◐ |
 
 ## 10. Pensenumfrage
 
@@ -180,7 +180,7 @@ Schuljahr gepflegt**.
 | ST-H2 | Angaben: Weiterbeschäftigung, Pensenwunsch (Lektionen/Prozent), Stufen und Fächer, Klassen- und Aufgabenwünsche, Interesse Klassenlehrperson, verbindliche Sperrzeiten, bevorzugte freie Zeiten, Bemerkungen. | EMPFOHLEN | ✓ |
 | ST-H3 | Zusammenfassung für die Planung; Pensenwunsch neben dem geplanten Pensum. | EMPFOHLEN | ✓ |
 | ST-H4 | Eingereichte Angaben nachbearbeiten (mit Verlauf). | EMPFOHLEN | – |
-| ST-H5 | Eigene Fragen je Schule ergänzen. | OFFEN | – |
+| ST-H5 | Eigene Fragen je Schule ergänzen. | OFFEN | ✓ |
 | ST-H6 | Sperrzeiten an ein Stundenplanmodul weitergeben. | OFFEN | – |
 
 ## 11. Personaldossier und Mitarbeitendengespräche
@@ -206,7 +206,7 @@ Personen; jede Einsicht wird protokolliert.
 | ST-J3 | Übersicht aller Ausfälle und Einsätze; Rapporte der geleisteten Einsätze. | EMPFOHLEN | ✓ |
 | ST-J4 | Formulare vorausfüllen; Unterschrift über **EduKSX-Sign**. | EMPFOHLEN | ◐ |
 | ST-J5 | Ablauf: erfasst → geplant → unterschrieben → an Schulverwaltung → an Kanton gemeldet. | EMPFOHLEN | ✓ |
-| ST-J6 | Vorschläge für verfügbare Stellvertretungen (Pool, Sperrzeiten, Fächer). | OFFEN | – |
+| ST-J6 | Vorschläge für verfügbare Stellvertretungen (Pool, Sperrzeiten, Fächer). | OFFEN | ✓ |
 | ST-J7 | Meldung an die kantonale Stelle über **EduKSX-Connectors**, soweit der Kanton eine anbietet. | ZU PRÜFEN | – |
 
 ## 13. Tagesstrukturen
@@ -293,14 +293,18 @@ Farbcodes oder Symbolleisten.
 | Punkte | Was fehlt | Status |
 |---|---|---|
 | ST-Z2, ST-Z3, ST-Z13, ST-P4 | Werte mit den Originaldokumenten abgleichen; in der Anwendung als «ungeprüft» markiert | Offen |
-| ST-Z10 | Kredit bei Zunahme der Schülerzahl, Stellenpool-Gesuch | Offen |
-| ST-Z26 | weitere Blätter des VZE-Tools, Import daraus; Klassen von Kindergarten und Primarstufe im VZE-Tool | Offen |
-| ST-E6 | Mehrferien als Ressource | Offen |
-| ST-F7, ST-G3 | Ablauf in EduKSX-Flow, Soll für EduKSX-Time | Offen |
+| ST-Z10 | Kredit bei Zunahme der Schülerzahl im Stellenplan; das Gesuch selbst geht von Hand ans Volksschulamt | Im Test |
+| ST-Z26 | Klassen von Kindergarten und Primarstufe (Spalten noch mit dem Original vergleichen), Schülerzahlen aus einem ausgefüllten Tool | Im Test |
+| ST-Z26 | Abteilungen und Anforderungsstufen, kommunale Erweiterung, Zus. ISR, Antrag zusätzliche VZE: Zellbelegung braucht das Original | Offen |
+| ST-E6 | Mehrferien als Ressource; ZU PRÜFEN, ob und wie Schulen das regeln (ST-Z18 ersetzt die Rechnung heute) | Offen |
+| ST-F7 | Ablauf in EduKSX-Flow | Offen |
+| ST-G3 | Soll aus freigegebenen Pensen in der API (`target-hours`); der Empfänger EduKSX-Time fehlt | In Arbeit |
 | ST-G2 | Pensenübersicht und Präsenzliste unter `/planung/listen` (Druck oder PDF) und im Excel | Im Test |
-| ST-H5, ST-H6 | eigene Fragen je Schule, Sperrzeiten an den Stundenplan | Offen |
+| ST-H5 | eigene Fragen je Schule in der Pensenumfrage | Im Test |
+| ST-H6 | Sperrzeiten an den Stundenplan; der Empfänger fehlt, Inhalt ZU PRÜFEN | Offen |
 | ST-I4, ST-J4 | Formulare und Unterschrift über EduKSX-Sign | Offen |
-| ST-J6, ST-J7 | Vorschläge für Stellvertretungen, Meldung über EduKSX-Connectors | Offen |
+| ST-J6 | Vorschläge nach Pool, Fächern und freiem Pensum, mit Sperrzeiten für die Schulleitung | Im Test |
+| ST-J7 | Meldung über EduKSX-Connectors | Offen |
 | ST-K6 | Berechnung mit Betreuungsleitungen abstimmen | Offen |
 | ST-L3 | Passkey ist da; Anmeldung über den Mandanten der Schule (OIDC) fehlt | In Arbeit |
 | ST-L7, ST-L8 | Hosting, Sicherung mit RTO und RPO | Offen |

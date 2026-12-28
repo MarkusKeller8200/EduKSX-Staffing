@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\PlannerDeadlines;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -17,6 +18,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Deadline extends PlanningModel
 {
+    protected static function booted(): void
+    {
+        static::saved(PlannerDeadlines::changed(...));
+        static::deleted(PlannerDeadlines::changed(...));
+    }
+
     protected function casts(): array
     {
         return [

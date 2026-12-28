@@ -43,6 +43,7 @@ Route::middleware(['auth', 'throttle:api'])->group(function (): void {
                 Route::get('staffing-plans/{id}/workloads', 'workloads');
                 Route::get('staffing-plans/{id}/checks', 'checks');
                 Route::get('staffing-plans/{id}/vze-tool', 'vzeTool');
+                Route::get('staffing-plans/{id}/target-hours', 'targetHours');
                 Route::get('staff-members/{id}/workload', 'workload');
                 Route::get('releases/{id}/comparison', 'comparison');
             });
@@ -63,6 +64,7 @@ Route::middleware(['auth', 'throttle:api'])->group(function (): void {
                 Route::post('workload-surveys/invitations', 'invite');
                 Route::post('workload-surveys/{id}/application', 'applySurvey');
             });
+            Route::get('absences/{id}/substitutes', 'substitutes')->middleware('can:absences.write');
             Route::post('absences/{id}/reports', 'report')->middleware('can:absences.write');
         });
         Route::controller(SettingsController::class)->group(function (): void {

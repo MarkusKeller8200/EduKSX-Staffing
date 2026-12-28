@@ -25,10 +25,11 @@ Einsatzplanung, Anstellung und Personalführung. Schülerinnen und Schüler komm
 | Quelle | Daten | Ablage | Empfänger | Status |
 | --- | --- | --- | --- | --- |
 | Schulleitung | Funktion, Geburtsdatum (Altersentlastung), Pensum, Einsätze, Ämter | Datenbank der Schule | Schulverwaltung; die Person nach der Freigabe | Im Test |
-| Mitarbeitende | Pensenumfrage: Wünsche, Sperrzeiten, freie Tage | Datenbank der Schule | Schulleitung | Im Test |
+| Mitarbeitende | Pensenumfrage: Wünsche, Sperrzeiten, freie Tage, Antworten auf eigene Fragen der Schule (nicht zu Gesundheit, Familie, Religion oder Politik) | Datenbank der Schule | Schulleitung | Im Test |
 | Schulleitung, Schulverwaltung | Ausfälle: Zeitraum und Kategorie, nie eine Diagnose | Datenbank der Schule | Schulleitung, Schulverwaltung | Im Test |
 | Schulleitung | Gespräche, Dossiereinträge mit Verweis auf die Ablage | Datenbank der Schule | Schulverwaltung nur Anstellung und Freigegebenes; die Person nur Freigegebenes | Im Test |
 | Anwendung | Planung als Excel, ohne Geburtsdaten und Bemerkungen | Rechner der Person | Schulleitung, Schulverwaltung | Im Test |
+| Schulverwaltung | Fristen: Datum, Titel, Stand, ohne Namen | Datenbank der Schule | EduKSX-Planner, wenn angebunden | Im Test |
 | VZE-Tool | Planungszahlen je Klasse | nur im Browser, die Datei verlässt den Rechner nicht | Volksschulamt durch die Schule | Im Test |
 
 Offen: Hosting (Ort, Anbieter), Verzeichnis der Bearbeitungstätigkeiten.

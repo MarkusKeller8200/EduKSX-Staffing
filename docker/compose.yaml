@@ -20,6 +20,9 @@ services:
             STAFFING_RETENTION_ABSENCE_YEARS: ${STAFFING_RETENTION_ABSENCE_YEARS:-5}
             STAFFING_RETENTION_DOSSIER_YEARS: ${STAFFING_RETENTION_DOSSIER_YEARS:-10}
             STAFFING_RETENTION_TRASH_DAYS: ${STAFFING_RETENTION_TRASH_DAYS:-90}
+            # Fristen als Termine in EduKSX-Planner (docs/DEPLOY.md)
+            PLANNER_URL: ${PLANNER_URL:-}
+            PLANNER_TOKEN: ${PLANNER_TOKEN:-}
             # Abkürzungen aus EduKSX-Glossary erst nach der Datenschutzprüfung (docs/DATENSCHUTZ.md)
             GLOSSARY_EMBED_ENABLED: ${GLOSSARY_EMBED_ENABLED:-false}
             DB_CONNECTION: pgsql

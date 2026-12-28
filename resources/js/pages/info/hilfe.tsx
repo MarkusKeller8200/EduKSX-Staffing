@@ -182,6 +182,10 @@ export default function Help() {
                     in Excel und kontrollieren Sie sie, bevor Sie sie
                     einreichen.
                 </p>
+                <p>
+                    Ist die Datei schon ausgefüllt, übernehmen Sie auf derselben
+                    Seite die Schülerzahlen in die Klassen der Planung.
+                </p>
             </InfoSection>
             <InfoSection id="jahr" title="Während des Schuljahrs">
                 <ul>
@@ -189,8 +193,9 @@ export default function Help() {
                         <a href="/ablaeufe/stellvertretungen">
                             Stellvertretungen
                         </a>
-                        : Ausfall, Vertretung und gehaltene Lektionen. Schreiben
-                        Sie nie eine Diagnose auf.
+                        : Ausfall, Vertretung und gehaltene Lektionen.
+                        «Vorschläge» zeigt, wer Fächer und freies Pensum hat.
+                        Schreiben Sie nie eine Diagnose auf.
                     </li>
                     <li>
                         <a href="/ablaeufe/mutationen">Mutationen</a>:
@@ -198,7 +203,8 @@ export default function Help() {
                     </li>
                     <li>
                         <a href="/ablaeufe/jahresablauf">Jahresablauf</a>: was
-                        bis wann zu tun ist.
+                        bis wann zu tun ist. Ist EduKSX-Planner angebunden,
+                        stehen die Fristen auch dort als Termine.
                     </li>
                 </ul>
             </InfoSection>

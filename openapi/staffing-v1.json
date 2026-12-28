@@ -2851,6 +2851,166 @@
                 ]
             }
         },
+        "/api/v1/org/staffing-plans/{id}/target-hours": {
+            "get": {
+                "operationId": "listPlanTargetHours",
+                "summary": "Soll-Arbeitszeit aus freigegebenen Pensen",
+                "description": "Soll-Arbeitszeit aus freigegebenen Pensen.",
+                "tags": [
+                    "Freigaben"
+                ],
+                "x-eduksx-ability": "planning.read_school",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "0198f2a4-7c1e-7b3a-9d52-3f6a1b2c4d5e"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Erfolg",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TargetHours"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Nicht angemeldet",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Kein Recht oder Anfrage nicht aus der Anwendung",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Nicht gefunden oder nicht sichtbar",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Zu viele Anfragen",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/org/absences/{id}/substitutes": {
+            "get": {
+                "operationId": "listAbsenceSubstitutes",
+                "summary": "Vorschläge für eine Stellvertretung",
+                "description": "Vorschläge für eine Stellvertretung.",
+                "tags": [
+                    "Abläufe"
+                ],
+                "x-eduksx-ability": "absences.write",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "0198f2a4-7c1e-7b3a-9d52-3f6a1b2c4d5e"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Erfolg",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SubstituteList"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Nicht angemeldet",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Kein Recht oder Anfrage nicht aus der Anwendung",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Nicht gefunden oder nicht sichtbar",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Zu viele Anfragen",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ]
+            }
+        },
         "/api/v1/org/absences/{id}/reports": {
             "post": {
                 "operationId": "reportAbsenceLessons",
@@ -12539,6 +12699,536 @@
                 ]
             }
         },
+        "/api/v1/org/survey-questions": {
+            "get": {
+                "operationId": "listSurveyQuestions",
+                "summary": "Eigene Frage: Liste",
+                "description": "Eigene Frage: Liste.",
+                "tags": [
+                    "Abläufe"
+                ],
+                "x-eduksx-ability": "surveys.manage",
+                "parameters": [
+                    {
+                        "name": "staffing_plan_id",
+                        "in": "query",
+                        "required": false,
+                        "description": "nur Einträge mit diesem Verweis",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "0198f2a4-7c1e-7b3a-9d52-3f6a1b2c4d5e"
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "description": "created_at oder updated_at, mit «-» absteigend",
+                        "schema": {
+                            "type": "string",
+                            "default": "created_at"
+                        },
+                        "example": "-updated_at"
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "description": "Cursor aus meta",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "eyJpZCI6MTIwfQ"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Einträge je Seite",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 200,
+                            "default": 50
+                        },
+                        "example": 50
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Erfolg",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SurveyQuestionPage"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Nicht angemeldet",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Kein Recht oder Anfrage nicht aus der Anwendung",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Angaben unvollständig oder falsch",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Zu viele Anfragen",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ]
+            },
+            "post": {
+                "operationId": "createSurveyQuestion",
+                "summary": "Eigene Frage anlegen",
+                "description": "Eigene Frage anlegen.",
+                "tags": [
+                    "Abläufe"
+                ],
+                "x-eduksx-ability": "surveys.manage",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SurveyQuestionInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Erfolg",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SurveyQuestion"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Nicht angemeldet",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Kein Recht oder Anfrage nicht aus der Anwendung",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Passt nicht zum Stand der Daten",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Angaben unvollständig oder falsch",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Zu viele Anfragen",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/org/survey-questions/{id}": {
+            "get": {
+                "operationId": "getSurveyQuestion",
+                "summary": "Eigene Frage lesen",
+                "description": "Eigene Frage lesen.",
+                "tags": [
+                    "Abläufe"
+                ],
+                "x-eduksx-ability": "surveys.manage",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "0198f2a4-7c1e-7b3a-9d52-3f6a1b2c4d5e"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Erfolg",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SurveyQuestion"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Nicht angemeldet",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Kein Recht oder Anfrage nicht aus der Anwendung",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Nicht gefunden oder nicht sichtbar",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Zu viele Anfragen",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ]
+            },
+            "patch": {
+                "operationId": "updateSurveyQuestion",
+                "summary": "Eigene Frage ändern",
+                "description": "Eigene Frage ändern.",
+                "tags": [
+                    "Abläufe"
+                ],
+                "x-eduksx-ability": "surveys.manage",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "0198f2a4-7c1e-7b3a-9d52-3f6a1b2c4d5e"
+                    },
+                    {
+                        "name": "If-Match",
+                        "in": "header",
+                        "required": true,
+                        "description": "ETag des gelesenen Stands",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "\"0198f2a4-7c1e-7b3a-9d52-3f6a1b2c4d5e.3\""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SurveyQuestionChanges"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Erfolg",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SurveyQuestion"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Nicht angemeldet",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Kein Recht oder Anfrage nicht aus der Anwendung",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Nicht gefunden oder nicht sichtbar",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Passt nicht zum Stand der Daten",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Inzwischen geändert",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Angaben unvollständig oder falsch",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "428": {
+                        "description": "If-Match fehlt",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Zu viele Anfragen",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ]
+            },
+            "delete": {
+                "operationId": "deleteSurveyQuestion",
+                "summary": "Eigene Frage löschen",
+                "description": "Eigene Frage löschen.",
+                "tags": [
+                    "Abläufe"
+                ],
+                "x-eduksx-ability": "surveys.manage",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "example": "0198f2a4-7c1e-7b3a-9d52-3f6a1b2c4d5e"
+                    },
+                    {
+                        "name": "If-Match",
+                        "in": "header",
+                        "required": true,
+                        "description": "ETag des gelesenen Stands",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "\"0198f2a4-7c1e-7b3a-9d52-3f6a1b2c4d5e.3\""
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Erfolg ohne Inhalt"
+                    },
+                    "401": {
+                        "description": "Nicht angemeldet",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Kein Recht oder Anfrage nicht aus der Anwendung",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Nicht gefunden oder nicht sichtbar",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Passt nicht zum Stand der Daten",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "description": "Inzwischen geändert",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "428": {
+                        "description": "If-Match fehlt",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Zu viele Anfragen",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Problem"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ]
+            }
+        },
         "/api/v1/org/workload-surveys": {
             "get": {
                 "operationId": "listWorkloadSurveys",
@@ -18246,6 +18936,28 @@
                     "links"
                 ]
             },
+            "OwnAnswerInput": {
+                "type": "object",
+                "properties": {
+                    "survey_question_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Kennung"
+                    },
+                    "answer": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 1000,
+                        "example": "Dienstag"
+                    }
+                },
+                "required": [
+                    "survey_question_id",
+                    "answer"
+                ]
+            },
             "OwnExport": {
                 "type": "object",
                 "description": "Auskunft über die eigenen Daten nach IDG",
@@ -18360,6 +19072,14 @@
                         ],
                         "maxLength": 1000,
                         "description": "Bemerkung"
+                    },
+                    "answers": {
+                        "type": "array",
+                        "maxItems": 100,
+                        "description": "Antworten auf eigene Fragen der Schule; leer entfernt die Antwort",
+                        "items": {
+                            "$ref": "#/components/schemas/OwnAnswerInput"
+                        }
                     }
                 }
             },
@@ -18576,6 +19296,14 @@
                             "type": "number"
                         }
                     },
+                    "growth": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "Veränderung nach dem Stichtag: students, fte, lessons und is_credit; null = keine neue Schülerzahl erfasst",
+                        "additionalProperties": true
+                    },
                     "resources": {
                         "type": "array",
                         "items": {
@@ -18586,6 +19314,7 @@
                 "required": [
                     "staffing_plan_id",
                     "staffing",
+                    "growth",
                     "resources"
                 ]
             },
@@ -21026,6 +21755,14 @@
                         "default": 0,
                         "description": "Schülerzahl: Stichtag 15. September"
                     },
+                    "updated_student_count": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 0,
+                        "description": "Neue Schülerzahl: nach dem Stichtag; leer = unverändert"
+                    },
                     "social_index": {
                         "type": "number",
                         "minimum": 0,
@@ -21085,6 +21822,7 @@
                     "school_id",
                     "school_year_id",
                     "student_count",
+                    "updated_student_count",
                     "social_index",
                     "gsl_first_year_count",
                     "gsl_following_year_count",
@@ -21115,6 +21853,14 @@
                         "minimum": 0,
                         "default": 0,
                         "description": "Schülerzahl: Stichtag 15. September"
+                    },
+                    "updated_student_count": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 0,
+                        "description": "Neue Schülerzahl: nach dem Stichtag; leer = unverändert"
                     },
                     "social_index": {
                         "type": "number",
@@ -21197,6 +21943,14 @@
                         "minimum": 0,
                         "default": 0,
                         "description": "Schülerzahl: Stichtag 15. September"
+                    },
+                    "updated_student_count": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 0,
+                        "description": "Neue Schülerzahl: nach dem Stichtag; leer = unverändert"
                     },
                     "social_index": {
                         "type": "number",
@@ -21404,6 +22158,285 @@
                     "data",
                     "meta",
                     "links"
+                ]
+            },
+            "Substitute": {
+                "type": "object",
+                "properties": {
+                    "staff_member_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Kennung"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "is_pool": {
+                        "type": "boolean",
+                        "description": "gehört zum Pool der Stellvertretungen"
+                    },
+                    "subjects": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "gemeinsame Fächer"
+                    },
+                    "total_percent": {
+                        "type": "number"
+                    },
+                    "free_lessons": {
+                        "type": "number",
+                        "description": "Wochenlektionen bis zum Höchstpensum"
+                    },
+                    "blocked_times": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Sperrzeiten aus der Umfrage, nur für die Schulleitung"
+                    }
+                },
+                "required": [
+                    "staff_member_id",
+                    "name",
+                    "is_pool",
+                    "subjects",
+                    "total_percent",
+                    "free_lessons",
+                    "blocked_times"
+                ]
+            },
+            "SubstituteList": {
+                "type": "object",
+                "properties": {
+                    "subjects": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Fächer der abwesenden Person"
+                    },
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Substitute"
+                        }
+                    }
+                },
+                "required": [
+                    "subjects",
+                    "data"
+                ]
+            },
+            "SurveyQuestion": {
+                "type": "object",
+                "description": "Eigene Frage: Frage der Schule in der Pensenumfrage",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Kennung"
+                    },
+                    "staffing_plan_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Planung: Schule und Schuljahr"
+                    },
+                    "question": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "description": "Frage: keine Fragen zu Gesundheit, Familie, Religion oder Politik"
+                    },
+                    "sort_order": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "default": 0,
+                        "description": "Reihenfolge"
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "Aktiv: erscheint in der Umfrage"
+                    },
+                    "lock_version": {
+                        "type": "integer",
+                        "description": "Bearbeitungsstand"
+                    }
+                },
+                "required": [
+                    "id",
+                    "staffing_plan_id",
+                    "question",
+                    "sort_order",
+                    "is_active",
+                    "lock_version"
+                ]
+            },
+            "SurveyQuestionChanges": {
+                "type": "object",
+                "description": "Eigene Frage ändern, nur geänderte Felder",
+                "properties": {
+                    "staffing_plan_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Planung: Schule und Schuljahr"
+                    },
+                    "question": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "description": "Frage: keine Fragen zu Gesundheit, Familie, Religion oder Politik"
+                    },
+                    "sort_order": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "default": 0,
+                        "description": "Reihenfolge"
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "Aktiv: erscheint in der Umfrage"
+                    }
+                }
+            },
+            "SurveyQuestionInput": {
+                "type": "object",
+                "description": "Eigene Frage anlegen",
+                "properties": {
+                    "staffing_plan_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Planung: Schule und Schuljahr"
+                    },
+                    "question": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "description": "Frage: keine Fragen zu Gesundheit, Familie, Religion oder Politik"
+                    },
+                    "sort_order": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "default": 0,
+                        "description": "Reihenfolge"
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "Aktiv: erscheint in der Umfrage"
+                    }
+                },
+                "required": [
+                    "staffing_plan_id",
+                    "question"
+                ]
+            },
+            "SurveyQuestionPage": {
+                "type": "object",
+                "properties": {
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SurveyQuestion"
+                        }
+                    },
+                    "meta": {
+                        "$ref": "#/components/schemas/PageMeta"
+                    },
+                    "links": {
+                        "$ref": "#/components/schemas/PageLinks"
+                    }
+                },
+                "required": [
+                    "data",
+                    "meta",
+                    "links"
+                ]
+            },
+            "TargetHours": {
+                "type": "object",
+                "description": "Soll-Arbeitszeit eines Schuljahrs aus freigegebenen Pensen",
+                "properties": {
+                    "school_year": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            },
+                            "starts_on": {
+                                "type": "string",
+                                "format": "date"
+                            },
+                            "ends_on": {
+                                "type": "string",
+                                "format": "date"
+                            }
+                        },
+                        "required": [
+                            "name",
+                            "starts_on",
+                            "ends_on"
+                        ]
+                    },
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TargetHoursEntry"
+                        }
+                    }
+                },
+                "required": [
+                    "school_year",
+                    "data"
+                ]
+            },
+            "TargetHoursEntry": {
+                "type": "object",
+                "properties": {
+                    "staff_member_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Kennung"
+                    },
+                    "platform_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid",
+                        "description": "Kennung in EduKSX-Ident"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "released",
+                            "employed"
+                        ]
+                    },
+                    "released_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "workload_percent": {
+                        "type": "number"
+                    },
+                    "net_annual_hours": {
+                        "type": "number",
+                        "description": "Netto-Jahresarbeitszeit bei 100 %"
+                    },
+                    "target_hours": {
+                        "type": "number",
+                        "description": "Soll im Schuljahr"
+                    }
+                },
+                "required": [
+                    "staff_member_id",
+                    "platform_id",
+                    "status",
+                    "released_at",
+                    "workload_percent",
+                    "net_annual_hours",
+                    "target_hours"
                 ]
             },
             "User": {
@@ -21765,6 +22798,12 @@
                         "format": "date-time",
                         "description": "Eingereicht am"
                     },
+                    "answers": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/WorkloadSurveyAnswer"
+                        }
+                    },
                     "lock_version": {
                         "type": "integer",
                         "description": "Bearbeitungsstand"
@@ -21787,7 +22826,28 @@
                     "invited_at",
                     "reminded_at",
                     "submitted_at",
+                    "answers",
                     "lock_version"
+                ]
+            },
+            "WorkloadSurveyAnswer": {
+                "type": "object",
+                "description": "Antwort: Antwort auf eine eigene Frage der Schule",
+                "properties": {
+                    "survey_question_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Frage: Verweis"
+                    },
+                    "answer": {
+                        "type": "string",
+                        "maxLength": 1000,
+                        "description": "Antwort"
+                    }
+                },
+                "required": [
+                    "survey_question_id",
+                    "answer"
                 ]
             },
             "WorkloadSurveyChanges": {
@@ -21890,6 +22950,12 @@
                         ],
                         "maxLength": 1000,
                         "description": "Bemerkung"
+                    },
+                    "answers": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/WorkloadSurveyAnswer"
+                        }
                     }
                 }
             },
@@ -21993,6 +23059,12 @@
                         ],
                         "maxLength": 1000,
                         "description": "Bemerkung"
+                    },
+                    "answers": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/WorkloadSurveyAnswer"
+                        }
                     }
                 },
                 "required": [
