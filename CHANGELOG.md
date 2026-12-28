@@ -6,6 +6,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Geändert
+
+- Docker-Image läuft ohne root und liegt signiert unter `ghcr.io/markuskeller8200/eduksx-staffing-app`.
+
 ## [0.1.0] – 2026-12-28
 
 Erste Version, zum Testen mit erfundenen Daten. Für den Echtbetrieb fehlen noch der Abgleich der kantonalen Werte mit den
