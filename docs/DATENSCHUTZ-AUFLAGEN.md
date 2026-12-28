@@ -20,6 +20,8 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P1 | 2026-12-24 | Umsetzung des Konzepts (vor dem ersten Pull Request) | nicht freigeben, 4 blockierende Befunde; danach behoben | 1–17 |
 | P2 | 2026-12-24 | Nachprüfung der Behebung (Pull Request #11) | unbedenklich mit Auflagen; 1, 2 und 4 erfüllt, 3 teilweise, danach ergänzt | 18–21 |
 | P3 | 2026-12-24 | Passkeys, Hinweis am Konto, Auskunft, Löschnachweis, Listen, Glossar | unbedenklich mit Auflagen; keine blockierend | 22–26 |
+| P4 | 2026-12-28 | Eigene Fragen, Vorschläge, Fristen an EduKSX-Planner (#23) | unbedenklich mit Auflagen; keine blockierend | 27–28 |
+| P5 | 2026-12-28 | E-Mail bei Änderungen am Konto, Mehrferien, Behebung von P4 | unbedenklich mit Auflagen; keine blockierend | 29–31 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -42,7 +44,7 @@ die Behebung der Befunde aus P2 und P3, das Script des Glossary. Die Prüfung la
 | 9 | P1 | vor dem Echtbetrieb | Auskunft unvollständig | frühere Freigaben, Mutationen, Stellvertretungen, Schulen, Papierkorb und Änderungsverlauf in `OwnData`; Verlauf nennt Zeitpunkt, Felder und ob es die Person selbst war, auch zu entzogenen Schulen. Zuteilungen des Entwurfs fehlen bewusst, sie stehen in der Freigabe | Im Test |
 | 10 | P1 | vor dem Echtbetrieb | Begründung einer Mutation kann Gesundheitsangaben enthalten | als personenbezogen klassiert, Hinweis am Feld | Im Test |
 | 11 | P1 | vor dem Echtbetrieb | Datenschutzunterlagen nicht für dieses Modul ausgefüllt | `docs/DATENSCHUTZ*.md`, `docs/NACHWEIS-ISMS.md`; Angaben der Schule fehlen | In Arbeit |
-| 12 | P1 | Hinweis | Administration kann Konto und zweiten Faktor einer Schulleitung übernehmen; protokolliert, ohne Meldung | `AccountNotices`: Hinweis auf der Übersicht und unter «Konto», 90 Tage, nicht wegklickbar; Änderung der E-Mail wird neu protokolliert. Eine ausgesperrte Person erreicht er nicht: Dafür braucht es einen zweiten Weg (E-Mail), das Modul versendet noch keine | In Arbeit |
+| 12 | P1 | Hinweis | Administration kann Konto und zweiten Faktor einer Schulleitung übernehmen; protokolliert, ohne Meldung | `AccountNotices`: Hinweis auf der Übersicht und unter «Konto», 90 Tage, nicht wegklickbar; Änderung der E-Mail wird neu protokolliert. Zweiter Weg seit 28.12.2026: `AccountChanged`, E-Mail ohne Einzelheiten und ohne Link an die bisherige Adresse, sobald ein Mailserver eingerichtet ist | Im Test |
 | 13 | P1 | Hinweis | Eingereichte Umfragen lassen sich löschen | gesperrt; Ändern bleibt mit Verlauf (ST-H4). Mit einer gelöschten Person geht die Umfrage nach der Frist des Papierkorbs mit | Im Test |
 | 14 | P1 | Hinweis | Gespräch einer anderen Person am Eintrag möglich | geprüft in `RecordWriter` | Im Test |
 | 15 | P1 | Hinweis | Datenschutzseite nennt Geburtsjahr statt Geburtsdatum | berichtigt | Im Test |
@@ -57,5 +59,10 @@ die Behebung der Befunde aus P2 und P3, das Script des Glossary. Die Prüfung la
 | 24 | P3 | Hinweis | Passkeys überlebten das Zurücksetzen des Passworts über den Link | der Link entfernt sie | Im Test |
 | 25 | P3 | Hinweis | Auskunft nannte Feldnamen zu Gesprächen vor der Freigabe | ohne Feldnamen | Im Test |
 | 26 | P3 | Hinweis | Ereignisse zu Passkeys stehen ohne Organisation im Sicherheitsprotokoll | im EduKSX-Core zu lösen | Offen |
+| 27 | P4 | vor dem Echtbetrieb | Wortlaut einer beantworteten Umfragefrage liess sich ändern, die Antwort stand dann unter einer anderen Frage | `RecordWriter::guard`: fest, sobald es Antworten gibt | Im Test |
+| 28 | P4 | vor dem Echtbetrieb | Auskunft nannte zu Antworten nur die Kennung der Frage | `OwnData::export` nennt den Wortlaut | Im Test |
+| 29 | P5 | vor dem Echtbetrieb | Antwort des Mailservers mit der Adresse bliebe in `failed_jobs` | `AccountChanged::send` speichert nur die Art des Fehlers | Im Test |
+| 30 | P5 | vor dem Echtbetrieb | Neuer Einrichtungslink vom Server aus für ein bestehendes Konto ohne Protokoll und Meldung | `CreateAdmin` protokolliert und meldet | Im Test |
+| 31 | P5 | Hinweis | Schulleitung kann Antworten an der Umfrage entfernen, die Frage umformulieren und Antworten neu eintragen | jeder Schritt steht im Änderungsverlauf; bewusst nicht gesperrt (ST-H4) | Im Test |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\URL;
 
 /**
  * Einrichtungslink für ein neues Konto oder ein vergessenes Passwort: signiert, befristet und an das bisherige Passwort
- * gebunden, also nach dem Setzen ungültig. Die Administration übergibt ihn persönlich; das Modul versendet keine Mails.
+ * gebunden, also nach dem Setzen ungültig. Die Administration übergibt ihn persönlich, nie per E-Mail.
  */
 final class SetupLink
 {

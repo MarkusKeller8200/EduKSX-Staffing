@@ -23,6 +23,14 @@ services:
             # Fristen als Termine in EduKSX-Planner (docs/DEPLOY.md)
             PLANNER_URL: ${PLANNER_URL:-}
             PLANNER_TOKEN: ${PLANNER_TOKEN:-}
+            # E-Mail bei Änderungen am Konto (docs/DEPLOY.md); «log» versendet nichts
+            MAIL_MAILER: ${MAIL_MAILER:-log}
+            MAIL_SCHEME: ${MAIL_SCHEME:-smtps}
+            MAIL_HOST: ${MAIL_HOST:-}
+            MAIL_PORT: ${MAIL_PORT:-465}
+            MAIL_USERNAME: ${MAIL_USERNAME:-}
+            MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+            MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-${MAIL_USERNAME:-}}
             # Abkürzungen aus EduKSX-Glossary erst nach der Datenschutzprüfung (docs/DATENSCHUTZ.md)
             GLOSSARY_EMBED_ENABLED: ${GLOSSARY_EMBED_ENABLED:-false}
             DB_CONNECTION: pgsql

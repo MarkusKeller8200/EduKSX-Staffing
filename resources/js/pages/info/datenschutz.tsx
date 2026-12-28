@@ -99,6 +99,13 @@ export default function Privacy({ imprint, retention, glossary }: Props) {
                         Die Administration verwaltet Konten und sieht kein
                         Dossier.
                     </li>
+                    <li>
+                        Ändert jemand anderes E-Mail, Rolle, Schulen oder
+                        Anmeldung Ihres Kontos, erhalten Sie einen Hinweis in
+                        der Anwendung. Hat Ihre Schule einen Mailserver
+                        eingerichtet, kommt eine kurze E-Mail ohne Einzelheiten
+                        dazu.
+                    </li>
                 </ul>
                 <p>
                     Jede Einsicht in ein Dossier wird protokolliert. Die Daten

@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Auth\SecondFactor;
 use App\Models\User;
+use App\Services\AccountNotices;
 use EduKSX\Core\Auth\LocalLogin;
 use EduKSX\Core\Data\Actor;
 use Illuminate\Console\Command;
@@ -30,6 +31,7 @@ class ResetTwoFactor extends Command
         SecondFactor::reset($user);
         DB::table((string) config('session.table', 'sessions'))->where('user_id', $user->id)->delete();
         LocalLogin::log('mfa.reset', $user->organization_id, Actor::console(), ['user_id' => $user->id]);
+        AccountNotices::mail($user->email);
         $this->components->info('Zurückgesetzt. Die Person richtet ihn bei der nächsten Anmeldung neu ein.');
 
         return self::SUCCESS;

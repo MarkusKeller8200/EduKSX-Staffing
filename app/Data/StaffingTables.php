@@ -71,6 +71,7 @@ final class StaffingTables
                 'short_name' => [self::I, 'Kurzname', 'Anzeige in der Kopfzeile'],
                 'school_level' => [self::I, 'Schulstufe', 'bestimmt die kantonalen Parameter', SchoolLevel::class],
                 'platform_id' => [self::I, 'Plattform-ID', 'Kennung in EduKSX-Connect'],
+                'has_extra_vacation_resource' => [self::I, 'Mehrferien als Ressource', 'zeigt den Mehrbedarf wegen höherem Ferienanspruch bei den Ressourcen'],
             ]],
             'school_assignments' => ['kind' => TableKind::Organization, 'table' => ['Zuständigkeit für eine Schule', 'Schulen einer Schulleitung oder Leitung Tagesstrukturen', 'ohne Eintrag kein Zugriff auf eine Planung'], 'columns' => [
                 'user_id' => [self::I, 'Person', 'Verweis auf das Konto'],

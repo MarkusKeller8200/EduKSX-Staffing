@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Auth\SetupLink;
 use App\Enums\Role;
 use App\Models\User;
+use App\Services\AccountNotices;
 use App\Support\Organization;
 use EduKSX\Core\Auth\LocalLogin;
 use EduKSX\Core\Data\Actor;
@@ -36,6 +37,10 @@ class CreateAdmin extends Command
         if ($user === null) {
             $user = User::query()->create([...$data, 'organization_id' => Organization::instanceId(), 'role' => Role::Admin, 'password' => Str::random(64)]);
             LocalLogin::log('account.created', $user->organization_id, Actor::console(), ['user_id' => $user->id, 'role' => 'admin']);
+        } else {
+            // neuer Link für ein bestehendes Konto: Die Person erfährt davon (Auflage 12)
+            LocalLogin::log('account.setup_link', $user->organization_id, Actor::console(), ['user_id' => $user->id]);
+            AccountNotices::mail($user->email);
         }
         $this->components->info('Passwort setzen (gültig '.config('staffing.accounts.setup_link_hours').' Stunden, nur einmal verwendbar):');
         $this->line(SetupLink::for($user));

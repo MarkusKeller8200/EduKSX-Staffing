@@ -11,6 +11,7 @@ use App\Enums\SchoolLevel;
  * @property string|null $short_name
  * @property SchoolLevel $school_level
  * @property string|null $platform_id
+ * @property bool $has_extra_vacation_resource
  */
 class School extends PlanningModel
 {
@@ -18,6 +19,7 @@ class School extends PlanningModel
     {
         return [
             'school_level' => SchoolLevel::class,
+            'has_extra_vacation_resource' => 'boolean',
         ];
     }
 }

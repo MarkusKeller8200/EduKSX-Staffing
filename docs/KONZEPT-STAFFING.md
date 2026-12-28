@@ -224,7 +224,10 @@ Gemeinsame Prüfpunkte aller Module:
 
 | Punkt | Verbindlichkeit | Status |
 | --- | --- | --- |
-| Wer pflegt die kantonalen Parameter und prüft sie gegen die Originale? | OFFEN | Offen |
+| Wer pflegt die kantonalen Parameter und prüft sie gegen die Originale? Zentral: Vorbereitet mit Quelle aus den Originalen, geprüft und freigegeben durch Projektverantwortliche:r, für alle Schulen gleich | BESCHLOSSEN 2026-12-28 | Offen (Originale fehlen, #3) |
+| Hosting des Pilots: Schweizer Anbieter mit Vertrag; Auswahl offen | BESCHLOSSEN 2026-12-28 | In Arbeit |
+| Anmeldung über den Mandanten der Schule (OIDC) erst nach dem Pilot; der Pilot nutzt Passwort mit zweitem Faktor oder Passkey. Weicht von G-05 (vor dem Echtbetrieb) nur für den Pilot ab | BESCHLOSSEN 2026-12-28 | Offen |
+| Abkürzungen aus EduKSX-Glossary in Produktion aus, bis Hosting und Datenschutz des Glossars geklärt sind | BESCHLOSSEN 2026-12-28 | Erledigt 🟢 |
 | Lektionentafel der 3. Sek aus dem Original nachtragen | ZU PRÜFEN | Offen |
 | Frist Stellenplan: 1. März (LPVO) oder 15. Februar (Weisung) | ZU PRÜFEN | Offen |
 | Umrechnung Wochenstunden (1 WStd = Schulwochen × 1 h) und 100 % = 1'890 h | ZU PRÜFEN | Offen |
@@ -250,6 +253,8 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 
 ## 10. Verlauf
 
+- 2026-12-28: Per Kachel entschieden: Mehrferien je Schule einschaltbar (ST-E6), kantonale Werte zentral, Hosting bei einem Schweizer
+  Anbieter, OIDC nach dem Pilot, E-Mail bei Änderungen am Konto, Glossary in Produktion aus, PHP 8.6.
 - 2026-12-24: Offene Issues umgesetzt (Auftrag im Chat): Kredit bei Zunahme (ST-Z10), eigene Fragen (ST-H5), Vorschläge für
   Stellvertretungen (ST-J6), VZE-Tool für Kindergarten und Primarstufe mit Übernahme (ST-Z26 teilweise), Fristen an `planner`,
   Soll-Arbeitszeit in der API (ST-G3).

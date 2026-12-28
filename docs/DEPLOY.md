@@ -63,6 +63,10 @@ Fristen erscheinen als Termine in EduKSX-Planner, wenn `PLANNER_URL` und `PLANNE
 Servicekonto in EduKSX-Planner mit dem Recht «Fristen eines anderen Moduls melden» (`planner:deadlines.write`). Gemeldet wird bei jeder
 Änderung und einmal täglich, von Hand mit `php artisan staffing:fristen-melden`.
 
+Ändert jemand anderes ein Konto, erhält die Person eine kurze E-Mail ohne Einzelheiten. Dafür in `docker/.env` `MAIL_MAILER=smtp`,
+`MAIL_HOST`, `MAIL_USERNAME`, `MAIL_PASSWORD` und `MAIL_FROM_ADDRESS` (leer = Benutzername) setzen. Vorgabe ist Port 465 mit TLS (`MAIL_SCHEME=smtps`). Ohne
+Mailserver bleibt es beim Hinweis in der Anwendung. Den Mailserver betreibt die Schule oder ein Anbieter mit Vertrag, in der Schweiz.
+
 Passkeys gelten für den Host von `APP_URL`. Ändert er sich, richten alle ihre Passkeys neu ein; Passwort und Code gelten weiter.
 
 **Aktualisieren:** neuen Stand holen, sichern, `docker compose up -d --build`. Die Migrationen laufen beim Start.

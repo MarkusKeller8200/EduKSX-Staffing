@@ -7,6 +7,7 @@ use App\Jobs\SendDeadline;
 use App\Models\Absence;
 use App\Models\Deadline;
 use App\Models\PlanningParameter;
+use App\Models\PlanResource;
 use App\Models\SchoolYear;
 use App\Models\StaffingPlan;
 use App\Models\SurveyQuestion;
@@ -62,6 +63,38 @@ final class ExtrasTest extends StaffingTestCase
         $this->signIn($this->named('Sven Verwaltung'))->getJson('/api/v1/org/survey-questions')->assertForbidden();
 
         $this->signIn($this->named('Elena Modell'))->change('PATCH', $uri, $survey, ['answers' => [['survey_question_id' => $question, 'answer' => '']]])->assertOk()->assertJsonCount(0, 'answers');
+    }
+
+    public function test_beantwortete_frage_behaelt_ihren_wortlaut(): void
+    {
+        $question = SurveyQuestion::query()->create(['staffing_plan_id' => $this->plan->id, 'question' => 'Welcher Tag passt?']);
+        $uri = "/api/v1/org/survey-questions/{$question->id}";
+        $leader = $this->named('Petra Leitwerk');
+        $this->signIn($leader)->change('PATCH', $uri, $question, ['question' => 'Welcher Wochentag passt?'])->assertOk();
+        $survey = WorkloadSurvey::query()->where('staff_member_id', $this->member('Elena Modell')->id)->firstOrFail();
+        $survey->answers()->create(['survey_question_id' => $question->id, 'answer' => 'Dienstag']);
+        $this->change('PATCH', $uri, $question, ['question' => 'Welcher Tag passt nicht?'])->assertConflict();
+        $this->change('PATCH', $uri, $question, ['is_active' => false])->assertOk();
+        $this->assertSame([['question' => 'Welcher Wochentag passt?', 'answer' => 'Dienstag']], $this->signIn($this->named('Elena Modell'))->getJson('/api/v1/me/export')->assertOk()->json('workload_surveys.0.answers'));
+    }
+
+    public function test_mehrferien_je_schule_einschaltbar(): void
+    {
+        $school = $this->plan->school;
+        $uri = "/api/v1/org/schools/{$school->id}";
+        $codes = fn (): array => array_column($this->getJson("/api/v1/org/staffing-plans/{$this->plan->id}/calculation")->assertOk()->json('resources'), 'code');
+        $this->signIn($this->named('Sven Verwaltung'));
+        $this->assertNotContains('extra_vacation', $codes());
+        $this->change('PATCH', $uri, $school, ['has_extra_vacation_resource' => true])->assertOk();
+        $this->assertContains('extra_vacation', $codes());
+        $this->change('PATCH', $uri, $school, ['has_extra_vacation_resource' => false])->assertOk();
+        $this->assertNotContains('extra_vacation', $codes());
+        $this->change('PATCH', $uri, $school, ['has_extra_vacation_resource' => true])->assertOk();
+        $this->assertCount(1, array_keys($codes(), 'extra_vacation', true));
+        $this->signIn($this->named('Petra Leitwerk'))->change('PATCH', $uri, $school, ['has_extra_vacation_resource' => false])->assertForbidden();
+        $year = SchoolYear::query()->create(['name' => '2030/31', 'starts_on' => '2030-08-19', 'ends_on' => '2031-07-18']);
+        $next = Rollover::run($this->plan, $year, false);
+        $this->assertSame(1, PlanResource::query()->where('staffing_plan_id', $next->id)->where('code', 'extra_vacation')->count());
     }
 
     public function test_frage_einer_anderen_planung_wird_abgewiesen(): void

@@ -234,6 +234,15 @@ export default function Help() {
                         </a>
                         : neues Schuljahr anlegen und die Planung übernehmen.
                     </li>
+                    <li>
+                        Führt eine Schule Mehrferien als Ressource, schalten Sie
+                        das unter{' '}
+                        <a href="/einstellungen/schuljahre">Schuljahre</a> bei
+                        der Schule ein. Unter «Ressourcen» steht dann, wie viele
+                        Stellenprozente der höhere Ferienanspruch braucht. Unter
+                        «Freigegeben» zählt er bei Pensen, die danach
+                        freigegeben werden.
+                    </li>
                 </ul>
                 <Shot
                     name="vorgaben"

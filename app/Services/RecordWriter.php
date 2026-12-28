@@ -18,13 +18,16 @@ use App\Models\DossierEntry;
 use App\Models\JobDutyParticipant;
 use App\Models\PlanningModel;
 use App\Models\PlanResource;
+use App\Models\School;
 use App\Models\SchoolClass;
 use App\Models\StaffingPlan;
 use App\Models\StaffingPlanCoordination;
 use App\Models\StaffMember;
 use App\Models\StaffReview;
+use App\Models\SurveyQuestion;
 use App\Models\User;
 use App\Models\WorkloadSurvey;
+use App\Models\WorkloadSurveyAnswer;
 use App\Planning\Defaults;
 use App\Support\Organization;
 use App\Support\SchoolAccess;
@@ -166,6 +169,9 @@ final readonly class RecordWriter
         $this->checkReferences($values, $fields, '');
         $isNew = ! $row->exists;
         $row->save();
+        if ($row instanceof School && $row->wasChanged('has_extra_vacation_resource')) {
+            StaffingPlan::query()->with('school')->where('school_id', $row->id)->whereRelation('schoolYear', 'ends_on', '>=', now((string) config('staffing.timezone'))->format('Y-m-d'))->get()->each(Defaults::extraVacation(...));
+        }
         $hasChanged = false;
         foreach ($children as $name => $child) {
             /** @var list<array<string, mixed>> $entries */
@@ -300,6 +306,9 @@ final readonly class RecordWriter
     private function guard(PlanningModel $row): void
     {
         $gate = Gate::forUser($this->user);
+        if ($row instanceof SurveyQuestion && $row->exists && $row->isDirty('question') && WorkloadSurveyAnswer::query()->where('survey_question_id', $row->id)->exists()) {
+            throw new ProblemException(409, 'in_use', 'Diese Frage hat schon Antworten, ihr Wortlaut lässt sich nicht mehr ändern. Bitte abschalten und eine neue Frage erfassen.');
+        }
         if ($row instanceof PlanResource && $gate->denies('parameters.write') && $row->staffingPlan()->value('is_budget_locked')) {
             throw new ProblemException(409, 'budget_locked', 'Das Budget ist durch die Schulverwaltung gesperrt.');
         }

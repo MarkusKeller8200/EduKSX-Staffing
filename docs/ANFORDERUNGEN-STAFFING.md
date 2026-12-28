@@ -149,7 +149,7 @@ Schuljahr gepflegt**.
 | ST-E3 | Ressourcenposten: welche Gefässe und Personen eine Ressource verbrauchen. | EMPFOHLEN | ✓ |
 | ST-E4 | Zwei Sichten: Schulleitung (Planungsstand inkl. Entwürfe) und Schulverwaltung (nur freigegebene Pensen); Vergleich nebeneinander. | EMPFOHLEN | ✓ |
 | ST-E5 | Schulverwaltung kann das Budget für die Schulleitung sperren. | EMPFOHLEN | ✓ |
-| ST-E6 | Mehrferien als Ressource ausgleichen, wenn die Schule das so regelt. | ZU PRÜFEN | – |
+| ST-E6 | Mehrferien als Ressource ausgleichen, wenn die Schule das so regelt. Je Schule einschaltbar, ab Werk aus; gezählt wird nur die Differenz zum normalen Ferienanspruch (ST-Z18), damit nichts doppelt zählt. | BESCHLOSSEN | – |
 | ST-E7 | Warnung bei Überschreitung des Budgets (nicht blockierend, mit Begründung). | EMPFOHLEN | ✓ |
 
 ## 8. Freigabe und Anstellung
@@ -296,7 +296,7 @@ Farbcodes oder Symbolleisten.
 | ST-Z10 | Kredit bei Zunahme der Schülerzahl im Stellenplan; das Gesuch selbst geht von Hand ans Volksschulamt | Im Test |
 | ST-Z26 | Klassen von Kindergarten und Primarstufe (Spalten noch mit dem Original vergleichen), Schülerzahlen aus einem ausgefüllten Tool | Im Test |
 | ST-Z26 | Abteilungen und Anforderungsstufen, kommunale Erweiterung, Zus. ISR, Antrag zusätzliche VZE: Zellbelegung braucht das Original | Offen |
-| ST-E6 | Mehrferien als Ressource; ZU PRÜFEN, ob und wie Schulen das regeln (ST-Z18 ersetzt die Rechnung heute) | Offen |
+| ST-E6 | Mehrferien als Ressource, je Schule einschaltbar (Einstellungen › Schuljahre › Schule) | Im Test |
 | ST-F7 | Ablauf in EduKSX-Flow | Offen |
 | ST-G3 | Soll aus freigegebenen Pensen in der API (`target-hours`); der Empfänger EduKSX-Time fehlt | In Arbeit |
 | ST-G2 | Pensenübersicht und Präsenzliste unter `/planung/listen` (Druck oder PDF) und im Excel | Im Test |
@@ -306,6 +306,6 @@ Farbcodes oder Symbolleisten.
 | ST-J6 | Vorschläge nach Pool, Fächern und freiem Pensum, mit Sperrzeiten für die Schulleitung | Im Test |
 | ST-J7 | Meldung über EduKSX-Connectors | Offen |
 | ST-K6 | Berechnung mit Betreuungsleitungen abstimmen | Offen |
-| ST-L3 | Passkey ist da; Anmeldung über den Mandanten der Schule (OIDC) fehlt | In Arbeit |
+| ST-L3 | Passkey ist da; Anmeldung über den Mandanten der Schule (OIDC) folgt nach dem Pilot | In Arbeit |
 | ST-L7, ST-L8 | Hosting, Sicherung mit RTO und RPO | Offen |
 | ST-L10 | Abkürzungen über EduKSX-Glossary, in Produktion bis zur Datenschutzprüfung aus | Im Test |

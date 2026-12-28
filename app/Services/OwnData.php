@@ -15,6 +15,7 @@ use App\Models\StaffMember;
 use App\Models\StaffReview;
 use App\Models\User;
 use App\Models\WorkloadSurvey;
+use App\Models\WorkloadSurveyAnswer;
 use Carbon\CarbonImmutable;
 use EduKSX\Core\Auth\Passkeys;
 use EduKSX\Core\Data\DataChanges;
@@ -138,7 +139,10 @@ final class OwnData
             // auch zurückgezogene und ersetzte Freigaben
             'releases' => array_values($releases->map(fn (Release $release): array => ['status' => $release->status->value, 'released_at' => $release->released_at->format('Y-m-d\TH:i:s\Z'), 'employed_at' => $release->employed_at?->format('Y-m-d\TH:i:s\Z'), 'snapshot' => array_diff_key($release->snapshot, ['resources' => 0])])->all()),
             'mid_year_changes' => array_values($changes->map(fn (MidYearChange $change): array => ['type' => $change->change_type, 'class' => $change->class?->code, 'weekly_lessons' => (float) $change->weekly_lessons, 'starts_on' => substr($change->starts_on, 0, 10), 'status' => $change->status->value])->all()),
-            'workload_surveys' => array_values(self::surveys($user)->get()->map(Definitions::get('workload-surveys')->present(...))->all()),
+            'workload_surveys' => array_values(self::surveys($user)->with('answers.question')->get()->map(fn (WorkloadSurvey $survey): array => [
+                ...Definitions::get('workload-surveys')->present($survey),
+                'answers' => array_values($survey->answers->map(fn (WorkloadSurveyAnswer $answer): array => ['question' => $answer->question->question, 'answer' => $answer->answer])->all()),
+            ])->all()),
             'absences' => array_values(Absence::withTrashed()->with('reports')->whereIn('staff_member_id', $ids)->get()->map(Definitions::get('absences')->present(...))->all()),
             // eigene Einsätze als Stellvertretung, ohne Angaben zur vertretenen Person
             'substitutions' => array_values(Absence::withTrashed()->with('reports')->whereIn('substitute_id', $ids)->get()->map(fn (Absence $absence): array => array_diff_key(Definitions::get('absences')->present($absence), ['staff_member_id' => 0, 'reason' => 0]))->all()),

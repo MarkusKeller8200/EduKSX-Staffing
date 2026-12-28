@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Present;
 use App\Models\SchoolAssignment;
 use App\Models\User;
+use App\Services\AccountNotices;
 use EduKSX\Core\Auth\LocalLogin;
 use EduKSX\Core\Data\Actor;
 use EduKSX\Core\Http\CursorPagination;
@@ -52,9 +53,11 @@ class UserController extends Controller
         }
         $roleChanged = $data['role'] !== $user->role->value;
         $emailChanged = $data['email'] !== $user->email;
-        DB::transaction(function () use ($user, $data): void {
+        $previousEmail = $user->email;
+        $schoolsChanged = DB::transaction(function () use ($user, $data): bool {
             $user->update(array_diff_key($data, ['school_ids' => 0]));
-            $this->assignSchools($user, $data['school_ids']);
+
+            return $this->assignSchools($user, $data['school_ids']);
         });
         if ($emailChanged) {
             $this->log('account.email_changed', $user);
@@ -62,6 +65,9 @@ class UserController extends Controller
         if ($roleChanged) {
             $this->endSessions($user);
             $this->log('account.role_changed', $user, ['role' => $data['role']]);
+        }
+        if ($emailChanged || $roleChanged || $schoolsChanged) {
+            $this->notify($user, $previousEmail);
         }
 
         return $this->json(Present::user($user), 200, $user);
@@ -80,6 +86,7 @@ class UserController extends Controller
             $this->endSessions($user);
         }
         $this->log($data['is_active'] ? 'account.enabled' : 'account.disabled', $user);
+        $this->notify($user, $user->email);
 
         return $this->json(Present::user($user), 200, $user);
     }
@@ -92,6 +99,7 @@ class UserController extends Controller
             throw new ProblemException(409, 'no_account', 'Ohne E-Mail gibt es keine Anmeldung. Bitte zuerst eine E-Mail erfassen.');
         }
         $this->log('account.setup_link', $user);
+        $this->notify($user, $user->email);
 
         return $this->json(['setup_link' => SetupLink::for($user)]);
     }
@@ -106,6 +114,7 @@ class UserController extends Controller
         SecondFactor::reset($user);
         $this->endSessions($user);
         $this->log('mfa.reset', $user);
+        $this->notify($user, $user->email);
 
         return $this->json(Present::user($user), 200, $user);
     }
@@ -136,16 +145,30 @@ class UserController extends Controller
         return ['name' => $data['name'], 'short_name' => $data['short_name'] ?? null, 'email' => $data['email'] ?? null, 'role' => $data['role'], 'school_ids' => $needsSchool ? array_values($data['school_ids'] ?? []) : []];
     }
 
-    /** @param  list<string>  $schoolIds */
-    private function assignSchools(User $user, array $schoolIds): void
+    /**
+     * @param  list<string>  $schoolIds
+     * @return bool ob sich etwas geändert hat
+     */
+    private function assignSchools(User $user, array $schoolIds): bool
     {
         $current = $user->schoolAssignments()->get();
         $current->reject(fn (SchoolAssignment $assignment): bool => in_array($assignment->school_id, $schoolIds, true))->each->delete();
         foreach (array_diff($schoolIds, $current->pluck('school_id')->all()) as $schoolId) {
             $user->schoolAssignments()->create(['school_id' => $schoolId]);
         }
-        if ($user->load('schoolAssignments')->schoolAssignments->pluck('school_id')->diff($current->pluck('school_id'))->isNotEmpty() || count($schoolIds) !== $current->count()) {
+        $hasChanged = $user->load('schoolAssignments')->schoolAssignments->pluck('school_id')->diff($current->pluck('school_id'))->isNotEmpty() || count($schoolIds) !== $current->count();
+        if ($hasChanged) {
             $this->log('account.schools_changed', $user, ['schools' => count($schoolIds)]);
+        }
+
+        return $hasChanged;
+    }
+
+    /** E-Mail an die Person, wenn jemand anderes ihr Konto geändert hat (Auflage 12). */
+    private function notify(User $user, ?string $email): void
+    {
+        if ($user->id !== $this->me()->id) {
+            AccountNotices::mail($email);
         }
     }
 
