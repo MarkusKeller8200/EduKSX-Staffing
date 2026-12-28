@@ -12,7 +12,7 @@ danach wird er geschlossen.
 **Stand Code und CI**
 
 - `main` enthält das ganze Modul (#11).
-- Blueprint 0.17.0-beta.1 ist angewendet, samt Labels und Meilensteinen (Admin-Issue #17); 0.17.0 kommt mit PR #24.
+- Blueprint 0.17.0 ist angewendet (28.12.2026), samt Labels und Meilensteinen (Admin-Issue #17).
 - Aus dem Konzept ergänzt (24.12.2026): Passkeys (#6), Auflagen 9, 12, 17, 21 (#5), Listen und Glossar (#10). Im Test.
 - Wartet auf andere: Row-Level-Security (#8) auf Prototyp und Entscheid DB-E5 in EduKSX-Architektur, Passkey-Pflicht auf
   EduKSX-Core, OIDC auf die App-Registrierung im Mandanten der Schule.
