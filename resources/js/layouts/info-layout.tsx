@@ -63,7 +63,10 @@ export default function InfoLayout({
                     viewWidthClass(view),
                 )}
             >
-                <header className="flex max-w-prose flex-col gap-2">
+                <header
+                    data-slot="page-header"
+                    className="flex max-w-prose flex-col gap-2"
+                >
                     <h1 className="text-2xl font-semibold tracking-tight">
                         {title}
                     </h1>

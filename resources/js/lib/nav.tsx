@@ -194,6 +194,7 @@ export function navGroups(can: Can): NavGroup[] {
         {
             id: 'einstellungen',
             label: 'Einstellungen',
+            short: 'Einstell.',
             icon: <Settings />,
             items: [
                 plan &&
@@ -229,6 +230,7 @@ export function navGroups(can: Can): NavGroup[] {
         {
             id: 'admin',
             label: 'Administration',
+            short: 'Admin',
             icon: <Wrench />,
             items: [
                 can['accounts.manage'] &&

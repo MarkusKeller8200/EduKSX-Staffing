@@ -30,6 +30,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - Docker-Image und `scripts/deploy-lokal.sh` bzw. `.cmd`: Stand holen, zusammenführen, bauen und lokal als `eduksx-staffing`
   starten. `docker/compose.yaml` für einen Server mit PostgreSQL 18.
 
+### Geändert
+
+- Oberfläche auf `@eduksx/ui` 0.18.0 (vorher 0.13.0): Stile Campus, Bühne und Clay unter
+  «Erscheinungsbild» (Titelschrift Space Grotesk selbst gehostet), Modul-Symbol und Kurzwörter in der eingeklappten
+  Seitenleiste, Fusszeile mit den Pflichtlinks in fester Reihenfolge.
+
 ### Datenschutz
 
 - Hinweis an die Person, wenn jemand anderes ihr Konto ändert. Auskunft mit Änderungsverlauf, Löschlauf mit Nachweis je Zeile.
