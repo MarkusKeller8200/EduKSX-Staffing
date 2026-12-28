@@ -67,22 +67,19 @@ class HandleInertiaRequests extends Middleware
             'legalHref' => '/rechtliches',
             'sourceUrl' => $repository.'/tree/'.$ref,
             'issuesUrl' => $issues !== '' ? $issues : null,
-            'links' => [
-                ['label' => 'Impressum', 'href' => '/impressum'],
-                ['label' => 'KI', 'href' => '/ki'],
-                ['label' => 'Entwickler', 'href' => '/entwickler'],
-                ['label' => 'API', 'href' => '/api/docs'],
-                ['label' => 'Daten: nicht freigegeben', 'href' => '/rechtliches#daten'],
-                ...self::external('Projektseite', config('staffing.footer.pages')),
-                ...self::external('Ko-fi', config('staffing.footer.sponsor')),
-            ],
+            'imprintHref' => '/impressum',
+            'aiHref' => '/ki',
+            'developerHref' => '/entwickler',
+            'apiHref' => '/api/docs',
+            'dataLicense' => 'Daten nicht freigegeben',
+            'pagesUrl' => self::external(config('staffing.footer.pages')),
+            'sponsorUrl' => self::external(config('staffing.footer.sponsor')),
         ];
     }
 
-    /** @return list<array{label: string, href: string, external: bool}> */
-    private static function external(string $label, mixed $url): array
+    private static function external(mixed $url): ?string
     {
-        return is_string($url) && str_starts_with($url, 'https://') ? [['label' => $label, 'href' => $url, 'external' => true]] : [];
+        return is_string($url) && str_starts_with($url, 'https://') ? $url : null;
     }
 
     /** @return array{organization: string, roleLabel: string} */

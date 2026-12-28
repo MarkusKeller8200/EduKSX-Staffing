@@ -5,7 +5,6 @@ import {
     BrandWordmark,
     Breadcrumbs,
     cn,
-    EduksxIcon,
     SidebarLayout,
     SideNav,
     SideNavHeader,
@@ -87,7 +86,7 @@ export default function AppLayout({
                                         suffix="Staffing"
                                     />
                                 }
-                                mark={<EduksxIcon name="staffing" size={28} />}
+                                module="staffing"
                                 organization={shell?.organization || undefined}
                                 homeHref="/uebersicht"
                             />
@@ -175,7 +174,10 @@ export default function AppLayout({
                             {planning ? (
                                 <PlanPicker planning={planning} />
                             ) : null}
-                            <header className="flex flex-col gap-2">
+                            <header
+                                data-slot="page-header"
+                                className="flex flex-col gap-2"
+                            >
                                 {back ? (
                                     <InertiaLinks>
                                         <a
