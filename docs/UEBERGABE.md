@@ -1,11 +1,11 @@
 # Übergabe an einen neuen Chat – EduKSX-Staffing
 
-Stand: **2026-12-24** – Modul nach dem Konzept umgesetzt, auf `main`, noch kein Release.
+Stand: **2026-12-28** – Modul nach dem Konzept umgesetzt, Version 0.1.0 zum Testen.
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
-## Start nächster Chat (Übergabe 2026-12-24)
+## Start nächster Chat (Übergabe 2026-12-28)
 
 **Zuerst lesen:** CLAUDE.md → AGENTS.md → dieser Abschnitt → PROJEKTSTAND.md → [KONZEPT-STAFFING.md](KONZEPT-STAFFING.md) Kapitel 6.
 
@@ -27,13 +27,14 @@ danach wird er geschlossen.
 - Alle Einstellungen des Blueprints sind gesetzt, auch jene von Hand (24.12.2026): Themen, Schutz von `main` und
   Versions-Tags, Umgebungen, Merge-Regeln und Sicherheitsmeldungen. Die Variablen `APP_URL` und `DEPLOY_*` sind noch leer.
 - Entscheid 2026-12-24 (Kachel): öffentliche Projektseite (GitHub Pages, Ordner `site/`) ist eingeschaltet.
-- Noch kein Release. Das erste (0.1.0) nur auf ausdrückliche Freigabe.
+- Version 0.1.0 ist das erste Release (28.12.2026), zum Testen mit erfundenen Daten. Laufend ist jetzt der Meilenstein 0.2.0.
 - Prüfen: `composer ci:check` und `npm test`, je etwa eine Minute.
 
 **Offene Issues und ihr Status**
 
-Siehe [PROJEKTSTAND.md](PROJEKTSTAND.md) › «Offen bzw. geplant». #3, #5 bis #10 und #19 stehen auf `triage` (erst nach
-Freigabe; #5, #6 und #10 sind teilweise umgesetzt).
+Siehe [PROJEKTSTAND.md](PROJEKTSTAND.md) › «Offen bzw. geplant». Alle gehören zu 0.2.0. #3, #5, #6, #8 und #22 stehen
+auf `triage` (erst nach Freigabe; #5 und #6 sind teilweise umgesetzt), #7, #9 und #10 auf `_2 in Arbeit`, #19 auf
+`_3 Beta-Test` (offen sind die npm-Updates in PR #29).
 
 **Abgelegte Dateien aus Chats:** keine
 
@@ -61,6 +62,12 @@ Freigabe; #5, #6 und #10 sind teilweise umgesetzt).
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
+### Sitzung 2026-12-28 – Version 0.1.0
+
+- #25 (UI 0.18.0) im Auftrag von Projektverantwortliche:r abgehakt und geschlossen, #12 der Version 0.1.0 zugeordnet.
+- #3, #5, #19 und PR #29 in den Meilenstein 0.2.0 verschoben. Offene Issues ohne Version gibt es keine.
+- Offen: #3, #5 bis #10, #19, #22.
+
 ### Sitzung 2026-12-24 – Modul aufgebaut
 
 - Blueprint angewendet, Konzept umgesetzt, Docker und Skript fürs lokale Deployment.
@@ -72,6 +79,7 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJJ-MM-TT: …»). Dauerhafte Regeln
 gehören zusätzlich in AGENTS.md.
 
+- Entscheid 2026-12-28 (Auftrag im Chat und Kachel): Version 0.1.0 von EduKSX-Staffing veröffentlichen, offene Issues nach 0.2.0.
 - Entscheid 2026-12-28 (Kacheln): Mehrferien als Ressource je Schule einschaltbar, ab Werk aus. Kantonale Werte zentral pflegen,
   Freigabe durch Projektverantwortliche:r. Hosting des Pilots bei einem Schweizer Anbieter. OIDC erst nach dem Pilot. Kurze
   E-Mail ohne Einzelheiten, wenn jemand anderes ein Konto ändert. Glossary in Produktion vorerst aus. PHP 8.6.

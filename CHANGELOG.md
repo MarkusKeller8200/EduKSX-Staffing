@@ -6,6 +6,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.1.0] – 2026-12-28
+
+Erste Version, zum Testen mit erfundenen Daten. Für den Echtbetrieb fehlen noch der Abgleich der kantonalen Werte mit den
+Originalen (#3) und die Klärung mit der Datenschutzstelle (#5).
+
 ### Neu
 
 - Stellenplan: Vollzeiteinheiten aus Schülerzahl, Sozialindex und kantonalen Vorgaben, mit Rechnungsweg und Rechtsgrundlage.
@@ -29,7 +34,6 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - Hilfe mit Bildern, durchsuchbare Gesetze (LPG, LPVO, VVO), Datenschutz, Einsatz von KI, Impressum, Versionen und Sitemap.
 - Docker-Image und `scripts/deploy-lokal.sh` bzw. `.cmd`: Stand holen, zusammenführen, bauen und lokal als `eduksx-staffing`
   starten. `docker/compose.yaml` für einen Server mit PostgreSQL 18.
-
 - Mehrferien als Ressource, je Schule einschaltbar: zählt nur den Mehrbedarf wegen höherem Ferienanspruch.
 
 ### Geändert

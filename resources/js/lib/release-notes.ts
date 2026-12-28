@@ -14,6 +14,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
             'Das VZE-Tool des Volksschulamts wird in Ihrem Browser ausgefüllt.',
             'Stellvertretungen, Mutationen, Tagesstrukturen und Fristen haben ihren eigenen Platz.',
             'Gespräche und Personaldossier sind besonders geschützt. Jede Einsicht wird protokolliert.',
+            'Diese Version ist zum Testen. Geben Sie noch keine echten Personendaten ein.',
         ],
     },
 ];
