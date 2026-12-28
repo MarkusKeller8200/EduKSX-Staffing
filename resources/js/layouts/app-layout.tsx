@@ -174,7 +174,10 @@ export default function AppLayout({
                             {planning ? (
                                 <PlanPicker planning={planning} />
                             ) : null}
-                            <header className="flex flex-col gap-2">
+                            <header
+                                data-slot="page-header"
+                                className="flex flex-col gap-2"
+                            >
                                 {back ? (
                                     <InertiaLinks>
                                         <a

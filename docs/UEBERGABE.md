@@ -16,8 +16,8 @@ danach wird er geschlossen.
 - Aus dem Konzept ergänzt (24.12.2026): Passkeys (#6), Auflagen 9, 12, 17, 21 (#5), Listen und Glossar (#10). Im Test.
 - Wartet auf andere: Row-Level-Security (#8) auf Prototyp und Entscheid DB-E5 in EduKSX-Architektur, Passkey-Pflicht auf
   EduKSX-Core, OIDC auf die App-Registrierung im Mandanten der Schule.
-- `@eduksx/ui` 0.18.0 übernommen (28.12.2026). Angeboten werden die Stile Klassisch und Clay; Campus und Bühne brauchen zuerst
-  die Schrift Space Grotesk im Modul (`resources/js/components/app-tools.tsx`).
+- `@eduksx/ui` 0.18.0 übernommen (28.12.2026). Alle vier Stile sind wählbar, Space Grotesk für Titel liegt in
+  `resources/fonts`.
 - Alle Einstellungen des Blueprints sind gesetzt, auch jene von Hand (24.12.2026): Themen, Schutz von `main` und
   Versions-Tags, Umgebungen, Merge-Regeln und Sicherheitsmeldungen. Die Variablen `APP_URL` und `DEPLOY_*` sind noch leer.
 - Entscheid 2026-12-24 (Kachel): öffentliche Projektseite (GitHub Pages, Ordner `site/`) ist eingeschaltet.

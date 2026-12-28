@@ -18,6 +18,14 @@
       "use": "Dieses Projekt",
       "license": "AGPL-3.0-or-later",
       "url": "https://github.com/MarkusKeller8200/EduKSX-Staffing"
+    },
+    {
+      "id": "font-space-grotesk",
+      "group": "laufzeit",
+      "name": "Space Grotesk Variable (über @fontsource-variable/space-grotesk 5.3.1)",
+      "use": "Titelschrift der Stile Campus und Bühne, selbst gehostet unter resources/fonts/",
+      "license": "OFL-1.1",
+      "url": "https://github.com/floriankarsten/space-grotesk"
     }
   ]
 }
