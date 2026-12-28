@@ -30,14 +30,19 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - Docker-Image und `scripts/deploy-lokal.sh` bzw. `.cmd`: Stand holen, zusammenführen, bauen und lokal als `eduksx-staffing`
   starten. `docker/compose.yaml` für einen Server mit PostgreSQL 18.
 
+- Mehrferien als Ressource, je Schule einschaltbar: zählt nur den Mehrbedarf wegen höherem Ferienanspruch.
+
 ### Geändert
 
+- PHP 8.6 (vorher 8.5).
 - Oberfläche auf `@eduksx/ui` 0.18.0 (vorher 0.13.0): Stile Campus, Bühne und Clay unter
   «Erscheinungsbild» (Titelschrift Space Grotesk selbst gehostet), Modul-Symbol und Kurzwörter in der eingeklappten
   Seitenleiste, Fusszeile mit den Pflichtlinks in fester Reihenfolge.
 
 ### Datenschutz
 
+- Kurze E-Mail ohne Einzelheiten, wenn jemand anderes ein Konto ändert (nur mit eingerichtetem Mailserver).
+- Beantwortete Umfragefragen behalten ihren Wortlaut, und die Auskunft nennt ihn zu jeder Antwort.
 - Hinweis an die Person, wenn jemand anderes ihr Konto ändert. Auskunft mit Änderungsverlauf, Löschlauf mit Nachweis je Zeile.
 - Täglicher Löschlauf nach Frist, Export der eigenen Daten, Ausfallgrund nur als Kategorie. Die Befunde der Prüfung vom 24.12.2026
   stehen im [Register der Auflagen](docs/DATENSCHUTZ-AUFLAGEN.md).

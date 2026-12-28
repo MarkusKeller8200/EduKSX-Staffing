@@ -457,6 +457,22 @@ final class Calculator
 
     // ------------------------------------------------------------------ Ressourcen und Freigabe (ST-E, ST-F)
 
+    /**
+     * Mehrferien in Jahresstunden (ST-E6): Mit höherem Ferienanspruch ist die Netto-Jahresarbeitszeit tiefer, dieselbe
+     * Zuteilung ergibt darum einen höheren Beschäftigungsgrad (ST-Z18). Gezählt wird nur diese Differenz, sie steht in
+     * keiner anderen Ressource.
+     */
+    public function extraVacationHours(string $personId): float
+    {
+        $workload = $this->workload($personId);
+        $full = $this->data->parameter('full_time_hours');
+        $allowance = array_sum(array_map(fn (string $area): float => $this->data->parameter("{$area}_allowance_hours"), array_keys(self::AREAS)));
+        $assigned = $workload['teaching_hours'] + $workload['class_teacher_hours'] + $workload['additional_hours'];
+        $regular = max(0.0, self::divide($assigned, $full - $allowance)) + self::divide($workload['other_hours'], $full);
+
+        return max(0.0, $workload['total_percent'] / 100 - $regular) * $full;
+    }
+
     /** @return array<string, float> Verbrauch einer Person je Ressource, in der Einheit der Ressource */
     public function personResources(string $personId): array
     {
@@ -471,6 +487,11 @@ final class Calculator
             $resource = $this->data->resources[$duty['resource_id'] ?? ''] ?? null;
             if ($resource !== null && array_key_exists($personId, $duty['participants'])) {
                 $usage[$resource['id']] = ($usage[$resource['id']] ?? 0.0) + $this->hoursTo($this->dutyHours($duty, $personId), $resource['unit']);
+            }
+        }
+        foreach ($this->data->resources as $resource) {
+            if ($resource['code'] === Defaults::EXTRA_VACATION && ($hours = $this->extraVacationHours($personId)) > 0) {
+                $usage[$resource['id']] = ($usage[$resource['id']] ?? 0.0) + $this->hoursTo($hours, $resource['unit']);
             }
         }
 
@@ -510,6 +531,11 @@ final class Calculator
         }
         $rows = [];
         foreach ($this->data->resources as $id => $resource) {
+            if ($resource['code'] === Defaults::EXTRA_VACATION) {
+                foreach (array_keys($this->data->people) as $personId) {
+                    $required[$id] = ($required[$id] ?? 0.0) + $this->hoursTo($this->extraVacationHours($personId), $resource['unit']);
+                }
+            }
             $budget = $this->budget($resource);
             $rows[$id] = ['budget' => $budget, 'required' => $required[$id] ?? 0.0, 'planned' => $planned[$id] ?? 0.0, 'balance' => $budget - ($planned[$id] ?? 0.0), 'items' => $items[$id] ?? []];
         }

@@ -40,6 +40,7 @@ final class Rollover
             foreach (PlanResource::query()->where('staffing_plan_id', $source->id)->get() as $resource) {
                 $resources[$resource->id] = self::copy($resource, ['staffing_plan_id' => $plan->id])->id;
             }
+            Defaults::extraVacation($plan);
             $classes = self::classes($source, $plan, $people, $withAllocations);
             self::assignments($source, $plan, $people, $resources, $classes, $withAllocations);
             foreach (JobDuty::query()->with('participants')->where('staffing_plan_id', $source->id)->get() as $duty) {

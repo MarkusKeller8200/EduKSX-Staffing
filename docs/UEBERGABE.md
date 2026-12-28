@@ -17,9 +17,9 @@ danach wird er geschlossen.
 - Danach ergänzt (24.12.2026, im Test): npm-Updates (#19), ST-Z10, ST-H5, ST-J6 (#10), VZE-Tool für Kindergarten und
   Primarstufe samt Übernahme (#9), Fristen an EduKSX-Planner und Soll-Arbeitszeit in der API (#7).
 - Offen ist, was Originale oder Entscheide braucht: kantonale Werte (#3), DSFA (#5), weitere Blätter des VZE-Tools (#9),
-  ST-E6, ST-H6, ST-K6 (#10), PHP 8.6 (#19).
+  ST-H6, ST-K6 (#10).
 - Wartet auf andere: Row-Level-Security (#8) auf Prototyp und Entscheid DB-E5 in EduKSX-Architektur, Passkey-Pflicht auf
-  EduKSX-Core, OIDC auf die App-Registrierung im Mandanten der Schule.
+  EduKSX-Core. OIDC folgt nach dem Pilot und braucht die App-Registrierung im Mandanten der Schule.
 - `@eduksx/ui` 0.18.0 übernommen (28.12.2026). Alle vier Stile sind wählbar, Space Grotesk für Titel liegt in
   `resources/fonts`.
 - Alle Einstellungen des Blueprints sind gesetzt, auch jene von Hand (24.12.2026): Themen, Schutz von `main` und
@@ -44,6 +44,7 @@ Freigabe; #5, #6 und #10 sind teilweise umgesetzt).
   `PLANNER_TOKEN` gesetzt sind.
 - `public/hilfe` darf nicht entstehen, der Ordner verdeckt die Seite `/hilfe`. Bilder liegen in `public/bilder/hilfe`.
 - Jede neue Seite gehört in die Sitemap, sonst schlägt `SitemapTest` fehl.
+- PHP 8.6 bringt im offiziellen Docker-Image `mbstring` nicht mehr mit; das Dockerfile installiert es (`libonig-dev`).
 - Nach Änderungen an `Definitions.php` `php artisan staffing:openapi` ausführen, nach Änderungen an Rechten
   `php artisan eduksx:rollen-rechte`.
 
@@ -70,5 +71,8 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJJ-MM-TT: …»). Dauerhafte Regeln
 gehören zusätzlich in AGENTS.md.
 
+- Entscheid 2026-12-28 (Kacheln): Mehrferien als Ressource je Schule einschaltbar, ab Werk aus. Kantonale Werte zentral pflegen,
+  Freigabe durch Projektverantwortliche:r. Hosting des Pilots bei einem Schweizer Anbieter. OIDC erst nach dem Pilot. Kurze
+  E-Mail ohne Einzelheiten, wenn jemand anderes ein Konto ändert. Glossary in Produktion vorerst aus. PHP 8.6.
 - Entscheid 2026-12-24 (Auftrag im Chat): Konzept als Modul umsetzen, inkl. Docker `eduksx-staffing`.
 - Entscheid 2026-12-24 (Kachel): SF7 bis SF9 wie umgesetzt, siehe Konzept (#4).

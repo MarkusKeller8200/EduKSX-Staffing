@@ -40,6 +40,7 @@ Kantons Zürich, für die Anmeldung die Informationssicherheit nach IDG (beides 
 |---|---|---|---|---|
 | Volksschulamt | VZE-Tool, durch die Schule selbst eingereicht | Klassen, Stellen, Namen der Klassenlehrpersonen soweit das Tool sie verlangt | LPVO (ZU PRÜFEN) | Im Test |
 | EduKSX-Glossary, nur wenn eingeschaltet | Abkürzungen erklären | IP-Adresse und Herkunft, keine Inhalte | ZU PRÜFEN | Offen |
+| Betreiber des Mailservers, nur wenn eingerichtet | Hinweis bei Änderungen am Konto | E-Mail-Adresse, Zeitpunkt, kurzer Text ohne Einzelheiten | Vertrag | Offen |
 | Betreiber des Servers | Betrieb, Sicherung | alle, verschlüsselt übertragen | Vertrag | Offen |
 
 Weitere Empfänger gibt es nicht.
@@ -65,4 +66,5 @@ Weitere Empfänger gibt es nicht.
 
 ## 6. Verlauf
 
+- 2026-12-28: Mailserver als Empfänger ergänzt.
 - 2026-12-24: angelegt, Angaben der Schule fehlen.

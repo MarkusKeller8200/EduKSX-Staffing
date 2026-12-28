@@ -73,6 +73,7 @@ final class Definitions
                     'short_name' => 'string?:20',
                     'school_level' => 'enum:'.SchoolLevel::class,
                     'platform_id' => 'uuid?',
+                    'has_extra_vacation_resource' => 'boolean:0',
                 ],
             ),
             'school-years' => new Definition(

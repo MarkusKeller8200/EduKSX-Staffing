@@ -112,6 +112,23 @@ final class CalculatorTest extends TestCase
         $this->assertSame(-10.0, (float) $calculator->dutyHours($calculator->data->duties['g11'], 'p3'));
     }
 
+    public function test_mehrferien_sind_nur_die_differenz_zum_normalen_ferienanspruch(): void
+    {
+        $resource = ['id' => 'mf', 'code' => 'extra_vacation', 'name' => 'Mehrferien', 'unit' => 'percent', 'is_calculated' => false, 'is_cantonal' => false, 'budget' => 10.0];
+        $id = array_find(array_keys(self::reference()['input']['people']), fn (string $id): bool => self::calculator()->workload($id)['workload_percent'] > 0);
+        $at = fn (string $birth): Calculator => self::calculator(['resources' => ['mf' => $resource], 'people' => [$id => ['birth_on' => $birth]]]);
+        $year = (int) self::calculator()->data->parameter('reference_year');
+        $young = $at(($year - 40).'-01-01');
+        $old = $at(($year - 62).'-01-01');
+        $difference = $old->workload($id)['total_percent'] - $young->workload($id)['total_percent'];
+        $this->assertGreaterThan(0, $difference);
+        $this->assertArrayNotHasKey('mf', $young->personResources($id));
+        $this->assertEqualsWithDelta($difference, $old->personResources($id)['mf'], self::DELTA);
+        $row = $old->resources()['mf'];
+        $this->assertEqualsWithDelta($row['required'], $row['planned'], self::DELTA);
+        $this->assertEqualsWithDelta(10 - $row['planned'], $row['balance'], self::DELTA);
+    }
+
     public function test_ohne_geburtsdatum_gilt_die_hoechste_jahresarbeitszeit(): void
     {
         $this->assertSame(1890.0, (float) self::calculator()->ageBand(null)['net_hours']);

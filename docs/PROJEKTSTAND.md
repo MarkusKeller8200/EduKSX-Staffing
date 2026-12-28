@@ -20,6 +20,7 @@
 | Hilfe und Gesetze, mehrere Schulen, Folgejahr | Im Test | STF-F-24, 25 |
 | Passkeys, Hinweis bei Änderungen am Konto, Nachweis der Löschung | Im Test | STF-NF-02, Auflagen 9, 12, 17, 21 |
 | Listen zum Drucken, Abkürzungen aus EduKSX-Glossary | Im Test | ST-G2, STF-NF-09 |
+| Mehrferien als Ressource, E-Mail bei Änderungen am Konto, PHP 8.6 | Im Test | ST-E6, Auflage 12, #19 |
 | Docker, Skript fürs lokale Deployment | Im Test | – |
 
 ## Offen bzw. geplant
@@ -28,7 +29,7 @@
 | --- | --- | --- |
 | 0.1.0 – Grundgerüst und Planung | #2: Blueprint und Grundgerüst | Erledigt 🟢 |
 | 0.1.0 – Grundgerüst und Planung | #3 kantonale Werte, #5 Datenschutz, #19 Dependabot-Updates | Offen |
-| 0.2.0 – Anmeldung und Anbindung | #6 OIDC (Passkeys im Test), #7 `connect`, `flow`, `sign`, #8 Row-Level-Security (wartet auf Entscheid DB-E5), #9 weitere Blätter des VZE-Tools, #10 ST-E6, ST-H6, ST-K6 | Offen |
+| 0.2.0 – Anmeldung und Anbindung | #6 OIDC nach dem Pilot (Passkeys im Test), #7 `connect`, `flow`, `sign`, #8 Row-Level-Security (wartet auf Entscheid DB-E5), #9 weitere Blätter des VZE-Tools, #10 ST-H6, ST-K6 | Offen |
 
 ## Technik
 

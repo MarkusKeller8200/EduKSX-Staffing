@@ -89,7 +89,7 @@ final class PlanLoader
     /** @return array<string, array{id: string, code: string, name: string, unit: string, is_calculated: bool, is_cantonal: bool, budget: float}> */
     private static function resources(StaffingPlan $plan): array
     {
-        return self::keyed(PlanResource::query()->where('staffing_plan_id', $plan->id)->orderBy('sort_order')->orderBy('id')->get(), fn (PlanResource $x): array => [
+        return self::keyed(PlanResource::query()->where('staffing_plan_id', $plan->id)->when(! $plan->school->has_extra_vacation_resource, fn ($query) => $query->where('code', '!=', Defaults::EXTRA_VACATION))->orderBy('sort_order')->orderBy('id')->get(), fn (PlanResource $x): array => [
             'id' => $x->id, 'code' => $x->code, 'name' => $x->name, 'unit' => $x->unit->value, 'is_calculated' => $x->is_calculated, 'is_cantonal' => $x->is_cantonal, 'budget' => (float) $x->budget,
         ]);
     }

@@ -62,6 +62,9 @@ final class Defaults
         'municipal_staff' => ['Kommunale Anstellungen', Unit::Percent, false, false],
     ];
 
+    /** Mehrbedarf wegen höherem Ferienanspruch (ST-E6), nur für Schulen, die das einschalten. */
+    public const EXTRA_VACATION = 'extra_vacation';
+
     private const DOSSIER = [
         'Diplome, Weiterbildung, Fächer' => [false, ['Diplom oder Zertifikat']],
         'Anstellung, Urlaub, Abwesenheit' => [true, ['Dokument zur Anstellung', 'Urlaub oder Abwesenheit']],
@@ -139,5 +142,15 @@ final class Defaults
         foreach (self::RESOURCES as $code => [$name, $unit, $isCalculated, $isCantonal]) {
             PlanResource::query()->create(['staffing_plan_id' => $plan->id, 'code' => $code, 'name' => $name, 'unit' => $unit, 'is_calculated' => $isCalculated, 'is_cantonal' => $isCantonal, 'budget' => $isCalculated ? null : 0, 'sort_order' => $order += 10]);
         }
+        self::extraVacation($plan);
+    }
+
+    /** Ressource «Mehrferien», wenn die Schule sie führt und sie noch fehlt. */
+    public static function extraVacation(StaffingPlan $plan): void
+    {
+        if (! $plan->school->has_extra_vacation_resource || PlanResource::query()->where('staffing_plan_id', $plan->id)->where('code', self::EXTRA_VACATION)->exists()) {
+            return;
+        }
+        PlanResource::query()->create(['staffing_plan_id' => $plan->id, 'code' => self::EXTRA_VACATION, 'name' => 'Mehrferien (kommunaler Ausgleich)', 'unit' => Unit::Percent, 'is_calculated' => false, 'is_cantonal' => false, 'budget' => 0, 'sort_order' => 90]);
     }
 }

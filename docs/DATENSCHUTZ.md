@@ -30,6 +30,7 @@ Einsatzplanung, Anstellung und Personalführung. Schülerinnen und Schüler komm
 | Schulleitung | Gespräche, Dossiereinträge mit Verweis auf die Ablage | Datenbank der Schule | Schulverwaltung nur Anstellung und Freigegebenes; die Person nur Freigegebenes | Im Test |
 | Anwendung | Planung als Excel, ohne Geburtsdaten und Bemerkungen | Rechner der Person | Schulleitung, Schulverwaltung | Im Test |
 | Schulverwaltung | Fristen: Datum, Titel, Stand, ohne Namen | Datenbank der Schule | EduKSX-Planner, wenn angebunden | Im Test |
+| Anwendung | E-Mail «Ihr Konto wurde geändert», ohne Namen, Art der Änderung und Link; Adresse bis zum Versand verschlüsselt in der Warteschlange, nach einem Fehlschlag höchstens 30 Tage | Mailserver der Schule oder eines Anbieters mit Vertrag | eigene Person | Im Test |
 | VZE-Tool | Planungszahlen je Klasse | nur im Browser, die Datei verlässt den Rechner nicht | Volksschulamt durch die Schule | Im Test |
 
 Offen: Hosting (Ort, Anbieter), Verzeichnis der Bearbeitungstätigkeiten.

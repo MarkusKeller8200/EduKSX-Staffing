@@ -1,4 +1,4 @@
-# EduKSX-Staffing – Image für den Betrieb (Aufbau wie EduKSX-Registry): Composer und Node bauen, PHP 8.5 mit Apache führt aus.
+# EduKSX-Staffing – Image für den Betrieb (Aufbau wie EduKSX-Registry): Composer und Node bauen, PHP 8.6 mit Apache führt aus.
 # Basis-Images per Digest festgelegt; neue Stände schlägt Dependabot als Pull Request vor.
 FROM composer:2@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e AS composer
 FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS node
@@ -11,10 +11,15 @@ COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --no-scripts --no-autoloader --prefer-dist --ignore-platform-reqs
 
 # ---------- Oberfläche ----------
-FROM php:8.5-cli@sha256:50449b46baf90d8009a86cfd34d166d89c9a1b04cb44450f9e736dd9bde541bb AS build
+FROM php:8.6-cli@sha256:bee49bec2e58b65a452675ce07cf20ac88f3b583e03b0e5a2b9743878598eb0d AS build
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+# mbstring für php artisan beim Bauen; das Image von PHP 8.6 bringt es nicht mit
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libonig-dev \
+    && rm -rf /var/lib/apt/lists/* \
+    && docker-php-ext-install mbstring
 RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 WORKDIR /app
@@ -29,13 +34,13 @@ RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/fra
     && rm -rf node_modules .npmrc
 
 # ---------- Laufzeit ----------
-FROM php:8.5-apache@sha256:482f5e761acf3dae9115046094165205ec33f6492de9d0f1fc714a634f2b2d5e AS app
+FROM php:8.6-apache@sha256:2d32fba858407e43fb6693f2c90054dede2f4277c74380910c4482f4091491ac AS app
 
-# PostgreSQL; SQLite ist in PHP schon enthalten
+# PostgreSQL und mbstring (fehlt im Image von PHP 8.6); SQLite ist in PHP schon enthalten
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libpq-dev \
+    && apt-get install -y --no-install-recommends libonig-dev libpq-dev \
     && rm -rf /var/lib/apt/lists/* \
-    && docker-php-ext-install pdo_pgsql
+    && docker-php-ext-install mbstring pdo_pgsql
 
 COPY docker/apache.conf /etc/apache2/conf-available/zz-staffing.conf
 COPY docker/php.ini /usr/local/etc/php/conf.d/staffing.ini

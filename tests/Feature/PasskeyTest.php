@@ -4,9 +4,12 @@ namespace Tests\Feature;
 
 use App\Auth\SetupLink;
 use App\Enums\Role;
+use App\Mail\AccountChanged;
 use App\Models\User;
+use App\Services\AccountNotices;
 use EduKSX\Core\Auth\Passkeys;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 /** Passkeys (AN13, G-05): der Rahmen um die Bausteine von eduksx/core, der die Signaturen selbst testet. */
@@ -106,5 +109,45 @@ final class PasskeyTest extends StaffingTestCase
         $this->assertSame([], $texts($this->person(Role::Principal)));
         $this->travel(91)->days();
         $this->assertSame([], $texts($principal));
+    }
+
+    public function test_email_ohne_einzelheiten_wenn_jemand_anderes_das_konto_aendert(): void
+    {
+        Mail::fake();
+        $principal = $this->person(Role::Principal);
+        $before = (string) $principal->email;
+        $admin = $this->person(Role::Admin);
+        $data = ['name' => $principal->name, 'email' => $before, 'role' => 'principal', 'school_ids' => [$this->plan->school_id]];
+        $uri = "/api/v1/org/users/{$principal->id}";
+        $this->signIn($admin)->change('PUT', $uri, $principal, $data)->assertOk();
+        $this->change('PUT', "/api/v1/org/users/{$admin->id}", $admin, ['name' => 'Neuer Name', 'email' => 'admin.neu@schule.example', 'role' => 'admin'])->assertOk();
+        Mail::assertNothingQueued();
+
+        // eine neue Adresse leitet die Meldung nicht um; mehrere Änderungen auf einmal ergeben eine E-Mail
+        $this->change('PUT', $uri, $principal, [...$data, 'email' => 'neu@schule.example', 'school_ids' => []])->assertOk();
+        Mail::assertQueuedCount(1);
+        Mail::assertQueued(AccountChanged::class, fn (AccountChanged $mail): bool => $mail->hasTo($before) && ! $mail->hasTo('neu@schule.example'));
+        $this->change('DELETE', "{$uri}/two-factor", $principal)->assertOk();
+        $this->change('PUT', "{$uri}/active", $principal, ['is_active' => false])->assertOk();
+        Mail::assertQueued(AccountChanged::class, fn (AccountChanged $mail): bool => $mail->hasTo('neu@schule.example'));
+        Mail::assertQueuedCount(3);
+        $text = (new AccountChanged)->render();
+        $this->assertStringNotContainsString($principal->name, $text);
+        $this->assertStringNotContainsString('http', $text);
+
+        // auch ein neuer Link vom Server aus wird gemeldet
+        $this->artisan('staffing:admin-anlegen', ['email' => $admin->refresh()->email, 'name' => 'Neuer Name'])->assertSuccessful();
+        Mail::assertQueuedCount(4);
+
+        config(['mail.default' => 'log']);
+        $this->change('POST', "{$uri}/setup-link", $principal)->assertOk();
+        Mail::assertQueuedCount(4);
+    }
+
+    public function test_fehler_beim_versand_nennt_keine_adresse(): void
+    {
+        config(['mail.mailers.array' => ['transport' => 'smtp', 'host' => '127.0.0.1', 'port' => 1]]);
+        $this->expectExceptionMessage('Hinweis zum Konto nicht versendet: TransportException');
+        AccountNotices::mail('person@schule.example');
     }
 }

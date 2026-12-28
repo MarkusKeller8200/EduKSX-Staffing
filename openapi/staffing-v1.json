@@ -20737,6 +20737,11 @@
                         "format": "uuid",
                         "description": "Plattform-ID: Kennung in EduKSX-Connect"
                     },
+                    "has_extra_vacation_resource": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "Mehrferien als Ressource: zeigt den Mehrbedarf wegen höherem Ferienanspruch bei den Ressourcen"
+                    },
                     "lock_version": {
                         "type": "integer",
                         "description": "Bearbeitungsstand"
@@ -20748,6 +20753,7 @@
                     "short_name",
                     "school_level",
                     "platform_id",
+                    "has_extra_vacation_resource",
                     "lock_version"
                 ]
             },
@@ -20784,6 +20790,11 @@
                         ],
                         "format": "uuid",
                         "description": "Plattform-ID: Kennung in EduKSX-Connect"
+                    },
+                    "has_extra_vacation_resource": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "Mehrferien als Ressource: zeigt den Mehrbedarf wegen höherem Ferienanspruch bei den Ressourcen"
                     }
                 }
             },
@@ -20820,6 +20831,11 @@
                         ],
                         "format": "uuid",
                         "description": "Plattform-ID: Kennung in EduKSX-Connect"
+                    },
+                    "has_extra_vacation_resource": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "Mehrferien als Ressource: zeigt den Mehrbedarf wegen höherem Ferienanspruch bei den Ressourcen"
                     }
                 },
                 "required": [

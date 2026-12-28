@@ -58,7 +58,7 @@ Zentrale Formel (ST-Z1): VZE Berufsauftrag = Schülerzahl × Sozialindex × Korr
 | Personen und Klassen aus Ident bzw. Core | aus `connect`, Zuteilungen der Lernenden aus `registry` | MODULE-UEBERSICHT | Erledigt 🟢 |
 | Anmeldung nur über EduKSX-Ident, keine lokalen Konten | Lokales Login ist Standard in jedem Modul, Erwachsene mit Passkey (AN1, AN13); vor dem Echtbetrieb OIDC mit dem Mandanten der Schule (AN12); Ident ist ein weiterer Anbieter | [KONZEPT-ANMELDUNG](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-ANMELDUNG.md) | Erledigt 🟢 |
 | Personen, Organisation und Schuljahre aus EduKSX-Core | `core` ist nur eine Bibliothek ohne Daten. Personen, Klassen und Schuljahr führt `connect`, Konten und Rollen `ident`. Bis `connect` produktiv ist, darf ein eigenständiges Modul Stammdaten befristet selbst führen, mit `platform_id` | [MODULE-UEBERSICHT](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/MODULE-UEBERSICHT.md), #135 | Erledigt 🟢 |
-| PostgreSQL 16, DB-Standard 1.3, API-Standard 1.2 | PHP 8.5, Laravel 13, Inertia/React/TypeScript, Node 26, PostgreSQL 18; DB-Standard 1.5 (1.6 im Test) und API-Standard 1.3 (1.4 im Test). SQL und OpenAPI des Prototyps sind vor der Übernahme daran anzugleichen | [KONZEPT-STACK](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-STACK.md) | Erledigt 🟢 |
+| PostgreSQL 16, DB-Standard 1.3, API-Standard 1.2 | PHP 8.6 (Entscheid 2026-12-28, KONZEPT-STACK nennt 8.5), Laravel 13, Inertia/React/TypeScript, Node 26, PostgreSQL 18; DB-Standard 1.5 (1.6 im Test) und API-Standard 1.3 (1.4 im Test). SQL und OpenAPI des Prototyps sind vor der Übernahme daran anzugleichen | [KONZEPT-STACK](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-STACK.md) | Erledigt 🟢 |
 | Eigene Oberflächen-Bausteine des Prototyps | Bausteine und Farben aus `@eduksx/ui` (DS32, DS34) | [KONZEPT-DESIGN](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-DESIGN.md) | Erledigt 🟢 |
 
 ## 5. Anforderungen
@@ -224,7 +224,10 @@ Gemeinsame Prüfpunkte aller Module:
 
 | Punkt | Verbindlichkeit | Status |
 | --- | --- | --- |
-| Wer pflegt die kantonalen Parameter und prüft sie gegen die Originale? | OFFEN | Offen |
+| Wer pflegt die kantonalen Parameter und prüft sie gegen die Originale? Zentral: Vorbereitet mit Quelle aus den Originalen, geprüft und freigegeben durch Projektverantwortliche:r, für alle Schulen gleich | BESCHLOSSEN 2026-12-28 | Offen (Originale fehlen, #3) |
+| Hosting des Pilots: Schweizer Anbieter mit Vertrag; Auswahl offen | BESCHLOSSEN 2026-12-28 | In Arbeit |
+| Anmeldung über den Mandanten der Schule (OIDC) erst nach dem Pilot; der Pilot nutzt Passwort mit zweitem Faktor oder Passkey. Weicht von G-05 (vor dem Echtbetrieb) nur für den Pilot ab | BESCHLOSSEN 2026-12-28 | Offen |
+| Abkürzungen aus EduKSX-Glossary in Produktion aus, bis Hosting und Datenschutz des Glossars geklärt sind | BESCHLOSSEN 2026-12-28 | Erledigt 🟢 |
 | Lektionentafel der 3. Sek aus dem Original nachtragen | ZU PRÜFEN | Offen |
 | Frist Stellenplan: 1. März (LPVO) oder 15. Februar (Weisung) | ZU PRÜFEN | Offen |
 | Umrechnung Wochenstunden (1 WStd = Schulwochen × 1 h) und 100 % = 1'890 h | ZU PRÜFEN | Offen |
@@ -250,6 +253,8 @@ die Chats des Projekts «EduKSX-Prototyp» bis 15.12.2026.
 
 ## 10. Verlauf
 
+- 2026-12-28: Per Kachel entschieden: Mehrferien je Schule einschaltbar (ST-E6), kantonale Werte zentral, Hosting bei einem Schweizer
+  Anbieter, OIDC nach dem Pilot, E-Mail bei Änderungen am Konto, Glossary in Produktion aus, PHP 8.6.
 - 2026-12-24: Offene Issues umgesetzt (Auftrag im Chat): Kredit bei Zunahme (ST-Z10), eigene Fragen (ST-H5), Vorschläge für
   Stellvertretungen (ST-J6), VZE-Tool für Kindergarten und Primarstufe mit Übernahme (ST-Z26 teilweise), Fristen an `planner`,
   Soll-Arbeitszeit in der API (ST-G3).

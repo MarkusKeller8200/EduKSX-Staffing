@@ -2,14 +2,17 @@
 
 namespace App\Services;
 
+use App\Mail\AccountChanged;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use EduKSX\Core\Security\SecurityLog;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 
 /**
- * Meldung an die Person, wenn jemand anderes ihr Konto geändert hat (Auflage 12). Das Modul versendet keine Mails, darum
- * steht sie 90 Tage (auch über die Sommerferien) auf der Übersicht und unter «Konto» und lässt sich nicht wegklicken.
+ * Meldung an die Person, wenn jemand anderes ihr Konto geändert hat (Auflage 12). Sie steht 90 Tage
+ * (auch über die Sommerferien) auf der Übersicht und unter «Konto» und lässt sich nicht wegklicken. Dazu kommt eine kurze
+ * E-Mail ohne Einzelheiten, sobald ein Mailserver eingerichtet ist: Sie erreicht auch eine ausgesperrte Person.
  */
 final class AccountNotices
 {
@@ -23,6 +26,20 @@ final class AccountNotices
         'account.enabled' => 'Ihr Konto wurde entsperrt.',
         'mfa.reset' => 'Ihr zweiter Faktor und Ihre Passkeys wurden zurückgesetzt.',
     ];
+
+    /** «failover» weicht auf das Log aus und schriebe dort die Adresse hin. */
+    public static function sendsMail(): bool
+    {
+        return ! in_array(config('mail.default'), ['log', 'failover'], true);
+    }
+
+    /** @param  string|null  $email  Adresse vor der Änderung, damit eine neue Adresse die Meldung nicht umleitet */
+    public static function mail(?string $email): void
+    {
+        if ($email !== null && self::sendsMail()) {
+            Mail::to($email)->queue(new AccountChanged);
+        }
+    }
 
     /** @return list<array{id: string, occurred_at: string, text: string}> neueste zuerst */
     public static function recent(User $user): array

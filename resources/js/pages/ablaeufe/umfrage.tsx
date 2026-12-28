@@ -293,7 +293,7 @@ function Questions({ questions }: { questions: QuestionRow[] }) {
                             resource="survey-questions"
                             record={row}
                             name={`Frage «${row.question}»`}
-                            description="Das geht nur, solange niemand geantwortet hat. Sonst schalten Sie die Frage unter «Ändern» ab."
+                            description="Das geht nur, solange niemand geantwortet hat. Sonst ist auch der Wortlaut fest: Schalten Sie die Frage unter «Ändern» ab und erfassen Sie eine neue."
                         />
                     </>
                 )}
