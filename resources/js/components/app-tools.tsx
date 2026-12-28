@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 // EDX-UI:suche EDX-UI:erscheinungsbild EDX-UI:ansicht
 import {
     APPEARANCE_COMMAND,
+    APPEARANCE_STYLES,
     AppearanceButton,
     ColorSchemeToggle,
     CommandPaletteButton,
@@ -13,6 +14,11 @@ import {
 } from '@eduksx/ui';
 import type { CommandItem, NavGroup, ViewWidth } from '@eduksx/ui';
 import { FOOTER_LINKS } from '@/lib/links';
+
+/** Campus und Bühne brauchen Space Grotesk für Titel (KONZEPT-MARKE M6); die Schrift liefert das Modul noch nicht aus. */
+const STYLES = APPEARANCE_STYLES.filter(
+    ({ key }) => key === 'klassisch' || key === 'clay',
+);
 
 /**
  * Werkzeuge rechts in der Kopfzeile (EduKSX-UI KONZEPT-OBERFLAECHE §2.1): Suche nach Seiten, Ansicht, Farbschema,
@@ -82,7 +88,7 @@ export default function AppTools({
             </div>
             <ColorSchemeToggle value={scheme} onChange={setScheme} />
             <ContrastToggle value={contrast} onChange={setContrast} />
-            <AppearanceButton />
+            <AppearanceButton styles={STYLES} />
         </>
     );
 }
