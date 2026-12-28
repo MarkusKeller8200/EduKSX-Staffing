@@ -58,13 +58,11 @@ if [ "${STAFFING_DEMO:-false}" = "true" ]; then
 fi
 php artisan staffing:einrichten --no-ansi
 
-chown -R www-data:www-data storage bootstrap/cache public/version.json
-
 # Löschfristen und Aufräumen laufen in diesem Container mit (routes/console.php)
 if [ "${STAFFING_SCHEDULER:-true}" = "true" ]; then
     (
         while true; do
-            setpriv --reuid=www-data --regid=www-data --init-groups php artisan schedule:work --no-ansi > /dev/null || true
+            php artisan schedule:work --no-ansi > /dev/null || true
             melden "Planer beendet, startet neu." >&2
             sleep 10
         done

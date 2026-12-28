@@ -225,7 +225,7 @@ Gemeinsame Prüfpunkte aller Module:
 | Punkt | Verbindlichkeit | Status |
 | --- | --- | --- |
 | Wer pflegt die kantonalen Parameter und prüft sie gegen die Originale? Zentral: Vorbereitet mit Quelle aus den Originalen, geprüft und freigegeben durch Projektverantwortliche:r, für alle Schulen gleich | BESCHLOSSEN 2026-12-28 | Offen (Originale fehlen, #3) |
-| Hosting des Pilots: Schweizer Anbieter mit Vertrag; Auswahl offen | BESCHLOSSEN 2026-12-28 | In Arbeit |
+| Hosting des Pilots: Infomaniak (Schweiz), bestehender Server; zuerst Test mit erfundenen Daten (#32), Vertrag offen | BESCHLOSSEN 2026-12-28 | In Arbeit |
 | Anmeldung über den Mandanten der Schule (OIDC) erst nach dem Pilot; der Pilot nutzt Passwort mit zweitem Faktor oder Passkey. Weicht von G-05 (vor dem Echtbetrieb) nur für den Pilot ab | BESCHLOSSEN 2026-12-28 | Offen |
 | Abkürzungen aus EduKSX-Glossary in Produktion aus, bis Hosting und Datenschutz des Glossars geklärt sind | BESCHLOSSEN 2026-12-28 | Erledigt 🟢 |
 | Lektionentafel der 3. Sek aus dem Original nachtragen | ZU PRÜFEN | Offen |

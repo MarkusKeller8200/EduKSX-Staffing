@@ -52,7 +52,8 @@ RUN a2enmod rewrite headers deflate \
 WORKDIR /var/www/html
 COPY --from=build --chown=www-data:www-data /app /var/www/html
 COPY docker/entrypoint.sh /usr/local/bin/staffing-entrypoint
-RUN chmod +x /usr/local/bin/staffing-entrypoint
+RUN chmod +x /usr/local/bin/staffing-entrypoint \
+    && chown www-data:www-data /var/www/html
 
 ARG STAFFING_BUILD=""
 ENV STAFFING_BUILD=$STAFFING_BUILD \
@@ -69,6 +70,8 @@ ENV STAFFING_BUILD=$STAFFING_BUILD \
     DB_DATABASE=/var/www/html/storage/app/database/staffing.sqlite
 
 VOLUME /var/www/html/storage
+# Ohne root: Docker gibt Port 80 im Container auch anderen Benutzern frei (net.ipv4.ip_unprivileged_port_start)
+USER www-data
 EXPOSE 80
 HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=4 \
     CMD php -r 'exit(@file_get_contents("http://127.0.0.1/up") === false ? 1 : 0);'
