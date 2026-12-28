@@ -6,7 +6,7 @@ Vom Stellenplan bis zur Anstellung: Vollzeiteinheiten berechnen, Klassen und Ein
 Berufsauftrag prüfen, freigeben und anstellen. Dazu Pensenumfrage, Stellvertretungen, Tagesstrukturen, Gespräche und
 Personaldossier. Das VZE-Tool des Volksschulamts wird im Original ausgefüllt.
 
-**Stand:** Das Konzept ist umgesetzt und im Test, siehe [Projektstand](docs/PROJEKTSTAND.md). Noch nicht für den Echtbetrieb
+**Stand:** Version 0.1.0 zum Testen. Das Konzept ist umgesetzt, siehe [Projektstand](docs/PROJEKTSTAND.md). Noch nicht für den Echtbetrieb
 freigegeben: Die kantonalen Werte sind nicht mit den Originalen abgeglichen, und die Prüfpunkte in Kapitel 7 des
 [Konzepts](docs/KONZEPT-STAFFING.md) sind offen.
 
