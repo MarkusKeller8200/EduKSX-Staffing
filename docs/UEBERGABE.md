@@ -35,8 +35,8 @@ danach wird er geschlossen.
 **Offene Issues und ihr Status**
 
 Siehe [PROJEKTSTAND.md](PROJEKTSTAND.md) › «Offen bzw. geplant». Alle gehören zu 0.2.0. #3, #5, #6, #8 und #22 stehen
-auf `triage` (erst nach Freigabe; #5 und #6 sind teilweise umgesetzt), #7, #9, #10 und #32 auf `_2 in Arbeit`, #19 auf
-`_3 Beta-Test` (offen sind die npm-Updates in PR #29).
+auf `triage` (erst nach Freigabe; #5 und #6 sind teilweise umgesetzt), #7, #9, #10 und #32 auf `_2 in Arbeit`.
+#19 ist mit 0.1.0 erledigt, die npm-Updates in PR #29 sind noch offen.
 
 **Abgelegte Dateien aus Chats:** keine
 
