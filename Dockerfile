@@ -11,7 +11,7 @@ COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --no-scripts --no-autoloader --prefer-dist --ignore-platform-reqs
 
 # ---------- Oberfläche ----------
-FROM php:8.6-cli@sha256:bee49bec2e58b65a452675ce07cf20ac88f3b583e03b0e5a2b9743878598eb0d AS build
+FROM php:8.6-cli@sha256:a0db6ef9e38b73a8f87ea30c1797bbb7425f4213488c98d43a25d989916b0a50 AS build
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
@@ -34,7 +34,7 @@ RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/fra
     && rm -rf node_modules .npmrc
 
 # ---------- Laufzeit ----------
-FROM php:8.6-apache@sha256:2d32fba858407e43fb6693f2c90054dede2f4277c74380910c4482f4091491ac AS app
+FROM php:8.6-apache@sha256:e3165d36189834070b41574d388dbd831cc5ecfefe0e925e2bcc49dfdf42fca5 AS app
 
 # PostgreSQL und mbstring (fehlt im Image von PHP 8.6); SQLite ist in PHP schon enthalten
 RUN apt-get update \
