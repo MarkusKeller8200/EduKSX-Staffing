@@ -15,13 +15,11 @@ FROM php:8.6-cli@sha256:a0db6ef9e38b73a8f87ea30c1797bbb7425f4213488c98d43a25d989
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
-# mbstring für php artisan beim Bauen; das Image von PHP 8.6 bringt es nicht mit
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends libonig-dev \
-    && rm -rf /var/lib/apt/lists/* \
-    && docker-php-ext-install mbstring
 RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+# mbstring liegt dem Image ab PHP 8.6 nicht mehr bei; ohne mb_ereg braucht es keine weiteren Pakete
+RUN docker-php-ext-configure mbstring --disable-mbregex \
+    && docker-php-ext-install mbstring
 WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci --no-audit --no-fund
@@ -36,10 +34,11 @@ RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/fra
 # ---------- Laufzeit ----------
 FROM php:8.6-apache@sha256:e3165d36189834070b41574d388dbd831cc5ecfefe0e925e2bcc49dfdf42fca5 AS app
 
-# PostgreSQL und mbstring (fehlt im Image von PHP 8.6); SQLite ist in PHP schon enthalten
+# PostgreSQL und mbstring (ab PHP 8.6 nicht mehr im Image); SQLite ist in PHP schon enthalten
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libonig-dev libpq-dev \
+    && apt-get install -y --no-install-recommends libpq-dev \
     && rm -rf /var/lib/apt/lists/* \
+    && docker-php-ext-configure mbstring --disable-mbregex \
     && docker-php-ext-install mbstring pdo_pgsql
 
 COPY docker/apache.conf /etc/apache2/conf-available/zz-staffing.conf

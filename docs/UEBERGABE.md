@@ -18,6 +18,8 @@ danach wird er geschlossen.
   Primarstufe samt Übernahme (#9), Fristen an EduKSX-Planner und Soll-Arbeitszeit in der API (#7).
 - Offen ist, was Originale oder Entscheide braucht: kantonale Werte (#3), DSFA (#5), weitere Blätter des VZE-Tools (#9),
   ST-H6, ST-K6 (#10).
+- PHP 8.6 seit 28.12.2026 (#19), früher als KONZEPT-STACK mit 8.5. `mbstring` baut das `Dockerfile` selbst, weil es dem Image ab
+  PHP 8.6 fehlt.
 - Wartet auf andere: Row-Level-Security (#8) auf Prototyp und Entscheid DB-E5 in EduKSX-Architektur, Passkey-Pflicht auf
   EduKSX-Core. OIDC folgt nach dem Pilot und braucht die App-Registrierung im Mandanten der Schule.
 - `@eduksx/ui` 0.18.0 übernommen (28.12.2026). Alle vier Stile sind wählbar, Space Grotesk für Titel liegt in
@@ -44,7 +46,6 @@ Freigabe; #5, #6 und #10 sind teilweise umgesetzt).
   `PLANNER_TOKEN` gesetzt sind.
 - `public/hilfe` darf nicht entstehen, der Ordner verdeckt die Seite `/hilfe`. Bilder liegen in `public/bilder/hilfe`.
 - Jede neue Seite gehört in die Sitemap, sonst schlägt `SitemapTest` fehl.
-- PHP 8.6 bringt im offiziellen Docker-Image `mbstring` nicht mehr mit; das Dockerfile installiert es (`libonig-dev`).
 - Nach Änderungen an `Definitions.php` `php artisan staffing:openapi` ausführen, nach Änderungen an Rechten
   `php artisan eduksx:rollen-rechte`.
 

@@ -1,6 +1,6 @@
 name: ci
 
-# Prüfungen wie EduKSX-Registry: PHP 8.6 und Node 26 (KONZEPT-STACK ST2), composer ci:check auf SQLite und die
+# Prüfungen wie EduKSX-Registry: PHP 8.6 (Abweichung von KONZEPT-STACK, #19) und Node 26 (ST2), composer ci:check auf SQLite und die
 # Tests zusätzlich auf PostgreSQL 18 (Modulvorlage M4). Ersetzt den Workflow «pruefungen» des Blueprints, weil die
 # Runner kein PHP 8.6 mitbringen ([ci] aktiv = false in .github/blueprint.toml). Der Workflow läuft immer (kein
 # paths-ignore, docs/GITHUB-ABLAUF.md §6): «ci» und «postgres» sind Pflichtprüfungen des Rulesets, und ein ganz
@@ -78,7 +78,7 @@ jobs:
           fetch-depth: 0 # Tags für Version und Release-Prüfung
 
       - name: PHP 8.6
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.6'
           tools: composer:v2
@@ -151,7 +151,7 @@ jobs:
           persist-credentials: false
 
       - name: PHP 8.6
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.6'
           extensions: pdo_pgsql
@@ -202,7 +202,7 @@ jobs:
           persist-credentials: false
 
       - name: PHP 8.6
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.6'
           tools: composer:v2
