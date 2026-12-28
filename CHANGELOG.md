@@ -32,6 +32,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- PHP 8.6 statt 8.5 im Image und in den Prüfungen.
 - Oberfläche auf `@eduksx/ui` 0.18.0 (vorher 0.13.0): Stile Campus, Bühne und Clay unter
   «Erscheinungsbild» (Titelschrift Space Grotesk selbst gehostet), Modul-Symbol und Kurzwörter in der eingeklappten
   Seitenleiste, Fusszeile mit den Pflichtlinks in fester Reihenfolge.
