@@ -24,7 +24,7 @@ Betrieb auf einem Server stehen in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Entwickeln
 
-PHP 8.5, Composer, Node 26. Grundlage sind Laravel 13, Inertia mit React und TypeScript, `eduksx/core` und `@eduksx/ui`.
+PHP 8.6, Composer, Node 26. Grundlage sind Laravel 13, Inertia mit React und TypeScript, `eduksx/core` und `@eduksx/ui`.
 
 ```bash
 composer install && npm install
