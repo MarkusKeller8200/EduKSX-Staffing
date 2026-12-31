@@ -28,13 +28,15 @@ danach wird er geschlossen.
   Versions-Tags, Umgebungen, Merge-Regeln und Sicherheitsmeldungen. Die Variablen `APP_URL` und `DEPLOY_*` sind noch leer.
 - Entscheid 2026-12-24 (Kachel): öffentliche Projektseite (GitHub Pages, Ordner `site/`) ist eingeschaltet.
 - Version 0.1.0 ist das erste Release (28.12.2026), zum Testen mit erfundenen Daten. Laufend ist jetzt der Meilenstein 0.2.0.
+- Hosting des Pilots: Infomaniak, bestehender Server (Entscheid 2026-12-28, #32). Zuerst Test mit erfundenen Daten. Das Image baut
+  und signiert der Workflow `container`; Stack, Sicherung und Überwachung liegen im Repository für den Betrieb.
 - Prüfen: `composer ci:check` und `npm test`, je etwa eine Minute.
 
 **Offene Issues und ihr Status**
 
 Siehe [PROJEKTSTAND.md](PROJEKTSTAND.md) › «Offen bzw. geplant». Alle gehören zu 0.2.0. #3, #5, #6, #8 und #22 stehen
-auf `triage` (erst nach Freigabe; #5 und #6 sind teilweise umgesetzt), #7, #9 und #10 auf `_2 in Arbeit`, #19 auf
-`_3 Beta-Test` (offen sind die npm-Updates in PR #29).
+auf `triage` (erst nach Freigabe; #5 und #6 sind teilweise umgesetzt), #7, #9, #10 und #32 auf `_2 in Arbeit`.
+#19 ist mit 0.1.0 erledigt, die npm-Updates in PR #29 sind noch offen.
 
 **Abgelegte Dateien aus Chats:** keine
 
@@ -81,7 +83,7 @@ gehören zusätzlich in AGENTS.md.
 
 - Entscheid 2026-12-28 (Auftrag im Chat und Kachel): Version 0.1.0 von EduKSX-Staffing veröffentlichen, offene Issues nach 0.2.0.
 - Entscheid 2026-12-28 (Kacheln): Mehrferien als Ressource je Schule einschaltbar, ab Werk aus. Kantonale Werte zentral pflegen,
-  Freigabe durch Projektverantwortliche:r. Hosting des Pilots bei einem Schweizer Anbieter. OIDC erst nach dem Pilot. Kurze
+  Freigabe durch Projektverantwortliche:r. Hosting des Pilots bei Infomaniak. OIDC erst nach dem Pilot. Kurze
   E-Mail ohne Einzelheiten, wenn jemand anderes ein Konto ändert. Glossary in Produktion vorerst aus. PHP 8.6.
 - Entscheid 2026-12-24 (Auftrag im Chat): Konzept als Modul umsetzen, inkl. Docker `eduksx-staffing`.
 - Entscheid 2026-12-24 (Kachel): SF7 bis SF9 wie umgesetzt, siehe Konzept (#4).

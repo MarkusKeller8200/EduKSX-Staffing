@@ -27,9 +27,10 @@
 
 | Meilenstein | Issues | Status |
 | --- | --- | --- |
-| 0.1.0 – Grundgerüst und Planung | #2 Blueprint und Grundgerüst, #4 Entscheide SF7 bis SF9, #12 Konformität, #17 Meilensteine, #25 UI 0.18.0 | Erledigt 🟢 |
+| 0.1.0 – Grundgerüst und Planung | #2 Blueprint und Grundgerüst, #4 Entscheide SF7 bis SF9, #12 Konformität, #17 Meilensteine, #19 Dependabot-Updates, #25 UI 0.18.0 | Erledigt 🟢 |
 | 0.2.0 – Anmeldung und Anbindung | #3 kantonale Werte, #5 Datenschutz, #22 Sicherung und Überwachung | Offen |
-| 0.2.0 – Anmeldung und Anbindung | #19 Dependabot-Updates (npm in PR #29) | Im Test |
+| 0.2.0 – Anmeldung und Anbindung | #32 Betrieb bei Infomaniak, zuerst Test | In Arbeit |
+| 0.2.0 – Anmeldung und Anbindung | npm-Updates (PR #29) | Offen |
 | 0.2.0 – Anmeldung und Anbindung | #6 OIDC nach dem Pilot (Passkeys im Test), #7 `connect`, `flow`, `sign`, #8 Row-Level-Security (wartet auf Entscheid DB-E5), #9 weitere Blätter des VZE-Tools, #10 ST-H6, ST-K6 | Offen |
 
 ## Technik

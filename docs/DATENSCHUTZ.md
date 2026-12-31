@@ -33,7 +33,8 @@ Einsatzplanung, Anstellung und Personalführung. Schülerinnen und Schüler komm
 | Anwendung | E-Mail «Ihr Konto wurde geändert», ohne Namen, Art der Änderung und Link; Adresse bis zum Versand verschlüsselt in der Warteschlange, nach einem Fehlschlag höchstens 30 Tage | Mailserver der Schule oder eines Anbieters mit Vertrag | eigene Person | Im Test |
 | VZE-Tool | Planungszahlen je Klasse | nur im Browser, die Datei verlässt den Rechner nicht | Volksschulamt durch die Schule | Im Test |
 
-Offen: Hosting (Ort, Anbieter), Verzeichnis der Bearbeitungstätigkeiten.
+Hosting des Pilots: Infomaniak, Schweiz (Entscheid 2026-12-28). Offen: Vertrag mit dem Anbieter und zwischen Schule und Betreiber,
+Verzeichnis der Bearbeitungstätigkeiten.
 
 ## 2. Aufbewahrung und Löschung
 
