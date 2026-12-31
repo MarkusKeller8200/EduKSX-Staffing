@@ -14,6 +14,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 - `egulias/email-validator` 4.0.7: SMTP-Befehle liessen sich über eine präparierte Adresse einschleusen. Dazu Updates für
   `league/commonmark`, `nesbot/carbon` und `nette/utils`.
+- `vite-plus` 1.12.0 samt Vite-Alias: Einstellungen einer Paketquelle konnten beim Bauen fremden Code ausführen.
 
 ## [0.1.0] – 2026-12-28
 
