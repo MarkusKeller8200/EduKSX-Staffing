@@ -31,6 +31,8 @@ danach wird er geschlossen.
 - Hosting des Pilots: Infomaniak, bestehender Server (Entscheid 2026-12-28, #32). Zuerst Test mit erfundenen Daten. Das Image baut
   und signiert der Workflow `container`; Stack, Sicherung und Überwachung liegen im Repository für den Betrieb.
 - Prüfen: `composer ci:check` und `npm test`, je etwa eine Minute.
+- Neue Versionen von `eduksx/core` schlägt Dependabot als eigenen Pull Request ohne Wartezeit vor (#39). Vor dem Merge Brüche und
+  Migrationen in den Versionshinweisen prüfen. Status: Im Test.
 
 **Offene Issues und ihr Status**
 
