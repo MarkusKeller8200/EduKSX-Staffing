@@ -8,6 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- `eduksx/core` auf 0.19.0 (bisher 0.12.0-beta.12), mit zwei neuen, leeren Tabellen. Die Migrationen laufen beim Start.
 - Docker-Image läuft ohne root und liegt signiert unter `ghcr.io/markuskeller8200/eduksx-staffing-app`.
 
 ### Sicherheit

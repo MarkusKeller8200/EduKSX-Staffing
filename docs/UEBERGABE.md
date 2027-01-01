@@ -33,6 +33,7 @@ danach wird er geschlossen.
 - Prüfen: `composer ci:check` und `npm test`, je etwa eine Minute.
 - Neue Versionen von `eduksx/core` schlägt Dependabot als eigenen Pull Request ohne Wartezeit vor (#39). Vor dem Merge Brüche und
   Migrationen in den Versionshinweisen prüfen. Status: Im Test.
+- `eduksx/core` 0.19.0 ist übernommen, samt den Migrationen des Core. Status: Im Test.
 
 **Offene Issues und ihr Status**
 
